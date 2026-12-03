@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutzerklärung | SAMT AG</title>
+  <meta name="description" content="Datenschutzerklärung der SAMT AG gemäß Schweizer Datenschutzgesetz (nDSG) und EU-Datenschutz-Grundverordnung (DSGVO).">
+  <meta name="google-site-verification" content="-_qTnezSAefN8ngMKI6Iq4fNdoTqiXKNZrGbb-Ur3Ew" />
+  
+  <!-- Favicons from samt.ag -->
+  <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-32x32.png" sizes="32x32" />
+  <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-192x192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-180x180.png" />
+  
+  <!-- Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS with samt.ag authentic color palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            samt: {
+              navy: '#142630',
+              navyDark: '#0d1a22',
+              card: '#1a303d',
+              cardHover: '#203947',
+              blue: '#2ea3f2',
+              blueHover: '#1b87d2',
+              green: '#8dc63f',
+              greenHover: '#7cb534',
+              border: 'rgba(46, 163, 242, 0.22)',
+              borderSubtle: 'rgba(255, 255, 255, 0.08)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N2728P1L1K', { 'anonymize_ip': true });
+  </script>
+
+  <!-- Freshworks CRM Tracking & Auto-Popup Chat Widget (20 Seconds) -->
+  <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
+  <script>
+    window.fcSettings = {
+      onInit: function() {
+        if (window.fcWidget) {
+          window.fcWidget.setExternalId("samt.ag.visitor");
+          window.fcWidget.user.setFirstName("SAMT AG Website");
+          window.fcWidget.user.setEmail("interessent@samt.ag");
+          window.fcWidget.user.setProperties({
+            cf_plan: "DACH Enterprise",
+            cf_status: "Active",
+            website: "SAMT AG (samt.ag)",
+            source_site: "SAMT AG Website",
+            page_url: window.location.href,
+            language: "DE"
+          });
+          setTimeout(function() {
+            if (typeof window.fcWidget.open === 'function') {
+              window.fcWidget.open();
+            }
+          }, 20000);
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
+
+<div class="bg-samt-navyDark border-b border-samt-blue/30 py-2.5 px-4 sticky top-0 z-[60] text-xs shadow-md">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center space-x-2 text-slate-300">
+      <span class="inline-block w-2 h-2 rounded-full bg-samt-green animate-pulse"></span>
+      <span class="font-bold text-white font-poppins">Stitch Prototyp:</span>
+      <span class="text-slate-400 hidden sm:inline">5 Verbundene Hauptseiten (DACH)</span>
+    </div>
+    <div class="flex items-center space-x-1 sm:space-x-2">
+      <a href="./" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">1. Startseite</a>
+      <a href="akademie.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">2. Akademie</a>
+      <a href="consulting.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">3. Club</a>
+      <a href="enterprise.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">4. Enterprise</a>
+      <a href="performance.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">5. Ads &amp; Rechner</a>
+    </div>
+  </div>
+</div>
+
+<header class="w-full relative z-50 bg-samt-navy/80 backdrop-blur-md border-b border-white/10 px-6 lg:px-12 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="./" class="flex items-center space-x-3 group">
+      <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" />
+    </a>
+
+    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-200">
+      <a href="akademie.html" class="hover:text-samt-blue transition-colors">Akademie</a>
+      <a href="consulting.html" class="hover:text-samt-blue transition-colors">Club</a>
+      <a href="enterprise.html" class="hover:text-samt-blue transition-colors">Enterprise</a>
+      <a href="performance.html" class="hover:text-samt-blue transition-colors">Ads</a>
+      <a href="index.html#ueber-uns" class="hover:text-samt-blue transition-colors">Über uns</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white transition-colors bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full border border-white/10">
+        <svg class="w-3.5 h-3.5 mr-1.5 text-samt-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        Login
+      </a>
+      <!-- Language Dropdown -->
+      <div class="relative" id="langDropdownContainer">
+        <button type="button" onclick="document.getElementById('langDropdownMenu').classList.toggle('hidden')" class="inline-flex items-center space-x-2 text-xs font-extrabold text-white bg-[#233554] hover:bg-[#2c4268] px-3.5 py-2 rounded-lg border border-white/15 transition-colors focus:outline-none shadow-sm font-poppins">
+          <span>DE</span>
+          <span class="text-[10px] leading-none">▼</span>
+        </button>
+        <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-40 bg-[#f9f6f0] rounded-xl shadow-2xl overflow-hidden z-50 border border-black/10">
+          <a href="datenschutz.html" class="flex items-center px-4 py-3 text-sm bg-[#f5efe2] border-b border-black/5 transition-colors">
+            <span class="text-xs font-bold text-[#c6922c] w-7">DE</span>
+            <span class="font-bold text-[#c6922c]">Deutsch</span>
+          </a>
+          <a href="en/datenschutz.html" class="flex items-center px-4 py-3 text-sm bg-white hover:bg-[#f5efe2]/60 transition-colors">
+            <span class="text-xs font-bold text-[#5a6a85] w-7">GB</span>
+            <span class="font-medium text-[#1e293b]">English</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-samt-blue/30 transition-all transform hover:-translate-y-0.5 font-poppins">
+        Gespräch vereinbaren
+        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener('click', function(e) {
+    const container = document.getElementById('langDropdownContainer');
+    const menu = document.getElementById('langDropdownMenu');
+    if (container && menu && !container.contains(e.target)) {
+      menu.classList.add('hidden');
+    }
+  });
+</script>
+
+  <!-- Main Content -->
+  <main class="py-20 px-6 sm:px-12 max-w-4xl mx-auto">
+    <div class="mb-12">
+      <div class="inline-flex items-center space-x-2 bg-samt-green/15 border border-samt-green/40 px-4 py-1.5 rounded-full text-samt-green text-xs font-bold tracking-wider uppercase mb-5 font-poppins">
+        DATENSCHUTZ • nDSG &amp; DSGVO
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold font-poppins text-white tracking-tight mb-4">
+        Datenschutzerklärung – SAMT AG
+      </h1>
+      <p class="text-sm text-slate-400">
+        Stand: Dez 2026 • Gültig für <a href="https://samt.ag" class="text-samt-blue hover:underline">samt.ag</a> und unsere B2B-Dienstleistungen
+      </p>
+    </div>
+
+    <div class="bg-samt-card border border-samt-border rounded-3xl p-8 sm:p-12 shadow-2xl space-y-10 text-sm sm:text-base text-slate-300 leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">1.</span> Name und Kontaktdaten des Verantwortlichen
+        </h2>
+        <p class="mb-4">
+          Verantwortliche Stelle für die Datenverarbeitung auf dieser Website und im Rahmen unserer B2B-Dienstleistungen ist:
+        </p>
+        <div class="bg-samt-navyDark/80 border border-samt-border rounded-xl p-5 text-sm space-y-1">
+          <div class="font-bold text-white">SAMT AG</div>
+          <div>Schaffhausen, Schweiz</div>
+          <div>Website: <a href="https://samt.ag" class="text-samt-blue hover:underline">samt.ag</a></div>
+        </div>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">2.</span> Allgemeine Hinweise &amp; Rechtsgrundlagen
+        </h2>
+        <p class="mb-4">
+          Der Schutz Ihrer personenbezogenen Daten ist der SAMT AG ein wichtiges Anliegen. Wir verarbeiten Ihre Daten in Übereinstimmung mit dem Schweizer Bundesgesetz über den Datenschutz (nDSG) sowie, soweit anwendbar, der EU-Datenschutz-Grundverordnung (DSGVO).
+        </p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-green">
+          <li><strong class="text-white">Reine B2B-Ausrichtung:</strong> Unser Angebot richtet sich ausschließlich an Unternehmen, Gewerbetreibende und juristische Personen (B2B). Wir erheben und verarbeiten personenbezogene Daten primär zur Erfüllung von Geschäftskontakten, B2B-Verträgen und Aufträgen.</li>
+          <li><strong class="text-white">Rechtsgrundlagen:</strong> Die Verarbeitung erfolgt zur Vertragserfüllung oder Durchführung vorvertraglicher Maßnahmen (Art. 31 Abs. 2 lit. a nDSG / Art. 6 Abs. 1 lit. b DSGVO), aufgrund berechtigter Interessen an der Bereitstellung unseres Online-Angebots (Art. 31 Abs. 1 nDSG / Art. 6 Abs. 1 lit. f DSGVO) oder auf Grundlage Ihrer Einwilligung (Art. 31 Abs. 1 nDSG / Art. 6 Abs. 1 lit. a DSGVO).</li>
+        </ul>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">3.</span> Datenerfassung beim Besuch unserer Website (Server-Logfiles)
+        </h2>
+        <p class="mb-4">
+          Beim Aufrufen unserer Website samt.ag werden durch den auf Ihrem Endgerät zum Einsatz kommenden Browser automatisch Informationen an den Server unserer Website gesendet. Diese Informationen werden temporär in einem sog. Server-Logfile gespeichert:
+        </p>
+        <ul class="space-y-2 list-disc list-outside pl-5 marker:text-samt-blue mb-4">
+          <li>IP-Adresse des anfragenden Rechners</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>Name und URL der abgerufenen Datei</li>
+          <li>Website, von der aus der Zugriff erfolgt (Referrer-URL)</li>
+          <li>Verwendeter Browser und ggf. das Betriebssystem Ihres Rechners sowie der Name Ihres Access-Providers</li>
+        </ul>
+        <p>
+          Die genannten Daten werden zur Gewährleistung eines reibungslosen Verbindungsaufbaus, einer komfortablen Nutzung unserer Website sowie zur Auswertung der Systemsicherheit und -stabilität verarbeitet.
+        </p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">4.</span> Kontaktaufnahme, B2B-Onboarding &amp; Strategiegespräche
+        </h2>
+        <p class="mb-4">
+          Wenn Sie per Kontaktformular, E-Mail oder B2B-Onboarding-Widget Anfragen an uns senden, werden Ihre Angaben aus dem Formular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert:
+        </p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-green">
+          <li><strong class="text-white">Erhobene Daten:</strong> Firmenname, Vor- und Nachname des Ansprechpartners, geschäftliche E-Mail-Adresse, Telefonnummer, Firmenwebsite/Domain, Branche und Anliegensdetails.</li>
+          <li><strong class="text-white">Zweck:</strong> Bearbeitung von B2B-Anfragen, Erstellung individueller SEO/GEO-Analysen und Angebotserstellung.</li>
+          <li><strong class="text-white">Löschung:</strong> Wir löschen die in diesem Zusammenhang anfallenden Daten, sobald die Speicherung nicht mehr erforderlich ist oder Einschränkungen der Verarbeitung erfolgen, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
+        </ul>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">5.</span> Online-Terminbuchung (z. B. Google Kalender / Calendly / Meeting-Tools)
+        </h2>
+        <p class="mb-3">
+          Für die Vereinbarung von kostenlosen Erstgesprächen und Strategie-Walkthroughs nutzen wir Online-Terminbuchungs-Tools. Wenn Sie einen Termin buchen, werden die von Ihnen eingegebenen Daten (Name, E-Mail-Adresse, Telefonnummer, Anliegen) zur Terminorganisation an das jeweilige Buchungs-Tool übermittelt.
+        </p>
+        <p>
+          Die Datenverarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer effizienten und nutzerfreundlichen Terminvereinbarung.
+        </p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">6.</span> Cookies &amp; Consent-Management
+        </h2>
+        <p class="mb-4">
+          Unsere Website nutzt Cookies und ähnliche Technologien. Cookies sind kleine Textdateien, die auf Ihrem Endgerät gespeichert werden.
+        </p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue">
+          <li><strong class="text-white">Technisch notwendige Cookies:</strong> Erforderlich für den Betrieb der Grundfunktionen der Website.</li>
+          <li><strong class="text-white">Funktionale &amp; Analyse-Cookies:</strong> Werden nur eingesetzt, sofern Sie über unser Cookie-Consent-Banner ausdrücklich zugestimmt haben.</li>
+          <li><strong class="text-white">Verwaltung &amp; Widerruf:</strong> Sie können Ihre Cookie-Einstellungen jederzeit über den Consent-Button im Footer unserer Website anpassen oder erteilte Einwilligungen mit Wirkung für die Zukunft widerrufen.</li>
+        </ul>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">7.</span> Auftragsverarbeitung &amp; Datenweitergabe an Dritte
+        </h2>
+        <p class="mb-4">
+          Eine Übermittlung Ihrer persönlichen Daten an Dritte zu anderen als den nachstehend aufgeführten Zwecken findet nicht statt:
+        </p>
+        <ul class="space-y-2 list-disc list-outside pl-5 marker:text-samt-green mb-4">
+          <li>Zur Erfüllung von Verträgen mit unseren B2B-Kunden (z. B. technische Dienstleister, Hosting-Provider).</li>
+          <li>Wenn eine gesetzliche Verpflichtung zur Weitergabe besteht.</li>
+          <li>Soweit dies zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist.</li>
+        </ul>
+        <p>
+          Alle von uns eingesetzten Auftragsverarbeiter werden vertraglich zur Einhaltung der Datenschutzstandards gemäß nDSG und DSGVO verpflichtet.
+        </p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">8.</span> Datenübermittlung ins Ausland
+        </h2>
+        <p class="mb-3">
+          Unsere Kernleistungen und Datenverarbeitungen finden in der Schweiz statt. Die Europäische Kommission hat für die Schweiz ein angemessenes Datenschutzniveau festgestellt.
+        </p>
+        <p>
+          Sollten im Einzelfall Dienstleister außerhalb der Schweiz oder der Europäischen Union (EU/EWR) genutzt werden (z. B. US-Cloud-Tools), erfolgt die Übermittlung ausschließlich auf Grundlage gültiger Angemessenheitsbeschlüsse (wie dem EU-U.S. Data Privacy Framework) oder standardisierter Datenschutzklauseln (Standard Contractual Clauses – SCC).
+        </p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">9.</span> Rechte der betroffenen Personen
+        </h2>
+        <p class="mb-4">
+          Ihnen stehen nach dem Schweizer nDSG (sowie ggf. der DSGVO) folgende Rechte bezüglich Ihrer personenbezogenen Daten zu:
+        </p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue mb-5">
+          <li><strong class="text-white">Recht auf Auskunft:</strong> Sie können Auskunft darüber verlangen, ob und welche personenbezogenen Daten wir über Sie verarbeiten.</li>
+          <li><strong class="text-white">Recht auf Berichtigung:</strong> Sie können die unverzügliche Berichtigung unrichtiger oder Vervollständigung Ihrer bei uns gespeicherten Daten verlangen.</li>
+          <li><strong class="text-white">Recht auf Löschung / Einschränkung:</strong> Sie können die Löschung oder Einschränkung der Verarbeitung Ihrer Daten verlangen, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
+          <li><strong class="text-white">Recht auf Datenherausgabe &amp; -übertragung:</strong> Sie haben das Recht, Daten, die wir automatisiert verarbeiten, in einem gängigen, maschinenlesbaren Format zu erhalten.</li>
+          <li><strong class="text-white">Widerrufsrecht:</strong> Erteilte Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</li>
+        </ul>
+        <div class="bg-samt-navyDark/80 border border-samt-blue/30 rounded-xl p-4 text-sm">
+          Zur Ausübung Ihrer Rechte wenden Sie sich bitte per E-Mail an: <a href="mailto:datenschutz@samt.ag" class="text-samt-blue font-semibold hover:underline">datenschutz@samt.ag</a>.
+        </div>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">10.</span> Datensicherheit (SSL/TLS)
+        </h2>
+        <p>
+          Wir nutzen aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte (wie z. B. Anfragen über das Kontaktformular) eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
+        </p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">11.</span> Aktualität und Änderung dieser Datenschutzerklärung
+        </h2>
+        <p>
+          Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Dez 2026. Durch die Weiterentwicklung unserer Website samt.ag oder aufgrund geänderter gesetzlicher beziehungsweise behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu ändern. Die jeweils aktuelle Datenschutzerklärung kann jederzeit auf unserer Website abgerufen werden.
+        </p>
+      </section>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
+      <a href="impressum.html" class="px-5 py-2.5 rounded-full bg-samt-card border border-samt-border text-slate-200 hover:border-samt-blue hover:text-white transition">Impressum ansehen →</a>
+      <a href="agb.html" class="px-5 py-2.5 rounded-full bg-samt-card border border-samt-border text-slate-200 hover:border-samt-blue hover:text-white transition">AGB ansehen →</a>
+    </div>
+  </main>
+
+<footer class="bg-samt-navyDark border-t border-samt-border pt-16 pb-12 px-6 sm:px-12 text-slate-400">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <div>
+      <div class="flex items-center space-x-3 mb-3">
+        <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-8 w-auto object-contain" />
+      </div>
+      <p class="text-sm text-slate-400 max-w-lg leading-relaxed">
+        Systematische B2B-Vertriebsskalierung, CRM-Technologie &amp; Performance-Wachstum für den gesamten DACH-Raum.
+      </p>
+      <p class="text-xs text-slate-500 mt-3 flex flex-wrap items-center gap-2">
+        <span>Support via Chat-Widget auf der Website oder exklusive WhatsApp-Gruppe</span>
+        <span>•</span>
+        <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="text-samt-blue hover:underline">samt.learnhouse.io</a>
+      </p>
+    </div>
+    
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300 font-medium">
+      <a href="akademie.html" class="hover:text-samt-blue transition">Akademie</a>
+      <a href="consulting.html" class="hover:text-samt-blue transition">Business Club</a>
+      <a href="enterprise.html" class="hover:text-samt-blue transition">Enterprise</a>
+      <a href="performance.html" class="hover:text-samt-blue transition">Ads &amp; Performance</a>
+      <a href="index.html#ueber-uns" class="hover:text-samt-blue transition">Über uns</a>
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hover:text-samt-blue transition">Login</a>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+    <div>© 2025 SAMT AG. Alle Rechte vorbehalten. | B2B Consulting &amp; Fulfillment seit 2016</div>
+    <div class="flex items-center space-x-6">
+      <a href="impressum.html" class="hover:text-slate-300 transition">Impressum</a>
+      <a href="agb.html" class="hover:text-slate-300 transition">AGB</a>
+      <a href="datenschutz.html" class="text-samt-blue font-semibold transition">Datenschutz</a>
+      <a href="impressum.html#compliance" class="hover:text-slate-300 transition">Compliance</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

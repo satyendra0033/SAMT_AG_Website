@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allgemeine Geschäftsbedingungen (AGB) | SAMT AG</title>
+  <meta name="description" content="Allgemeine Geschäftsbedingungen (AGB) der SAMT AG für B2B-Dienstleistungen, Consulting, SEO/GEO und Performance-Marketing.">
+  <meta name="google-site-verification" content="-_qTnezSAefN8ngMKI6Iq4fNdoTqiXKNZrGbb-Ur3Ew" />
+  
+  <!-- Favicons from samt.ag -->
+  <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-32x32.png" sizes="32x32" />
+  <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-192x192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-180x180.png" />
+  
+  <!-- Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS with samt.ag authentic color palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            samt: {
+              navy: '#142630',
+              navyDark: '#0d1a22',
+              card: '#1a303d',
+              cardHover: '#203947',
+              blue: '#2ea3f2',
+              blueHover: '#1b87d2',
+              green: '#8dc63f',
+              greenHover: '#7cb534',
+              border: 'rgba(46, 163, 242, 0.22)',
+              borderSubtle: 'rgba(255, 255, 255, 0.08)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N2728P1L1K', { 'anonymize_ip': true });
+  </script>
+
+  <!-- Freshworks CRM Tracking & Auto-Popup Chat Widget (20 Seconds) -->
+  <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
+  <script>
+    window.fcSettings = {
+      onInit: function() {
+        if (window.fcWidget) {
+          window.fcWidget.setExternalId("samt.ag.visitor");
+          window.fcWidget.user.setFirstName("SAMT AG Website");
+          window.fcWidget.user.setEmail("interessent@samt.ag");
+          window.fcWidget.user.setProperties({
+            cf_plan: "DACH Enterprise",
+            cf_status: "Active",
+            website: "SAMT AG (samt.ag)",
+            source_site: "SAMT AG Website",
+            page_url: window.location.href,
+            language: "DE"
+          });
+          setTimeout(function() {
+            if (typeof window.fcWidget.open === 'function') {
+              window.fcWidget.open();
+            }
+          }, 20000);
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
+
+<div class="bg-samt-navyDark border-b border-samt-blue/30 py-2.5 px-4 sticky top-0 z-[60] text-xs shadow-md">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center space-x-2 text-slate-300">
+      <span class="inline-block w-2 h-2 rounded-full bg-samt-green animate-pulse"></span>
+      <span class="font-bold text-white font-poppins">Stitch Prototyp:</span>
+      <span class="text-slate-400 hidden sm:inline">5 Verbundene Hauptseiten (DACH)</span>
+    </div>
+    <div class="flex items-center space-x-1 sm:space-x-2">
+      <a href="./" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">1. Startseite</a>
+      <a href="akademie.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">2. Akademie</a>
+      <a href="consulting.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">3. Club</a>
+      <a href="enterprise.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">4. Enterprise</a>
+      <a href="performance.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">5. Ads &amp; Rechner</a>
+    </div>
+  </div>
+</div>
+
+<header class="w-full relative z-50 bg-samt-navy/80 backdrop-blur-md border-b border-white/10 px-6 lg:px-12 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="./" class="flex items-center space-x-3 group">
+      <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" />
+    </a>
+
+    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-200">
+      <a href="akademie.html" class="hover:text-samt-blue transition-colors">Akademie</a>
+      <a href="consulting.html" class="hover:text-samt-blue transition-colors">Club</a>
+      <a href="enterprise.html" class="hover:text-samt-blue transition-colors">Enterprise</a>
+      <a href="performance.html" class="hover:text-samt-blue transition-colors">Ads</a>
+      <a href="index.html#ueber-uns" class="hover:text-samt-blue transition-colors">Über uns</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white transition-colors bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full border border-white/10">
+        <svg class="w-3.5 h-3.5 mr-1.5 text-samt-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        Login
+      </a>
+      <!-- Language Dropdown -->
+      <div class="relative" id="langDropdownContainer">
+        <button type="button" onclick="document.getElementById('langDropdownMenu').classList.toggle('hidden')" class="inline-flex items-center space-x-2 text-xs font-extrabold text-white bg-[#233554] hover:bg-[#2c4268] px-3.5 py-2 rounded-lg border border-white/15 transition-colors focus:outline-none shadow-sm font-poppins">
+          <span>DE</span>
+          <span class="text-[10px] leading-none">▼</span>
+        </button>
+        <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-40 bg-[#f9f6f0] rounded-xl shadow-2xl overflow-hidden z-50 border border-black/10">
+          <a href="agb.html" class="flex items-center px-4 py-3 text-sm bg-[#f5efe2] border-b border-black/5 transition-colors">
+            <span class="text-xs font-bold text-[#c6922c] w-7">DE</span>
+            <span class="font-bold text-[#c6922c]">Deutsch</span>
+          </a>
+          <a href="en/agb.html" class="flex items-center px-4 py-3 text-sm bg-white hover:bg-[#f5efe2]/60 transition-colors">
+            <span class="text-xs font-bold text-[#5a6a85] w-7">GB</span>
+            <span class="font-medium text-[#1e293b]">English</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-samt-blue/30 transition-all transform hover:-translate-y-0.5 font-poppins">
+        Gespräch vereinbaren
+        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener('click', function(e) {
+    const container = document.getElementById('langDropdownContainer');
+    const menu = document.getElementById('langDropdownMenu');
+    if (container && menu && !container.contains(e.target)) {
+      menu.classList.add('hidden');
+    }
+  });
+</script>
+
+  <!-- Main Content -->
+  <main class="py-20 px-6 sm:px-12 max-w-4xl mx-auto">
+    <div class="mb-12">
+      <div class="inline-flex items-center space-x-2 bg-samt-blue/15 border border-samt-blue/40 px-4 py-1.5 rounded-full text-samt-blue text-xs font-bold tracking-wider uppercase mb-5 font-poppins">
+        RECHTLICHES • B2B VERTRAGSBEDINGUNGEN
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold font-poppins text-white tracking-tight mb-4">
+        Allgemeine Geschäftsbedingungen (AGB) – SAMT AG
+      </h1>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300 mt-4">
+        <span><strong class="text-white">Betreiberin:</strong> SAMT AG</span>
+        <span><strong class="text-white">Plattform / Website:</strong> <a href="https://samt.ag" class="text-samt-blue hover:underline">samt.ag</a></span>
+      </div>
+    </div>
+
+    <div class="bg-samt-card border border-samt-border rounded-3xl p-8 sm:p-12 shadow-2xl space-y-10 text-sm sm:text-base text-slate-300 leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 1</span> Geltungsbereich &amp; Reine B2B-Ausrichtung
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Die vorliegenden Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) regeln das Vertragsverhältnis zwischen der SAMT AG (nachfolgend „SAMT AG“) und ihren Vertragspartnern (nachfolgend „Kunde“).</li>
+          <li>Das Angebot der SAMT AG richtet sich ausschließlich an Unternehmer, Gewerbetreibende, juristische Personen und Kunden im B2B-Bereich. Verträge mit Verbrauchern bzw. Konsumenten im Sinne des Schweizer Konsumentenschutzrechts werden ausdrücklich nicht geschlossen.</li>
+          <li>Abweichende, entgegenstehende oder ergänzende Bedingungen des Kunden werden selbst dann nicht Vertragsbestandteil, wenn ihnen nicht ausdrücklich widersprochen wurde, es sei denn, die SAMT AG stimmt ihrer Geltung schriftlich zu.</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 2</span> Vertragsschluss, Vertragslaufzeit &amp; Kündigung
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Ein Vertrag kommt durch die schriftliche Auftragsbestätigung, Unterzeichnung eines Dienstleistungsvertrages, einer telefonischen Aufzeichnung oder durch Beginn der Leistungserbringung seitens der SAMT AG zustande.</li>
+          <li><strong class="text-white">Mindestvertragslaufzeit:</strong> Für alle wiederkehrenden Dienstleistungspakete (Retainer) gilt eine Mindestvertragslaufzeit von 3 Monaten, sofern im Einzelvertrag keine längere Laufzeit vereinbart wurde.</li>
+          <li><strong class="text-white">Kündigungsfrist:</strong> Der Vertrag verlängert sich nach Ablauf der Mindestvertragslaufzeit jeweils automatisch um eine weitere Laufzeit, sofern er nicht von einer der Parteien mit einer Frist von 1 Monat im Voraus zum Ende der jeweiligen Vertragslaufzeit schriftlich gekündigt wird.</li>
+          <li>Das Recht zur fristlosen Kündigung aus wichtigem Grund (z. B. bei Zahlungsverzug trotz Mahnung) bleibt unberührt.</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 3</span> Leistungserbringung &amp; Produktionsort Schweiz
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Die SAMT AG erbringt Dienstleistungen in den Bereichen digitale Suchmaschinenoptimierung (SEO), Generative Engine Optimization (GEO/AEO), Webentwicklung und KI-Sichtbarkeit.</li>
+          <li><strong class="text-white">Produktionsort Schweiz:</strong> Sämtliche Dienstleistungen und digitalen Erzeugnisse der SAMT AG werden ausschließlich in der Schweiz konzipiert, entwickelt und erbracht.</li>
+          <li>Die vertraglichen Vereinbarungen qualifizieren rechtlich als Dienstleistungsauftrag gemäß Art. 394 ff. des Schweizerischen Obligationenrechts (OR).</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 4</span> Preispakete, Rechnungsstellung &amp; Vorkasse-Zahlungsbedingungen
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li><strong class="text-white">Abrechnungsmodus:</strong> Die Vergütung erfolgt monatlich im Voraus (Vorkasse zu Beginn des jeweiligen Leistungsmonats).</li>
+          <li><strong class="text-white">Rechnungswährungen:</strong> Rechnungen werden von der SAMT AG wahlweise in Schweizer Franken (CHF), Euro (EUR) oder US-Dollar (USD) ausgestellt, wie im jeweiligen Angebot / Tarifmodell auf samt.ag spezifiziert.</li>
+          <li><strong class="text-white">Zahlungsziel:</strong> Sämtliche Rechnungen sind innerhalb von 14 Kalendertagen ab Rechnungsdatum ohne Abzug per Banküberweisung auf das Bankkonto der SAMT AG zu begleichen.</li>
+          <li>Bei Nichteinhaltung des Zahlungsziels von 14 Tagen gerät der Kunde ohne weitere Mahnung automatisch in Verzug (Art. 102 Abs. 2 OR). Die SAMT AG ist bei Verzug berechtigt, Verzugszinsen von 5 % p.a. zu erheben und die weiteren Dienstleistungen bis zum vollständigen Zahlungseingang einzustellen.</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 5</span> Steuern &amp; Reverse-Charge-Verfahren
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Da sich das Angebot ausschließlich an Geschäftskunden (B2B) richtet, erfolgt bei grenzüberschreitenden Dienstleistungen keine Ausweisung von Schweizer Mehrwertsteuer (Reverse-Charge-Verfahren / Übergang der Steuerschuldnerschaft auf den Leistungsempfänger).</li>
+          <li>Der Kunde ist selbst dafür verantwortlich, die in seinem Sitzland anfallende Umsatzsteuer bzw. Erwerbssteuer ordnungsgemäß zu deklarieren und abzuführen.</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 6</span> Ausschluss von Garantien &amp; Gewährleistung (SEO/GEO-Haftungsausschluss)
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Die SAMT AG erbringt ihre Leistungen sorgfältig und nach aktuellem Stand der Technik. Es wird jedoch ausdrücklich keine Garantie für bestimmte Ranking-Positionen in Suchmaschinen (wie Google Maps / Local Pack) oder für konkrete Zitierungen in KI-Suchsystemen (wie ChatGPT, Perplexity, Gemini) übernommen.</li>
+          <li>Der Kunde nimmt zur Kenntnis, dass Ranking-Algorithmen und KI-Retrieval-Modelle Dritter außerhalb des Einflussbereichs der SAMT AG liegen und sich jederzeit ändern können.</li>
+          <li>Die SAMT AG arbeitet streng nach den Richtlinien des BVDW SEO Code of Conduct; unseriöse Platzierungs- oder Erfolgsversprechen werden ausdrücklich ausgeschlossen.</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 7</span> Haftungsausschluss &amp; Haftungsbeschränkung
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Die Haftung der SAMT AG wird im gesetzlich maximal zulässigen Umfang gemäß Art. 100 und Art. 101 OR vollumfänglich ausgeschlossen.</li>
+          <li>Die SAMT AG haftet ausschließlich für direkte Schäden, die nachweislich durch rechtswidrige Absicht (Vorsatz) oder grobe Fahrlässigkeit verursacht wurden.</li>
+          <li>Jede Haftung für leichte oder mittlere Fahrlässigkeit, für indirekte Schäden, Mängelfolgeschäden, entgangenen Gewinn, Datenverlust, Betriebsunterbrechungen oder Drittschäden ist ausgeschlossen.</li>
+          <li>Die SAMT AG haftet nicht für Sperrungen, Richtlinienänderungen oder Algorithmus-Updates von Drittanbietern (z. B. Google, OpenAI, Anthropic, Microsoft).</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 8</span> Mitwirkungspflichten des Kunden
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Der Kunde ist verpflichtet, der SAMT AG alle für die Durchführung des Auftrags erforderlichen Daten, Zugänge (z. B. Google Business Profile, CMS-Zugänge) und Freigaben rechtzeitig zur Verfügung zu stellen.</li>
+          <li>Verzögerungen, die durch verspätete Mitwirkung des Kunden entstehen, verlängern die Ausführungsfristen entsprechend und entbinden den Kunden nicht von seiner monatlichen Zahlungspflicht.</li>
+        </ol>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">§ 9</span> Anwendbares Recht &amp; Gerichtsstand
+        </h2>
+        <ol class="space-y-3 list-decimal list-outside pl-5 marker:text-samt-blue marker:font-semibold">
+          <li>Auf alle Rechtsbeziehungen zwischen der SAMT AG und dem Kunden findet ausschließlich materielles Schweizer Recht Anwendung, unter Ausschluss des internationalen Privatrechts sowie des Wiener UN-Kaufrechts (CISG).</li>
+          <li>Ausschließlicher Gerichtsstand für sämtliche Streitigkeiten aus oder im Zusammenhang mit diesem Vertragsverhältnis ist Schaffhausen, Schweiz.</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
+      <a href="impressum.html" class="px-5 py-2.5 rounded-full bg-samt-card border border-samt-border text-slate-200 hover:border-samt-blue hover:text-white transition">Impressum ansehen →</a>
+      <a href="datenschutz.html" class="px-5 py-2.5 rounded-full bg-samt-card border border-samt-border text-slate-200 hover:border-samt-blue hover:text-white transition">Datenschutzerklärung ansehen →</a>
+    </div>
+  </main>
+
+<footer class="bg-samt-navyDark border-t border-samt-border pt-16 pb-12 px-6 sm:px-12 text-slate-400">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <div>
+      <div class="flex items-center space-x-3 mb-3">
+        <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-8 w-auto object-contain" />
+      </div>
+      <p class="text-sm text-slate-400 max-w-lg leading-relaxed">
+        Systematische B2B-Vertriebsskalierung, CRM-Technologie &amp; Performance-Wachstum für den gesamten DACH-Raum.
+      </p>
+      <p class="text-xs text-slate-500 mt-3 flex flex-wrap items-center gap-2">
+        <span>Support via Chat-Widget auf der Website oder exklusive WhatsApp-Gruppe</span>
+        <span>•</span>
+        <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="text-samt-blue hover:underline">samt.learnhouse.io</a>
+      </p>
+    </div>
+    
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300 font-medium">
+      <a href="akademie.html" class="hover:text-samt-blue transition">Akademie</a>
+      <a href="consulting.html" class="hover:text-samt-blue transition">Business Club</a>
+      <a href="enterprise.html" class="hover:text-samt-blue transition">Enterprise</a>
+      <a href="performance.html" class="hover:text-samt-blue transition">Ads &amp; Performance</a>
+      <a href="index.html#ueber-uns" class="hover:text-samt-blue transition">Über uns</a>
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hover:text-samt-blue transition">Login</a>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+    <div>© 2025 SAMT AG. Alle Rechte vorbehalten. | B2B Consulting &amp; Fulfillment seit 2016</div>
+    <div class="flex items-center space-x-6">
+      <a href="impressum.html" class="hover:text-slate-300 transition">Impressum</a>
+      <a href="agb.html" class="text-samt-blue font-semibold transition">AGB</a>
+      <a href="datenschutz.html" class="hover:text-slate-300 transition">Datenschutz</a>
+      <a href="impressum.html#compliance" class="hover:text-slate-300 transition">Compliance</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
