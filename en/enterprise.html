@@ -47,14 +47,26 @@
     }
   </script>
 
-  <!-- Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
+  <!-- Google Analytics 4 (GA4) with Consent Mode v2 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem('samt_cookie_consent_v1')); } catch(e) {}
+      gtag('consent', 'default', {
+        'ad_storage': saved && saved.marketing ? 'granted' : 'denied',
+        'ad_user_data': saved && saved.marketing ? 'granted' : 'denied',
+        'ad_personalization': saved && saved.marketing ? 'granted' : 'denied',
+        'analytics_storage': saved && saved.analytics ? 'granted' : 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted'
+      });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-N2728P1L1K', { 'anonymize_ip': true });
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
 
   <!-- Freshworks CRM Tracking & Chat Widget (Opens on Click Only) -->
   <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
@@ -261,14 +273,16 @@
 
   <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
     <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
-    <div class="flex items-center space-x-6">
+    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
       <a href="impressum.html" class="hover:text-slate-300 transition">Imprint</a>
       <a href="agb.html" class="hover:text-slate-300 transition">Terms</a>
       <a href="datenschutz.html" class="hover:text-slate-300 transition">Privacy</a>
       <a href="impressum.html#compliance" class="hover:text-slate-300 transition">Compliance</a>
+      <button type="button" onclick="window.openCookieSettings && window.openCookieSettings()" class="hover:text-slate-300 transition cursor-pointer">Cookie Settings</button>
     </div>
   </div>
 </footer>
 
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>
