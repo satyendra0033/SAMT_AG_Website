@@ -56,10 +56,11 @@
     gtag('config', 'G-N2728P1L1K', { 'anonymize_ip': true });
   </script>
 
-  <!-- Freshworks CRM Tracking & Auto-Popup Chat Widget (20 Seconds) -->
+  <!-- Freshworks CRM Tracking & Chat Widget (Opens on Click Only) -->
   <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
   <script>
     window.fcSettings = {
+      open: false,
       onInit: function() {
         if (window.fcWidget) {
           window.fcWidget.setExternalId("samt.ag.visitor");
@@ -73,11 +74,6 @@
             page_url: window.location.href,
             language: "DE"
           });
-          setTimeout(function() {
-            if (typeof window.fcWidget.open === 'function') {
-              window.fcWidget.open();
-            }
-          }, 20000);
         }
       }
     };
