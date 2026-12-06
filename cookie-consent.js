@@ -3,7 +3,7 @@
 
   var STORAGE_KEY = 'samt_cookie_consent_v1';
   var isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en') ||
-             window.location.pathname.indexOf('/en') === 0;
+             /^\/en(\/|$)/.test(window.location.pathname); // not "/enterprise.html"
 
   var privacyUrl = isEn ? '/en/datenschutz.html' : '/datenschutz.html';
   var imprintUrl = isEn ? '/en/impressum.html' : '/impressum.html';
@@ -96,8 +96,8 @@
       '.samt-cookie-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }',
       '.samt-cookie-slider { width: 44px; height: 24px; background: #0d1a22; border: 1px solid rgba(255,255,255,0.18); border-radius: 9999px; transition: all 0.2s ease; position: relative; }',
       '.samt-cookie-slider::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: #94a3b8; border-radius: 50%; transition: all 0.2s ease; }',
-      '.samt-cookie-toggle input:checked + .samt-cookie-slider { background: rgba(141, 198, 63, 0.25); border-color: #8dc63f; }',
-      '.samt-cookie-toggle input:checked + .samt-cookie-slider::after { transform: translateX(20px); background: #8dc63f; }',
+      '.samt-cookie-toggle input:checked + .samt-cookie-slider { background: rgba(201, 169, 110, 0.25); border-color: #c9a96e; }',
+      '.samt-cookie-toggle input:checked + .samt-cookie-slider::after { transform: translateX(20px); background: #c9a96e; }',
       '@keyframes samtSlideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }',
       '.samt-cookie-animate { animation: samtSlideUp 0.28s ease-out forwards; }'
     ].join('\n');
@@ -110,13 +110,13 @@
     banner.id = 'samtCookieBanner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', copy.title);
-    banner.className = 'hidden fixed bottom-5 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-[540px] z-[90] bg-[#142630]/95 backdrop-blur-xl border border-[#2ea3f2]/35 rounded-2xl shadow-2xl p-6 text-slate-100 samt-cookie-animate';
+    banner.className = 'hidden fixed bottom-5 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-[540px] z-[90] bg-[#0f1d27]/95 backdrop-blur-xl border border-[#c9a96e]/25 rounded-2xl shadow-2xl p-6 text-slate-100 samt-cookie-animate';
 
     banner.innerHTML =
       '<div class="flex items-start justify-between gap-4 mb-3">' +
         '<div>' +
-          '<div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2ea3f2] font-poppins mb-1">' +
-            '<svg class="w-3.5 h-3.5 text-[#8dc63f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>' +
+          '<div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#c9a96e] font-poppins mb-1">' +
+            '<svg class="w-3.5 h-3.5 text-[#c9a96e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>' +
             '<span>' + copy.badge + '</span>' +
           '</div>' +
           '<h3 class="text-base sm:text-lg font-bold text-white font-poppins">' + copy.title + '</h3>' +
@@ -163,7 +163,7 @@
     modal.className = 'hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm';
 
     modal.innerHTML =
-      '<div class="bg-[#142630] border border-[#2ea3f2]/35 rounded-3xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 text-slate-100 samt-cookie-animate">' +
+      '<div class="bg-[#0f1d27] border border-[#c9a96e]/25 rounded-3xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 text-slate-100 samt-cookie-animate">' +
         '<div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4 mb-5">' +
           '<div>' +
             '<h3 class="text-xl font-bold text-white font-poppins">' + copy.modalTitle + '</h3>' +
@@ -176,16 +176,16 @@
 
         '<div class="space-y-4 mb-6">' +
           // Category 1: Necessary
-          '<div class="bg-[#0d1a22]/80 border border-white/10 rounded-2xl p-4">' +
+          '<div class="bg-[#0a141b]/80 border border-white/10 rounded-2xl p-4">' +
             '<div class="flex items-center justify-between gap-3 mb-1.5">' +
               '<span class="text-sm font-bold text-white font-poppins">' + copy.catNecessaryTitle + '</span>' +
-              '<span class="text-[11px] font-bold text-[#8dc63f] bg-[#8dc63f]/15 border border-[#8dc63f]/30 px-2.5 py-0.5 rounded-full">' + copy.alwaysActive + '</span>' +
+              '<span class="text-[11px] font-bold text-[#c9a96e] bg-[#c9a96e]/15 border border-[#c9a96e]/30 px-2.5 py-0.5 rounded-full">' + copy.alwaysActive + '</span>' +
             '</div>' +
             '<p class="text-xs text-slate-400 leading-relaxed">' + copy.catNecessaryDesc + '</p>' +
           '</div>' +
 
           // Category 2: Analytics
-          '<div class="bg-[#0d1a22]/80 border border-white/10 rounded-2xl p-4">' +
+          '<div class="bg-[#0a141b]/80 border border-white/10 rounded-2xl p-4">' +
             '<div class="flex items-center justify-between gap-3 mb-1.5">' +
               '<label for="samtToggleAnalytics" class="text-sm font-bold text-white font-poppins cursor-pointer">' + copy.catAnalyticsTitle + '</label>' +
               '<label class="samt-cookie-toggle">' +
@@ -197,7 +197,7 @@
           '</div>' +
 
           // Category 3: Functional & Marketing
-          '<div class="bg-[#0d1a22]/80 border border-white/10 rounded-2xl p-4">' +
+          '<div class="bg-[#0a141b]/80 border border-white/10 rounded-2xl p-4">' +
             '<div class="flex items-center justify-between gap-3 mb-1.5">' +
               '<label for="samtToggleMarketing" class="text-sm font-bold text-white font-poppins cursor-pointer">' + copy.catMarketingTitle + '</label>' +
               '<label class="samt-cookie-toggle">' +

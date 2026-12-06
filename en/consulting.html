@@ -13,10 +13,10 @@
   <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-192x192.png" sizes="192x192" />
   <link rel="apple-touch-icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-180x180.png" />
   
-  <!-- Fonts: Poppins (Headings from samt.ag) & Inter / Open Sans -->
+  <!-- Fonts: Cormorant Garamond (display serif) & Inter (text/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS with samt.ag authentic color palette -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,21 +25,24 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            poppins: ['Poppins', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            poppins: ['Inter', 'system-ui', 'sans-serif'], // legacy class name, now the UI sans
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
           },
           colors: {
             samt: {
-              navy: '#142630',         // Dominant Swiss Rhine Navy background from samt.ag
-              navyDark: '#0d1a22',     // Deep page background
-              card: '#1a303d',         // Elevated card background
-              cardHover: '#203947',    // Card hover state
-              blue: '#2ea3f2',         // Official samt.ag primary accent (cerulean blue)
-              blueHover: '#1b87d2',    // Primary button hover
-              green: '#8dc63f',        // Official samt.ag lime/apple accent
-              greenHover: '#7cb534',   // Secondary button hover
-              border: 'rgba(46, 163, 242, 0.22)',
-              borderSubtle: 'rgba(255, 255, 255, 0.08)'
+              navy: '#0f1d27',         // Refined Rhine navy
+              navyDark: '#0a141b',     // Ink page background
+              card: '#12222d',         // Elevated surface
+              cardHover: '#172a37',
+              blue: '#2ea3f2',         // Brand cerulean — primary action colour
+              blueHover: '#1b8ad6',
+              green: '#c9a96e',        // Accent: champagne gold (brand lime was #8dc63f)
+              greenHover: '#b8975b',
+              gold: '#c9a96e',
+              ivory: '#f6f2ea',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderSubtle: 'rgba(255, 255, 255, 0.06)'
             }
           }
         }
@@ -90,74 +93,54 @@
       }
     };
   </script>
+  <!-- Premium theme layer (shared across all pages) -->
+  <link rel="stylesheet" href="/assets/css/premium.css">
+  <script src="/assets/js/premium.js" defer></script>
 </head>
 
 <body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
   
-<div class="bg-samt-navyDark border-b border-samt-blue/30 py-2.5 px-4 sticky top-0 z-[60] text-xs shadow-md">
-  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center space-x-2 text-slate-300">
-      <span class="inline-block w-2 h-2 rounded-full bg-samt-green animate-pulse"></span>
-      <span class="font-bold text-white font-poppins">Stitch Prototype:</span>
-      <span class="text-slate-400 hidden sm:inline">5 Connected Main Pages (DACH / EN)</span>
-    </div>
-    <div class="flex items-center space-x-1 sm:space-x-2">
-      <a href="./" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">1. Home</a>
-      <a href="akademie.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">2. Academy</a>
-      <a href="consulting.html" class="px-2.5 py-1 rounded-md transition-all bg-samt-blue text-white font-bold shadow">3. Club</a>
-      <a href="enterprise.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">4. Enterprise</a>
-      <a href="performance.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">5. Ads &amp; Calculator</a>
-    </div>
-  </div>
-</div>
-
-  
-<header class="w-full relative z-50 bg-samt-navy/80 backdrop-blur-md border-b border-white/10 px-6 lg:px-12 py-4">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <!-- Brand Logo: Official light logo from samt.ag -->
-    <a href="./" class="flex items-center space-x-3 group">
-      <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" />
+<a class="lux-skip" href="#main">Skip to content</a>
+<header class="lux-header" id="siteHeader">
+  <div class="lux-header__inner">
+    <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <span class="lux-wordmark" aria-hidden="true">SAMT<small>AG</small></span>
     </a>
 
-    <!-- Center Navigation -->
-    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-200">
-      <a href="akademie.html" class="hover:text-samt-blue transition-colors">Academy</a>
-      <a href="consulting.html" class="text-samt-blue font-semibold border-b-2 border-samt-blue pb-1 transition-colors">Club</a>
-      <a href="enterprise.html" class="hover:text-samt-blue transition-colors">Enterprise</a>
-      <a href="performance.html" class="hover:text-samt-blue transition-colors">Ads</a>
-      <a href="./#ueber-uns" class="hover:text-samt-blue transition-colors">About Us</a>
+    <nav class="lux-nav" aria-label="Main navigation">
+        <a href="akademie.html">Academy</a>
+        <a href="consulting.html" aria-current="page">Business Club</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="performance.html">Performance Ads</a>
+        <a href="./#ueber-uns">About Us</a>
     </nav>
 
-    <!-- Right Controls: Login, Language Dropdown & Primary CTA -->
-    <div class="flex items-center space-x-3 sm:space-x-4">
-      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white transition-colors bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full border border-white/10">
-        <svg class="w-3.5 h-3.5 mr-1.5 text-samt-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-        Login
-      </a>
-
-      <!-- Language Dropdown -->
-      <div class="relative" id="langDropdownContainer">
-        <button type="button" onclick="document.getElementById('langDropdownMenu').classList.toggle('hidden')" class="inline-flex items-center space-x-2 text-xs font-extrabold text-white bg-[#233554] hover:bg-[#2c4268] px-3.5 py-2 rounded-lg border border-white/15 transition-colors focus:outline-none shadow-sm font-poppins">
-          <span>GB</span>
-          <span class="text-[10px] leading-none">▼</span>
-        </button>
-        <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-40 bg-[#f9f6f0] rounded-xl shadow-2xl overflow-hidden z-50 border border-black/10">
-          <a href="../consulting.html" class="flex items-center px-4 py-3 text-sm bg-white hover:bg-[#f5efe2]/60 border-b border-black/5 transition-colors">
-            <span class="text-xs font-bold text-[#5a6a85] w-7">DE</span>
-            <span class="font-medium text-[#1e293b]">Deutsch</span>
-          </a>
-          <a href="consulting.html" class="flex items-center px-4 py-3 text-sm bg-[#f5efe2] transition-colors">
-            <span class="text-xs font-bold text-[#c6922c] w-7">GB</span>
-            <span class="font-bold text-[#c6922c]">English</span>
-          </a>
-        </div>
+    <div class="lux-actions">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Language">
+        <a href="../consulting.html" hreflang="de" lang="de">DE</a><span></span><a href="consulting.html" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
-
-      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-samt-blue/30 transition-all transform hover:-translate-y-0.5 font-poppins">
-        Book a Call
-        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-      </a>
+      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--sm">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      <button type="button" class="lux-burger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button>
     </div>
+  </div>
+
+  <div class="lux-mobile" id="mobileMenu" hidden>
+    <nav class="lux-mobile__nav" aria-label="Main navigation">
+        <a href="akademie.html">Academy</a>
+        <a href="consulting.html" aria-current="page">Business Club</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="performance.html">Performance Ads</a>
+        <a href="./#ueber-uns">About Us</a>
+    </nav>
+    <div class="lux-mobile__meta">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Language">
+        <a href="../consulting.html" hreflang="de" lang="de">DE</a><span></span><a href="consulting.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      </div>
+    </div>
+    <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
   </div>
 </header>
 <script>
@@ -169,6 +152,7 @@
     }
   });
 </script>
+<main id="main">
 
 
   <!-- Hero Section -->
@@ -182,7 +166,7 @@
     </h1>
 
     <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
-      The standardized consulting program on samt.ag: collaborative expert consulting for all participants, the ideal training environment to upskill internal sales and marketing teams, proven phone &amp; sales scripts, n8n automation code, and turnkey templates.
+      Expert consulting as a group, training for your internal teams – and a library of proven scripts, n8n code and turnkey templates.
     </p>
 
     <div class="flex justify-center">
@@ -199,7 +183,7 @@
         <div class="w-10 h-10 rounded-lg bg-samt-blue/15 border border-samt-blue/30 text-samt-blue flex items-center justify-center font-bold mb-4 font-poppins">1</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">Collaborative Live Consulting</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Regular interactive group calls for all members: strategic guidance, market trends, and live Q&amp;A sessions without isolated silos. Brainstorming for your specific solutions, e.g., target customer segments, refining offers, media planning, brand development, branding, sales pitch drafts …
+          Regular group calls on strategy, market trends and your questions. Joint brainstorming – from customer segments and offers to branding and sales pitch.
         </p>
       </div>
 
@@ -207,7 +191,7 @@
         <div class="w-10 h-10 rounded-lg bg-samt-green/15 border border-samt-green/30 text-samt-green flex items-center justify-center font-bold mb-4 font-poppins">2</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">Internal Team Training &amp; Coaching</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          A structured framework to continuously develop your internal sales and marketing staff to peak performance in direct exchange with our experts. Discussion of concrete challenges and collaborative solution development within the team. We assist in setting up KPIs, evaluating initiatives, and conducting reviews to achieve those KPIs.
+          Your sales and marketing teams grow in direct exchange with top experts. We solve real challenges together, define KPIs and guide you to hit them.
         </p>
       </div>
 
@@ -215,7 +199,7 @@
         <div class="w-10 h-10 rounded-lg bg-samt-blue/15 border border-samt-blue/30 text-samt-blue flex items-center justify-center font-bold mb-4 font-poppins">3</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">Extensive Script &amp; Code Library</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          A vast repository of ready-to-deploy sales scripts, closing playbooks, n8n workflow JSON code, CRM blueprints, and SOPs available for instant download. We develop code and scripts driven by group interest and publish them in anonymized form. Examples include integrations (APIs, MCPs) connecting CRMs to AI tools like Claude, or scripts for automatically gathering target prospect addresses from the web.
+          Ready-to-use sales scripts, closing playbooks, n8n workflows, CRM blueprints and SOPs to download. New assets are built on group demand and shared anonymized – such as CRM integrations (APIs, MCPs) with AI tools like Claude.
         </p>
       </div>
 
@@ -223,7 +207,7 @@
         <div class="w-10 h-10 rounded-lg bg-samt-green/15 border border-samt-green/30 text-samt-green flex items-center justify-center font-bold mb-4 font-poppins">4</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">B2B Network &amp; Best-Practice Exchange</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Open exchange with like-minded B2B entrepreneurs, partnerships, and network synergies — without artificial gamification awards. Whether connecting with clients in the network or talented staff: we share what works and facilitate introductions wherever it makes sense.
+          Exchange among B2B entrepreneurs – real partnerships, no gamification. We share what works and connect clients and talent wherever it makes sense.
         </p>
       </div>
     </div>
@@ -236,49 +220,53 @@
         Admission by Application &amp; Qualification Call
       </h2>
       <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
-        The Business Club is designed for established B2B entrepreneurs and executives looking to elevate their sales organization to the next level.
+        For established B2B entrepreneurs and executives ready to take their sales to the next level.
       </p>
       <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="inline-flex items-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-sm px-8 py-4 rounded-full transition-all font-poppins">
         Schedule an Application Call →
       </a>
     </div>
   </section>
+</main>
 
-  
-<footer class="bg-samt-navyDark border-t border-samt-border pt-16 pb-12 px-6 sm:px-12 text-slate-400">
-  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-    <div>
-      <div class="flex items-center space-x-3 mb-3">
-        <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-8 w-auto object-contain" />
+<footer class="lux-footer">
+  <div class="lux-footer__inner">
+    <div class="lux-footer__top">
+      <div>
+        <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <span class="lux-wordmark" aria-hidden="true">SAMT<small>AG</small></span>
+    </a>
+        <p class="lux-footer__claim">Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.</p>
+        <p class="lux-footer__note">Support via website chat widget or exclusive WhatsApp group · <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">samt.learnhouse.io</a></p>
+        <div class="lux-footer__cta"><a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--ghost lux-btn--sm" style="display:inline-flex">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></div>
       </div>
-      <p class="text-sm text-slate-400 max-w-lg leading-relaxed">
-        Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.
-      </p>
-      <p class="text-xs text-slate-500 mt-3 flex flex-wrap items-center gap-2">
-        <span>Support via website chat widget or exclusive WhatsApp group</span>
-        <span>•</span>
-        <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="text-samt-blue hover:underline">samt.learnhouse.io</a>
-      </p>
+      <nav aria-label="Footer navigation">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="akademie.html">Academy</a></li>
+          <li><a href="consulting.html" aria-current="page">Business Club</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+          <li><a href="performance.html">Ads &amp; Performance</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="./#ueber-uns">About Us</a></li>
+          <li><a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">Login</a></li>
+          <li><a href="impressum.html#compliance">Compliance</a></li>
+        </ul>
+      </div>
     </div>
-    
-    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300 font-medium">
-      <a href="akademie.html" class="hover:text-samt-blue transition">Academy</a>
-      <a href="consulting.html" class="hover:text-samt-blue transition">Business Club</a>
-      <a href="enterprise.html" class="hover:text-samt-blue transition">Enterprise</a>
-      <a href="performance.html" class="hover:text-samt-blue transition">Ads &amp; Performance</a>
-      <a href="./#ueber-uns" class="hover:text-samt-blue transition">About Us</a>
-      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hover:text-samt-blue transition">Login</a>
-    </div>
-  </div>
-
-  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-    <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
-    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-      <a href="impressum.html" class="hover:text-slate-300 transition">Imprint</a>
-      <a href="agb.html" class="hover:text-slate-300 transition">Terms</a>
-      <a href="datenschutz.html" class="hover:text-slate-300 transition">Privacy</a>
-      <a href="impressum.html#compliance" class="hover:text-slate-300 transition">Compliance</a>
-      <button type="button" onclick="window.openCookieSettings && window.openCookieSettings()" class="hover:text-slate-300 transition cursor-pointer">Cookie Settings</button>
+    <div class="lux-footer__bottom">
+      <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
+      <div class="lux-footer__legal">
+        <a href="impressum.html">Imprint</a>
+        <a href="agb.html">Terms</a>
+        <a href="datenschutz.html">Privacy</a>
+        <button type="button" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie Settings</button>
+      </div>
     </div>
   </div>
 </footer>

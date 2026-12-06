@@ -13,10 +13,10 @@
   <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-192x192.png" sizes="192x192" />
   <link rel="apple-touch-icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-180x180.png" />
   
-  <!-- Fonts: Poppins (Headings from samt.ag) & Inter / Open Sans -->
+  <!-- Fonts: Cormorant Garamond (display serif) & Inter (text/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS with samt.ag authentic color palette -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,21 +25,24 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            poppins: ['Poppins', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            poppins: ['Inter', 'system-ui', 'sans-serif'], // legacy class name, now the UI sans
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
           },
           colors: {
             samt: {
-              navy: '#142630',         // Dominant Swiss Rhine Navy background from samt.ag
-              navyDark: '#0d1a22',     // Deep page background
-              card: '#1a303d',         // Elevated card background
-              cardHover: '#203947',    // Card hover state
-              blue: '#2ea3f2',         // Official samt.ag primary accent (cerulean blue)
-              blueHover: '#1b87d2',    // Primary button hover
-              green: '#8dc63f',        // Official samt.ag lime/apple accent
-              greenHover: '#7cb534',   // Secondary button hover
-              border: 'rgba(46, 163, 242, 0.22)',
-              borderSubtle: 'rgba(255, 255, 255, 0.08)'
+              navy: '#0f1d27',         // Refined Rhine navy
+              navyDark: '#0a141b',     // Ink page background
+              card: '#12222d',         // Elevated surface
+              cardHover: '#172a37',
+              blue: '#2ea3f2',         // Brand cerulean — primary action colour
+              blueHover: '#1b8ad6',
+              green: '#c9a96e',        // Accent: champagne gold (brand lime was #8dc63f)
+              greenHover: '#b8975b',
+              gold: '#c9a96e',
+              ivory: '#f6f2ea',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderSubtle: 'rgba(255, 255, 255, 0.06)'
             }
           }
         }
@@ -90,74 +93,54 @@
       }
     };
   </script>
+  <!-- Premium theme layer (shared across all pages) -->
+  <link rel="stylesheet" href="/assets/css/premium.css">
+  <script src="/assets/js/premium.js" defer></script>
 </head>
 
 <body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
   
-<div class="bg-samt-navyDark border-b border-samt-blue/30 py-2.5 px-4 sticky top-0 z-[60] text-xs shadow-md">
-  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center space-x-2 text-slate-300">
-      <span class="inline-block w-2 h-2 rounded-full bg-samt-green animate-pulse"></span>
-      <span class="font-bold text-white font-poppins">Stitch Prototype:</span>
-      <span class="text-slate-400 hidden sm:inline">5 Connected Main Pages (DACH / EN)</span>
-    </div>
-    <div class="flex items-center space-x-1 sm:space-x-2">
-      <a href="./" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">1. Home</a>
-      <a href="akademie.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">2. Academy</a>
-      <a href="consulting.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">3. Club</a>
-      <a href="enterprise.html" class="px-2.5 py-1 rounded-md transition-all text-slate-300 hover:text-white hover:bg-white/10">4. Enterprise</a>
-      <a href="performance.html" class="px-2.5 py-1 rounded-md transition-all bg-samt-blue text-white font-bold shadow">5. Ads &amp; Calculator</a>
-    </div>
-  </div>
-</div>
-
-  
-<header class="w-full relative z-50 bg-samt-navy/80 backdrop-blur-md border-b border-white/10 px-6 lg:px-12 py-4">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <!-- Brand Logo: Official light logo from samt.ag -->
-    <a href="./" class="flex items-center space-x-3 group">
-      <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" />
+<a class="lux-skip" href="#main">Skip to content</a>
+<header class="lux-header" id="siteHeader">
+  <div class="lux-header__inner">
+    <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <span class="lux-wordmark" aria-hidden="true">SAMT<small>AG</small></span>
     </a>
 
-    <!-- Center Navigation -->
-    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-200">
-      <a href="akademie.html" class="hover:text-samt-blue transition-colors">Academy</a>
-      <a href="consulting.html" class="hover:text-samt-blue transition-colors">Club</a>
-      <a href="enterprise.html" class="hover:text-samt-blue transition-colors">Enterprise</a>
-      <a href="performance.html" class="text-samt-blue font-semibold border-b-2 border-samt-blue pb-1 transition-colors">Ads</a>
-      <a href="./#ueber-uns" class="hover:text-samt-blue transition-colors">About Us</a>
+    <nav class="lux-nav" aria-label="Main navigation">
+        <a href="akademie.html">Academy</a>
+        <a href="consulting.html">Business Club</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="performance.html" aria-current="page">Performance Ads</a>
+        <a href="./#ueber-uns">About Us</a>
     </nav>
 
-    <!-- Right Controls: Login, Language Dropdown & Primary CTA -->
-    <div class="flex items-center space-x-3 sm:space-x-4">
-      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white transition-colors bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full border border-white/10">
-        <svg class="w-3.5 h-3.5 mr-1.5 text-samt-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-        Login
-      </a>
-
-      <!-- Language Dropdown -->
-      <div class="relative" id="langDropdownContainer">
-        <button type="button" onclick="document.getElementById('langDropdownMenu').classList.toggle('hidden')" class="inline-flex items-center space-x-2 text-xs font-extrabold text-white bg-[#233554] hover:bg-[#2c4268] px-3.5 py-2 rounded-lg border border-white/15 transition-colors focus:outline-none shadow-sm font-poppins">
-          <span>GB</span>
-          <span class="text-[10px] leading-none">▼</span>
-        </button>
-        <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-40 bg-[#f9f6f0] rounded-xl shadow-2xl overflow-hidden z-50 border border-black/10">
-          <a href="../performance.html" class="flex items-center px-4 py-3 text-sm bg-white hover:bg-[#f5efe2]/60 border-b border-black/5 transition-colors">
-            <span class="text-xs font-bold text-[#5a6a85] w-7">DE</span>
-            <span class="font-medium text-[#1e293b]">Deutsch</span>
-          </a>
-          <a href="performance.html" class="flex items-center px-4 py-3 text-sm bg-[#f5efe2] transition-colors">
-            <span class="text-xs font-bold text-[#c6922c] w-7">GB</span>
-            <span class="font-bold text-[#c6922c]">English</span>
-          </a>
-        </div>
+    <div class="lux-actions">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Language">
+        <a href="../performance.html" hreflang="de" lang="de">DE</a><span></span><a href="performance.html" hreflang="en" lang="en" aria-current="true">EN</a>
       </div>
-
-      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-samt-blue/30 transition-all transform hover:-translate-y-0.5 font-poppins">
-        Book a Call
-        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-      </a>
+      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--sm">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      <button type="button" class="lux-burger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button>
     </div>
+  </div>
+
+  <div class="lux-mobile" id="mobileMenu" hidden>
+    <nav class="lux-mobile__nav" aria-label="Main navigation">
+        <a href="akademie.html">Academy</a>
+        <a href="consulting.html">Business Club</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="performance.html" aria-current="page">Performance Ads</a>
+        <a href="./#ueber-uns">About Us</a>
+    </nav>
+    <div class="lux-mobile__meta">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Language">
+        <a href="../performance.html" hreflang="de" lang="de">DE</a><span></span><a href="performance.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      </div>
+    </div>
+    <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
   </div>
 </header>
 <script>
@@ -169,6 +152,7 @@
     }
   });
 </script>
+<main id="main">
 
 
   <!-- 1. Hero Section -->
@@ -182,7 +166,7 @@
     </h1>
 
     <p class="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed mb-10">
-      We combine AI-powered campaign targeting, forensic user behavior analysis with Microsoft Clarity, and systematic conversion process optimization into a measurable growth system. Less wasted ad spend, lower acquisition costs, and maximum Return on Ad Spend (ROAS).
+      AI targeting, user analysis with Microsoft Clarity and conversion optimization – united into one measurable growth system. Less waste. Lower acquisition costs. Maximum ROAS.
     </p>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -203,7 +187,7 @@
         Two Paths to Measurable Campaign Growth
       </h2>
       <p class="text-slate-300 text-base leading-relaxed">
-        Every business model has its own sales cycle. That is why we align our compensation and campaign governance precisely with how your customers buy — transparent, partnership-driven, and engineered for sustainable profitability.
+        Our compensation follows how your customers buy – transparent, partnership-driven, built for sustainable profitability.
       </p>
     </div>
 
@@ -220,11 +204,11 @@
             </div>
             <div>
               <span class="text-white font-semibold block mb-1">Structure:</span>
-              Performance-based partnership without a fixed monthly base fee (<strong>€0 monthly base retainer</strong>).
+              Performance-based, no fixed costs (<strong>€0 monthly base retainer</strong>).
             </div>
             <div class="p-4 bg-samt-navyDark/80 border border-samt-green/30 rounded-xl text-samt-green">
               <span class="font-bold block mb-1">Core Principle (50% Profit Share):</span>
-              We participate exclusively in the incremental net profit generated by our campaigns and conversion optimizations compared to your previous baseline (incremental contribution margin / ROAS).
+              We earn only on the incremental net profit over your baseline (incremental contribution margin / ROAS).
             </div>
           </div>
         </div>
@@ -242,11 +226,11 @@
             </div>
             <div>
               <span class="text-white font-semibold block mb-1">Structure:</span>
-              Individually calculated management and scaling model tailored to your target markets, channels, and pipeline goals (minimum ad spend from €2,000 / month).
+              Individually calculated by target markets, channels and pipeline goals (minimum ad spend from €2,000 / month).
             </div>
             <div class="p-4 bg-samt-navyDark/80 border border-samt-blue/30 rounded-xl text-slate-200">
               <span class="font-bold text-samt-blue block mb-1">Core Principle:</span>
-              Full cost transparency and bespoke campaign steering across all touchpoints — from the very first click to the qualified deal closed in your CRM.
+              Full cost transparency – from the first click to the deal closed in your CRM.
             </div>
           </div>
         </div>
@@ -264,15 +248,15 @@
   <section class="py-12 px-6 sm:px-12 max-w-5xl mx-auto">
     <div class="bg-samt-card border border-samt-border rounded-3xl p-8 sm:p-12 shadow-2xl">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold text-samt-blue uppercase tracking-widest font-poppins">Transparent B2B Calculator (for Model 2 for clients without a full online checkout)</span>
+        <span class="text-xs font-bold text-samt-blue uppercase tracking-widest font-poppins">Transparent B2B Calculator · Model 2</span>
         <h2 class="text-2xl sm:text-4xl font-bold font-poppins text-white mt-2">
           Interactive Campaign Price Calculator
         </h2>
         <p class="text-sm text-slate-300 mt-3">
-          Calculate your monthly management fee based on your ad spend, channels, and service tier.
+          Your monthly fee – by ad spend, channels and service tier.
         </p>
         <p class="text-sm text-samt-blue font-medium mt-2">
-          In both cases, we help optimize the conversion channel and ROAS measurement.
+          In both models, we optimize your conversion channel and ROAS measurement.
         </p>
       </div>
 
@@ -359,7 +343,7 @@
           REAL-WORLD SCALING CASE STUDY
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold font-poppins text-white leading-tight">
-          How ClaimFlights Reduced Ad Spend and Increased Conversion Value Through AI Targeting and a Strict ROAS Focus
+          ClaimFlights: Lower Ad Spend, Higher Conversion Value – Through AI Targeting and a ROAS Focus.
         </h2>
       </div>
 
@@ -391,7 +375,7 @@
           <div class="bg-samt-navyDark/60 border border-white/10 p-6 rounded-2xl">
             <h3 class="text-lg font-bold text-amber-400 font-poppins mb-3">Initial Situation &amp; Challenge</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
-              In the fiercely competitive market for air passenger rights and EU-261 compensation, high CPCs and broad targeting waste quickly push acquisition costs into unprofitable territory — especially with "basket sizes" ranging from €250 claims up to €10,000 cases. Traditional campaigns often optimize purely for cheap clicks or form starts regardless of whether the claim is actually valuable and legally enforceable — which is why contribution-margin and ROAS optimization focused on lucrative cases is critical.
+              Air passenger rights (EU 261) is a fiercely competitive market: high CPCs, broad waste, claim values from €250 to €10,000. Traditional campaigns optimize for cheap clicks – not for whether a claim is valuable and enforceable. Hence: contribution-margin and ROAS optimization on lucrative cases.
             </p>
           </div>
 
@@ -400,15 +384,15 @@
             <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
               <li class="flex items-start">
                 <span class="text-samt-green font-bold mr-2">✓</span>
-                <span><strong class="text-white">Ad Spend Significantly Reduced:</strong> In full-year 2025, total ad costs dropped to €41,625.11 (a reduction of −€9,744.01 compared to the prior period), while simultaneously generating 7,924,088 impressions (+5,522,572 vs. prior period) and 1,226.17 conversions.</span>
+                <span><strong class="text-white">Ad Spend Significantly Reduced:</strong> €41,625.11 in 2025 (−€9,744.01 vs. prior period) – with 7,924,088 impressions (+5,522,572) and 1,226.17 conversions.</span>
               </li>
               <li class="flex items-start">
                 <span class="text-samt-green font-bold mr-2">✓</span>
-                <span><strong class="text-white">Conversion Value Massively Increased:</strong> Total conversion value rose to €208,176.40 (+€23,947.77 compared to the prior period).</span>
+                <span><strong class="text-white">Conversion Value Massively Increased:</strong> €208,176.40 (+€23,947.77 vs. prior period).</span>
               </li>
               <li class="flex items-start">
                 <span class="text-samt-green font-bold mr-2">✓</span>
-                <span><strong class="text-white">Strong ROAS Driven by AI Bidding:</strong> Across the entire year, the Conversion Value to Cost ratio (ROAS) reached 5.00 (+1.41 vs. prior period) — meaning every €1.00 invested in ad spend generated an average of €5.00 in conversion value.</span>
+                <span><strong class="text-white">Strong ROAS Driven by AI Bidding:</strong> ROAS 5.00 (+1.41): every €1.00 of ad spend returned €5.00 in conversion value on average.</span>
               </li>
             </ul>
           </div>
@@ -419,28 +403,28 @@
           <div>
             <h3 class="text-xl font-bold text-white font-poppins mb-3">The Strategy</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-              Instead of chasing raw traffic volume, the entire campaign and conversion architecture was re-engineered around value-based AI targeting (ROAS focus) and frictionless user guidance:
+              Value over traffic volume – the entire architecture was rebuilt around value-based AI targeting and frictionless user guidance:
             </p>
 
             <div class="space-y-5">
               <div class="p-4 bg-samt-card/80 border border-white/5 rounded-xl">
                 <h4 class="text-sm font-bold text-samt-blue font-poppins mb-1">1. Value-Based AI Targeting (Value-Based Bidding)</h4>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  AI-driven campaign models (including Performance Max and high-intent search campaigns) were trained specifically on actual conversion value rather than mere clicks. Budgets were systematically reallocated away from low-yield regions and concentrated on high-purchasing-power, high-converting audiences and flight routes.
+                  Performance Max and high-intent search campaigns, trained on real conversion value instead of clicks. Budget moved out of waste – into high-value audiences and flight routes.
                 </p>
               </div>
 
               <div class="p-4 bg-samt-card/80 border border-white/5 rounded-xl">
                 <h4 class="text-sm font-bold text-samt-green font-poppins mb-1">2. Elimination of Funnel Friction</h4>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  By analyzing real user sessions with Microsoft Clarity, drop-off bottlenecks within the multi-step claim eligibility check (especially on mobile devices) were identified and resolved.
+                  Microsoft Clarity revealed drop-off points in the claim check – especially on mobile – which were then fixed.
                 </p>
               </div>
 
               <div class="p-4 bg-samt-card/80 border border-white/5 rounded-xl">
                 <h4 class="text-sm font-bold text-samt-blue font-poppins mb-1">3. Precise Signal Feedback Loop</h4>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Clean conversion tracking via Google Tags and privacy-compliant signal transmission fed real-time data back to the ad algorithms on which inquiries generated the highest contribution margin.
+                  Clean, privacy-compliant tracking shows the algorithms in real time which inquiries deliver the highest contribution margin.
                 </p>
               </div>
             </div>
@@ -465,20 +449,20 @@
         <div class="text-xs font-bold text-samt-blue uppercase tracking-wider mb-2 font-poppins">Service 1</div>
         <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 font-poppins">AI Targeting &amp; ROAS-Driven Campaign Architecture</h3>
         <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          Modern ad platforms like Google Ads, YouTube, LinkedIn, and Meta operate with powerful AI bidding strategies — yet they are only as good as the data you feed them.
+          AI bidding on Google, YouTube, LinkedIn and Meta is only as good as its data.
         </p>
         <ul class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <li class="flex items-start">
             <span class="text-samt-blue font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Value-Based Bidding &amp; Audience Signals:</strong> We align your campaigns not around cheap leads, but around real revenue and contribution margin values. Using first-party data, high-intent in-market signals, and precise negative lists, the AI pinpoints the exact decision-makers and customers with the highest deal value.</span>
+            <span><strong class="text-white">Value-Based Bidding &amp; Audience Signals:</strong> Built around real revenue and contribution margin, not cheap leads. First-party data and in-market signals guide the AI to the decision-makers with the highest deal value.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-blue font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Continuous Budget Allocation:</strong> Campaigns delivering above-average ROAS are systematically scaled, while budgets are immediately shifted if efficiency dips or audience saturation occurs.</span>
+            <span><strong class="text-white">Continuous Budget Allocation:</strong> Scale the winners, shift budget from the rest – immediately.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-blue font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Multi-Channel Orchestration:</strong> Seamless integration of high-intent search campaigns (Google Search), data-driven Performance Max structures, B2B Account-Based Marketing (LinkedIn), and intelligent retargeting.</span>
+            <span><strong class="text-white">Multi-Channel Orchestration:</strong> Google Search, Performance Max, LinkedIn ABM and retargeting – seamlessly combined.</span>
           </li>
         </ul>
       </div>
@@ -488,20 +472,20 @@
         <div class="text-xs font-bold text-samt-green uppercase tracking-wider mb-2 font-poppins">Service 2</div>
         <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 font-poppins">Behavioral Analytics &amp; UX Forensics with Microsoft Clarity</h3>
         <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          Buying clicks is easy — understanding why visitors fail to convert determines your profit. With Microsoft Clarity, we make the real behavior of your visitors across your website and forms visible.
+          Buying clicks is easy. Profit depends on why visitors don’t convert – Microsoft Clarity makes it visible.
         </p>
         <ul class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <li class="flex items-start">
             <span class="text-samt-green font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Heatmaps &amp; Scroll-Depth Analysis:</strong> We see exactly which elements capture attention, where users scroll past critical value propositions, and which calls-to-action get ignored.</span>
+            <span><strong class="text-white">Heatmaps &amp; Scroll-Depth Analysis:</strong> What captures attention, what gets scrolled past and what gets ignored.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-green font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Session Replays:</strong> Anonymized video recordings of real visits show us the exact moments where prospects hesitate, get confused, or abandon the funnel.</span>
+            <span><strong class="text-white">Session Replays:</strong> Anonymized recordings show where prospects hesitate or drop off.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-green font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Frustration Signal Detection:</strong> We systematically identify Rage Clicks (repeated rapid clicking on non-responsive elements), Dead Clicks (clicks on unlinked elements), and Quick Backs (immediate bounces), particularly on mobile devices.</span>
+            <span><strong class="text-white">Frustration Signal Detection:</strong> Rage clicks, dead clicks and quick backs – especially on mobile.</span>
           </li>
         </ul>
       </div>
@@ -511,20 +495,20 @@
         <div class="text-xs font-bold text-samt-blue uppercase tracking-wider mb-2 font-poppins">Service 3</div>
         <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 font-poppins">Conversion Process Optimization (CRO &amp; Funnel Engineering)</h3>
         <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          Every unnecessary form field, ambiguous headline, or loading delay costs real money. We optimize the entire journey from the initial click to the submitted lead or completed checkout.
+          Every unnecessary step costs money. We optimize the path from first click to lead or checkout.
         </p>
         <ul class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <li class="flex items-start">
             <span class="text-samt-blue font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Mobile-First Form &amp; Checkout Optimization:</strong> With 65–70%+ of traffic often coming from mobile devices, we streamline input masks, integrate autocomplete features, and eliminate technical hurdles during document uploads or digital signatures.</span>
+            <span><strong class="text-white">Mobile-First Form &amp; Checkout Optimization:</strong> Often 65–70%+ of traffic is mobile: lean forms, autocomplete, frictionless uploads and signatures.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-blue font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Landing Page Architecture &amp; Message Match:</strong> We align ad copy and destination pages seamlessly, placing relevant trust signals (reviews, case studies, guarantees) right where the user makes a decision.</span>
+            <span><strong class="text-white">Landing Page Architecture &amp; Message Match:</strong> Ad and landing page speak one language. Trust signals sit where decisions are made.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-blue font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Structured A/B Testing:</strong> Changes are never based on guesswork, but on data-backed hypotheses derived from Clarity and Analytics insights that are systematically tested against each other.</span>
+            <span><strong class="text-white">Structured A/B Testing:</strong> Data, not guesswork: hypotheses from Clarity and Analytics, systematically tested.</span>
           </li>
         </ul>
       </div>
@@ -534,20 +518,20 @@
         <div class="text-xs font-bold text-samt-green uppercase tracking-wider mb-2 font-poppins">Service 4</div>
         <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 font-poppins">End-to-End Attribution, Server-Side Tracking &amp; CRM Integration</h3>
         <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          Without a clean data foundation, every AI campaign flies blind. We close the gap between the marketing click and actual closed revenue in sales.
+          Without clean data, every AI campaign flies blind. We connect the click to actual revenue.
         </p>
         <ul class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <li class="flex items-start">
             <span class="text-samt-green font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Server-Side Tracking &amp; Enhanced Conversions:</strong> To compensate for data loss caused by cookie restrictions and ad blockers, we implement modern GDPR- and Swiss nDSG-compliant tracking including encrypted conversion signal transmission.</span>
+            <span><strong class="text-white">Server-Side Tracking &amp; Enhanced Conversions:</strong> GDPR- and Swiss nDSG-compliant tracking with encrypted signals offsets losses from cookie restrictions and ad blockers.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-green font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Offline Conversion Import (CRM Feedback Loop):</strong> Especially in B2B, deals often close days or weeks after the initial phone contact. We feed qualified pipeline stages and real deal values from your CRM (e.g., Freshsales) back into Google &amp; LinkedIn so the algorithm learns which clicks genuinely turn into paying customers.</span>
+            <span><strong class="text-white">Offline Conversion Import (CRM Feedback Loop):</strong> B2B deals often close weeks later, by phone. We feed real deal values from your CRM (e.g., Freshsales) back to Google &amp; LinkedIn – so the algorithm learns which clicks become customers.</span>
           </li>
           <li class="flex items-start">
             <span class="text-samt-green font-bold mr-2.5">•</span>
-            <span><strong class="text-white">Transparent Live Dashboards:</strong> You can monitor in real time at any moment how ad spend, cost per qualified lead, conversion value, and ROAS are performing.</span>
+            <span><strong class="text-white">Transparent Live Dashboards:</strong> Ad spend, cost per lead, conversion value and ROAS – live, at any time.</span>
           </li>
         </ul>
       </div>
@@ -568,7 +552,7 @@
         <div class="w-11 h-11 rounded-xl bg-samt-blue/15 border border-samt-blue/30 text-samt-blue flex items-center justify-center font-bold text-lg mb-5 font-poppins">1</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">Performance &amp; Funnel Audit</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          We analyze your existing campaigns, your tracking architecture, and current user behavior across your landing pages — immediately uncovering where budget is being lost.
+          Campaigns, tracking and landing pages under review – we show you immediately where budget is lost.
         </p>
       </div>
 
@@ -576,7 +560,7 @@
         <div class="w-11 h-11 rounded-xl bg-samt-green/15 border border-samt-green/30 text-samt-green flex items-center justify-center font-bold text-lg mb-5 font-poppins">2</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">Tracking, Clarity &amp; Campaign Setup</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          We implement clean ROAS tracking, set up Microsoft Clarity, eliminate the biggest conversion blockers, and launch the AI-powered campaign architecture.
+          Set up ROAS tracking and Clarity, remove conversion blockers, launch AI campaigns.
         </p>
       </div>
 
@@ -584,7 +568,7 @@
         <div class="w-11 h-11 rounded-xl bg-samt-blue/15 border border-samt-blue/30 text-samt-blue flex items-center justify-center font-bold text-lg mb-5 font-poppins">3</div>
         <h3 class="text-xl font-bold text-white mb-3 font-poppins">Data-Driven Scaling</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Based on real closed deal values and continuous UX analytics, we progressively lower your acquisition costs and scale your most profitable campaigns in a controlled manner.
+          Lower acquisition costs, scale the most profitable campaigns – based on real deal values.
         </p>
       </div>
     </div>
@@ -597,7 +581,7 @@
         Ready to Transition Your Performance Marketing to True ROAS?
       </h2>
       <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-        Let us evaluate together how much untapped potential lies in your current campaigns and conversion process — non-binding and based on your actual numbers.
+        We show you how much potential your campaigns hold – non-binding, based on your numbers.
       </p>
       <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="inline-flex items-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-base px-8 py-4 rounded-full shadow-xl shadow-samt-blue/30 transition-all transform hover:-translate-y-1 font-poppins">
         Book a Free Performance Consultation →
@@ -644,42 +628,46 @@
     document.querySelectorAll('input[name="serviceTier"]').forEach(r => r.addEventListener('change', calculate));
     calculate();
   </script>
+</main>
 
-  
-<footer class="bg-samt-navyDark border-t border-samt-border pt-16 pb-12 px-6 sm:px-12 text-slate-400">
-  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-    <div>
-      <div class="flex items-center space-x-3 mb-3">
-        <img src="https://samt.ag/wp-content/uploads/samt-ag-light-logo.png" alt="SAMT AG" class="h-8 w-auto object-contain" />
+<footer class="lux-footer">
+  <div class="lux-footer__inner">
+    <div class="lux-footer__top">
+      <div>
+        <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <span class="lux-wordmark" aria-hidden="true">SAMT<small>AG</small></span>
+    </a>
+        <p class="lux-footer__claim">Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.</p>
+        <p class="lux-footer__note">Support via website chat widget or exclusive WhatsApp group · <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">samt.learnhouse.io</a></p>
+        <div class="lux-footer__cta"><a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--ghost lux-btn--sm" style="display:inline-flex">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></div>
       </div>
-      <p class="text-sm text-slate-400 max-w-lg leading-relaxed">
-        Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.
-      </p>
-      <p class="text-xs text-slate-500 mt-3 flex flex-wrap items-center gap-2">
-        <span>Support via website chat widget or exclusive WhatsApp group</span>
-        <span>•</span>
-        <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="text-samt-blue hover:underline">samt.learnhouse.io</a>
-      </p>
+      <nav aria-label="Footer navigation">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="akademie.html">Academy</a></li>
+          <li><a href="consulting.html">Business Club</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+          <li><a href="performance.html" aria-current="page">Ads &amp; Performance</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="./#ueber-uns">About Us</a></li>
+          <li><a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">Login</a></li>
+          <li><a href="impressum.html#compliance">Compliance</a></li>
+        </ul>
+      </div>
     </div>
-    
-    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300 font-medium">
-      <a href="akademie.html" class="hover:text-samt-blue transition">Academy</a>
-      <a href="consulting.html" class="hover:text-samt-blue transition">Business Club</a>
-      <a href="enterprise.html" class="hover:text-samt-blue transition">Enterprise</a>
-      <a href="performance.html" class="hover:text-samt-blue transition">Ads &amp; Performance</a>
-      <a href="./#ueber-uns" class="hover:text-samt-blue transition">About Us</a>
-      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="hover:text-samt-blue transition">Login</a>
-    </div>
-  </div>
-
-  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-    <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
-    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-      <a href="impressum.html" class="hover:text-slate-300 transition">Imprint</a>
-      <a href="agb.html" class="hover:text-slate-300 transition">Terms</a>
-      <a href="datenschutz.html" class="hover:text-slate-300 transition">Privacy</a>
-      <a href="impressum.html#compliance" class="hover:text-slate-300 transition">Compliance</a>
-      <button type="button" onclick="window.openCookieSettings && window.openCookieSettings()" class="hover:text-slate-300 transition cursor-pointer">Cookie Settings</button>
+    <div class="lux-footer__bottom">
+      <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
+      <div class="lux-footer__legal">
+        <a href="impressum.html">Imprint</a>
+        <a href="agb.html">Terms</a>
+        <a href="datenschutz.html">Privacy</a>
+        <button type="button" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie Settings</button>
+      </div>
     </div>
   </div>
 </footer>
