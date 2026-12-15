@@ -23,7 +23,8 @@
   --text-muted: #a9b1b8;
   --text-dim: #7d8891;
   --line: rgba(255, 255, 255, 0.08);
-  --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  /* Sans-serif only (client brief): Poppins = samt.ag brand font for headings & logo, Inter for text */
+  --display: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --container: 80rem;
@@ -40,33 +41,28 @@ html body {
 }
 ::selection { background: var(--gold); color: var(--ink); }
 
-/* Headlines: refined serif. !important is needed because every heading
-   carries a Tailwind font/weight utility (font-poppins, font-extrabold). */
+/* Headlines: Poppins (samt.ag brand sans). !important is needed because every
+   heading carries a Tailwind font/weight utility (font-poppins, font-extrabold). */
 html h1, html h2 {
-  font-family: var(--serif) !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.012em !important;
-  line-height: 1.08 !important;
+  font-family: var(--display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.022em !important;
+  line-height: 1.12 !important;
   text-wrap: balance;
 }
 html h3 {
-  font-family: var(--serif) !important;
+  font-family: var(--display) !important;
   font-weight: 600 !important;
-  letter-spacing: -0.005em !important;
-  line-height: 1.2;
+  letter-spacing: -0.012em !important;
+  line-height: 1.3;
 }
-/* The serif runs small — compensate on the largest sizes. */
-html h1.text-4xl, html h2.text-4xl { font-size: 2.6rem; }
+/* Poppins runs wide — temper the very largest Tailwind sizes. */
 @media (min-width: 640px) {
-  html h1.sm\:text-6xl { font-size: 4.1rem; }
-  html h1.sm\:text-5xl, html h2.sm\:text-5xl { font-size: 3.4rem; }
-  html h2.sm\:text-4xl { font-size: 2.85rem; }
+  html h1.sm\:text-6xl { font-size: 3.4rem; }
 }
 @media (min-width: 1024px) {
-  html h1.lg\:text-7xl { font-size: 5.1rem; }
+  html h1.lg\:text-7xl { font-size: 4.1rem; }
 }
-html h3.text-xl { font-size: 1.45rem; }
-html h3.text-2xl { font-size: 1.75rem; }
 
 html .text-white { color: var(--ivory); }
 html .text-slate-100, html .text-slate-200 { color: var(--text); }
@@ -74,12 +70,12 @@ html .text-slate-300 { color: #c3c7c9; }
 html .text-slate-400 { color: var(--text-muted); }
 html .text-slate-500 { color: var(--text-dim); }
 
-/* Gradient headline text → quiet italic gold */
+/* Gradient headline text → quiet gold (upright: no italics with a sans) */
 html .bg-clip-text.text-transparent {
   background-image: none !important;
   color: var(--gold) !important;
   -webkit-text-fill-color: currentColor;
-  font-style: italic;
+  font-style: normal;
 }
 
 /* Eyebrow labels (small uppercase letter-spaced) */
@@ -138,6 +134,14 @@ html a.bg-samt-blue, html button.bg-samt-blue {
   transition: background-color 0.35s var(--ease), transform 0.35s var(--ease);
 }
 
+/* Subpage heroes & legal pages: tighter space below the menu (was 8rem / 5rem) */
+html section.pt-32 { padding-top: 3.5rem; }
+html main#main.py-20 { padding-top: 3rem; }
+@media (min-width: 1024px) {
+  html section.pt-32 { padding-top: 4.5rem; }
+  html main#main.py-20 { padding-top: 3.5rem; }
+}
+
 /* Generous rhythm on large screens */
 @media (min-width: 1024px) {
   html section.py-24 { padding-top: 8.5rem; padding-bottom: 8.5rem; }
@@ -169,16 +173,10 @@ html label:focus-within {
 .lux-brand img { display: none; height: 2.1rem; width: auto; }
 .lux-brand img.is-loaded { display: block; }
 .lux-brand img.is-loaded + .lux-wordmark { display: none; }
+/* Text fallback for the logo: one colour, one font, "SAMT AG" as on samt.ag */
 .lux-wordmark {
-  font-family: var(--serif); font-weight: 600; font-size: 1.55rem;
-  letter-spacing: 0.16em; color: var(--ivory); line-height: 1;
-  display: inline-flex; align-items: baseline; gap: 0.45rem;
-}
-.lux-wordmark small {
-  font-family: var(--sans); font-size: 0.62rem; font-weight: 600;
-  letter-spacing: 0.28em; color: var(--gold);
-  padding-left: 0.5rem; border-left: 1px solid var(--gold-line);
-  transform: translateY(-0.2rem);
+  font-family: var(--display); font-weight: 700; font-size: 1.45rem;
+  letter-spacing: 0.02em; color: #fff; line-height: 1; white-space: nowrap;
 }
 
 /* ---------- Header -------------------------------------------------------- */
@@ -263,8 +261,8 @@ html label:focus-within {
 .lux-mobile[hidden] { display: none; }
 .lux-mobile__nav { display: flex; flex-direction: column; }
 .lux-mobile__nav a {
-  font-family: var(--serif); font-size: 1.6rem; font-weight: 500; letter-spacing: 0;
-  padding: 0.7rem 0; border-bottom: 1px solid var(--line);
+  font-family: var(--display); font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em;
+  padding: 0.8rem 0; border-bottom: 1px solid var(--line);
   display: flex; justify-content: space-between; align-items: center;
 }
 .lux-mobile__nav a[aria-current="page"] { color: var(--gold); }
@@ -287,7 +285,7 @@ html label:focus-within {
 @media (min-width: 1024px) { .lux-footer__inner { padding: 6rem 3rem 3rem; } }
 .lux-footer__top { display: grid; gap: 3rem; grid-template-columns: 1fr; }
 @media (min-width: 768px) { .lux-footer__top { grid-template-columns: 1.4fr 1fr 1fr; } }
-.lux-footer__claim { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; color: var(--ivory); max-width: 26rem; margin: 1.5rem 0 1rem; }
+.lux-footer__claim { font-family: var(--display); font-size: 1.15rem; font-weight: 500; line-height: 1.4; color: var(--ivory); max-width: 26rem; margin: 1.5rem 0 1rem; }
 .lux-footer__note { font-size: 0.8rem; line-height: 1.7; color: var(--text-dim); max-width: 28rem; }
 .lux-footer__note a { color: var(--gold); text-decoration: none; }
 .lux-footer__note a:hover { text-decoration: underline; }
@@ -319,7 +317,7 @@ html label:focus-within {
 .lux-badge img.is-loaded + .lux-badge__text { display: none; }
 .lux-badge__text {
   display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-  font-family: var(--serif); font-size: 1.9rem; color: var(--ivory); margin-bottom: 1rem;
+  font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: var(--ivory); margin-bottom: 1rem;
 }
 .lux-badge__text small { font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 
@@ -338,7 +336,7 @@ html label:focus-within {
 .lux-light ol, .lux-light ul { --tw-marker: #9a7a3f; }
 .lux-light ol li::marker, .lux-light ul li::marker { color: #9a7a3f !important; }
 .lux-light h2 .text-samt-blue, .lux-light h3 .text-samt-blue { color: #9a7a3f !important; }
-.lux-light h2 { font-size: 1.7rem !important; }
+.lux-light h2 { font-size: 1.4rem !important; }
 .lux-light a.text-samt-blue { text-decoration: underline; text-decoration-color: rgba(26, 111, 168, 0.35); text-underline-offset: 3px; }
 .lux-light.shadow-2xl { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6); }
 
@@ -357,7 +355,7 @@ html label:focus-within {
 /* Hero */
 .lux-hero {
   position: relative; overflow: hidden;
-  padding: 5.5rem 0 4.5rem;
+  padding: 3.5rem 0 4rem;
   background:
     radial-gradient(80rem 40rem at 78% -10%, rgba(201, 169, 110, 0.14), transparent 60%),
     radial-gradient(60rem 40rem at -10% 110%, rgba(46, 163, 242, 0.08), transparent 60%),
@@ -371,26 +369,28 @@ html label:focus-within {
   mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
 }
-@media (min-width: 1024px) { .lux-hero { padding: 8.5rem 0 7rem; } }
-/* Optional self-hosted photo: shown only once /assets/img/schaffhausen.jpg exists */
+@media (min-width: 1024px) { .lux-hero { padding: 5rem 0 6rem; } }
+/* Schaffhausen photo from samt.ag (self-hosted) — clearly visible, darkened only where text sits */
 .lux-hero__img { display: none; }
 .lux-hero__img.is-loaded {
   display: block; position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center 40%; opacity: 0.38; filter: saturate(0.8);
+  object-fit: cover; object-position: center 45%; opacity: 0.72; filter: saturate(0.9);
 }
 .lux-hero__img.is-loaded ~ .lux-container { position: relative; }
 .lux-hero:has(.lux-hero__img.is-loaded)::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(10, 20, 27, 0.35), rgba(10, 20, 27, 0.6) 60%, var(--ink));
+  background:
+    linear-gradient(90deg, rgba(10, 20, 27, 0.82) 0%, rgba(10, 20, 27, 0.55) 55%, rgba(10, 20, 27, 0.35) 100%),
+    linear-gradient(180deg, rgba(10, 20, 27, 0.15) 0%, rgba(10, 20, 27, 0.25) 65%, var(--ink) 100%);
 }
 .lux-hero .lux-container { position: relative; z-index: 1; }
 .lux-hero__grid { position: relative; display: grid; gap: 4rem; align-items: end; }
 @media (min-width: 1024px) { .lux-hero__grid { grid-template-columns: 1.55fr 1fr; gap: 5rem; } }
 .lux-hero h1 {
-  font-size: clamp(3rem, 6.2vw, 5.6rem); color: var(--ivory); hyphens: manual;
-  margin: 1.75rem 0 1.75rem; line-height: 1.02 !important;
+  font-size: clamp(2.3rem, 5vw, 4.4rem); color: var(--ivory); hyphens: manual;
+  margin: 1.5rem 0 1.5rem; line-height: 1.08 !important;
 }
-.lux-hero h1 em { font-style: italic; color: var(--gold); display: block; }
+.lux-hero h1 em { font-style: normal; color: var(--gold); display: block; }
 .lux-hero__lede { font-size: 1.125rem; line-height: 1.75; color: #c3c7c9; max-width: 38rem; font-weight: 300; }
 @media (min-width: 640px) { .lux-hero__lede { font-size: 1.2rem; } }
 .lux-hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.75rem; }
@@ -405,8 +405,8 @@ html label:focus-within {
   transition: padding 0.45s var(--ease), border-color 0.45s var(--ease);
 }
 .lux-index a:hover { padding-left: 0.5rem; border-bottom-color: var(--gold-line); }
-.lux-index__num { font-family: var(--serif); font-size: 1rem; color: var(--gold); }
-.lux-index__title { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.2; }
+.lux-index__num { font-family: var(--display); font-size: 1rem; color: var(--gold); }
+.lux-index__title { font-family: var(--display); font-size: 1.45rem; font-weight: 500; line-height: 1.2; }
 .lux-index__title small { display: block; font-family: var(--sans); font-size: 0.78rem; color: var(--text-dim); margin-top: 0.2rem; font-weight: 400; }
 .lux-index__arrow { color: var(--text-dim); transition: color 0.3s, transform 0.45s var(--ease); }
 .lux-index a:hover .lux-index__arrow { color: var(--gold); transform: translateX(4px); }
@@ -422,7 +422,7 @@ html label:focus-within {
   .lux-fact:nth-child(2n) { border-right: 1px solid var(--line); }
   .lux-fact:last-child { border-right: 0; }
 }
-.lux-fact__value { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.35rem); color: var(--ivory); line-height: 1.1; }
+.lux-fact__value { font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.35rem); color: var(--ivory); line-height: 1.1; }
 .lux-fact__value img { display: none; height: 2.4rem; width: auto; }
 .lux-fact__value img.is-loaded { display: block; }
 .lux-fact__value img.is-loaded + span { display: none; }
@@ -446,7 +446,7 @@ html label:focus-within {
   .lux-col { padding: 3rem 2.5rem 3rem 0; border-bottom: 0; }
   .lux-col + .lux-col { padding-left: 2.5rem; border-left: 1px solid var(--line); }
 }
-.lux-num { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold); display: block; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+.lux-num { font-family: var(--display); font-size: 2.4rem; line-height: 1; color: var(--gold); display: block; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
 .lux-col h3 { font-size: 1.6rem; color: var(--ivory); margin-bottom: 1rem; }
 .lux-col p { font-size: 0.95rem; line-height: 1.8; color: var(--text-muted); }
 
@@ -476,7 +476,7 @@ html label:focus-within {
 .lux-pillar:hover { background: var(--navy-3); }
 .lux-pillar:hover::before { transform: scaleX(1); }
 .lux-pillar__top { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.25rem; }
-.lux-pillar__num { font-family: var(--serif); font-size: 3rem; line-height: 1; color: var(--gold); font-weight: 500; }
+.lux-pillar__num { font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--gold); font-weight: 500; }
 .lux-pillar__tag { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-dim); font-weight: 600; }
 .lux-pillar h3 { font-size: 1.65rem; color: var(--ivory); margin-bottom: 1rem; }
 .lux-pillar p { font-size: 0.9rem; line-height: 1.75; color: var(--text-muted); flex: 1; }
@@ -532,7 +532,7 @@ html.lux-js .lux-reveal.is-in { opacity: 1; transform: none; }
   html { scroll-behavior: auto !important; }
 }
 
-/* Lining numerals for all display numbers (Cormorant defaults to old-style) */
+/* Lining numerals for all display numbers */
 .lux-num, .lux-pillar__num, .lux-index__num, .lux-fact__value, html h1, html h2, html h3 { font-variant-numeric: lining-nums; }
 @media (min-width: 1024px) { .lux-hero__grid { grid-template-columns: 1.7fr 1fr; } }@media (max-width: 767px) {
   .lux-fact__value { font-size: 1.45rem; }
@@ -544,5 +544,57 @@ html .border-amber-500\/20, html .border-amber-500\/30 { border-color: var(--gol
 html div.w-12.h-12.flex.items-center.justify-center.font-bold {
   width: auto; justify-content: flex-start;
   background: transparent !important; border: 0 !important; color: var(--gold) !important;
-  font-family: var(--serif); font-size: 2.4rem; font-weight: 500; font-variant-numeric: lining-nums;
+  font-family: var(--display); font-size: 2.4rem; font-weight: 500; font-variant-numeric: lining-nums;
 }
+/* ---------- Akademie: live course list (LearnHouse API, assets/js/courses.js) ---------- */
+.lux-courses-wrap { max-width: 64rem; margin: 0 auto; text-align: left; }
+.lux-courses-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem;
+  padding-bottom: 1.25rem; margin-bottom: 2rem; border-bottom: 1px solid var(--gold-line); }
+.lux-courses-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ivory); margin: 0; }
+.lux-courses-head p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+.lux-courses__status { color: var(--text-muted); font-size: 0.95rem; padding: 2.5rem 0; text-align: center; }
+.lux-courses__status a { color: var(--gold); }
+.lux-courses__grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .lux-courses__grid { grid-template-columns: repeat(2, 1fr); } }
+.lux-course {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--navy-2); border: 1px solid var(--line); border-radius: 4px;
+  color: inherit; text-decoration: none;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+.lux-course:hover { border-color: var(--gold-line); background: var(--navy-3); transform: translateY(-2px); }
+.lux-course__media { aspect-ratio: 16 / 9; background: var(--navy-3); overflow: hidden; }
+.lux-course__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.lux-course:hover .lux-course__media img { transform: scale(1.03); }
+.lux-course__media.is-empty {
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(30rem 14rem at 70% 0%, rgba(201, 169, 110, 0.16), transparent 70%), var(--navy-3);
+}
+.lux-course__media.is-empty::after { content: "SAMT AG"; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: rgba(255, 255, 255, 0.5); }
+.lux-course__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.5rem 1.4rem; }
+.lux-course__meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.lux-course__meta span {
+  font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid var(--gold-line); border-radius: 2px; padding: 0.25rem 0.55rem;
+}
+html .lux-course__title { font-size: 1.15rem; color: var(--ivory); margin: 0 0 0.6rem; line-height: 1.35; }
+.lux-course__desc { font-size: 0.88rem; line-height: 1.7; color: var(--text-muted); flex: 1; margin: 0; }
+.lux-course__link {
+  margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  font-size: 0.82rem; font-weight: 600; color: var(--ivory);
+}
+.lux-course:hover .lux-course__link { color: var(--gold); }
+.lux-courses-cta { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 0.5rem; text-align: center; }
+.lux-courses-cta span { font-size: 0.78rem; color: var(--text-dim); }
+.lux-textlink--dark { color: var(--ivory); margin-top: 0.75rem; }
+
+/* Display numerals in Poppins: slightly lighter and smaller than the old serif sizes */
+.lux-num, .lux-pillar__num { font-weight: 300; }
+.lux-pillar__num { font-size: 2.6rem; }
+.lux-index__num { font-size: 0.9rem; font-weight: 500; }
+html .lux-index__title { font-size: 1.15rem; font-weight: 500; }
+.lux-fact__value { font-weight: 500; letter-spacing: -0.02em; }
+html div.w-12.h-12.flex.items-center.justify-center.font-bold { font-weight: 300; font-size: 2.1rem; }
+/* Keep fact figures on one line (e.g. "50k → 250k €+") */
+.lux-fact__value { white-space: nowrap; font-size: clamp(1.35rem, 2.6vw, 2.1rem); }
+@media (max-width: 767px) { .lux-fact__value { font-size: 1.2rem; } }

@@ -4,19 +4,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2B Performance Marketing: Google Ads & Clarity Attribution | SAMT AG</title>
-  <meta name="description" content="Performance marketing that scales on true net profit — not on click prices. AI-powered campaign targeting, Microsoft Clarity UX forensics & conversion rate optimization.">
+  <title>ROAS-Focused Performance Marketing | SAMT AG</title>
+  <meta name="description" content="Google &amp; LinkedIn Ads with AI targeting, Microsoft Clarity and CRO: 50% profit share or a transparent price calculator from CHF/EUR 2,000 ad spend.">
+  <!-- SEO: canonical, language versions, social previews -->
+  <link rel="canonical" href="https://new-claude.samt.ag/en/performance.html">
+  <link rel="alternate" hreflang="de" href="https://new-claude.samt.ag/performance.html">
+  <link rel="alternate" hreflang="en" href="https://new-claude.samt.ag/en/performance.html">
+  <link rel="alternate" hreflang="x-default" href="https://new-claude.samt.ag/performance.html">
+  <meta name="theme-color" content="#0a141b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SAMT AG">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_CH">
+  <meta property="og:title" content="ROAS-Focused Performance Marketing | SAMT AG">
+  <meta property="og:description" content="Google &amp; LinkedIn Ads with AI targeting, Microsoft Clarity and CRO: 50% profit share or a transparent price calculator from CHF/EUR 2,000 ad spend.">
+  <meta property="og:url" content="https://new-claude.samt.ag/en/performance.html">
+  <meta property="og:image" content="https://new-claude.samt.ag/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SAMT AG – Schaffhausen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ROAS-Focused Performance Marketing | SAMT AG">
+  <meta name="twitter:description" content="Google &amp; LinkedIn Ads with AI targeting, Microsoft Clarity and CRO: 50% profit share or a transparent price calculator from CHF/EUR 2,000 ad spend.">
+  <meta name="twitter:image" content="https://new-claude.samt.ag/assets/img/og-image.jpg">
   <meta name="google-site-verification" content="-_qTnezSAefN8ngMKI6Iq4fNdoTqiXKNZrGbb-Ur3Ew" />
   
-  <!-- Favicons from samt.ag -->
-  <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-32x32.png" sizes="32x32" />
-  <link rel="icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-192x192.png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="https://samt.ag/wp-content/uploads/cropped-favicon-samt-180x180.png" />
+  <!-- Favicons (self-hosted) -->
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png" />
   
-  <!-- Fonts: Cormorant Garamond (display serif) & Inter (text/UI) -->
+  <!-- Fonts: Poppins (samt.ag brand font, headings & logo) & Inter (body) — sans-serif only -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS with samt.ag authentic color palette -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,8 +47,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            poppins: ['Inter', 'system-ui', 'sans-serif'], // legacy class name, now the UI sans
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            poppins: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             samt: {
@@ -70,12 +90,15 @@
     gtag('config', 'G-N2728P1L1K', { 'anonymize_ip': true });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
+  <script src="/assets/js/tracking.js"></script>
 
   <!-- Freshworks CRM Tracking & Chat Widget (Opens on Click Only) -->
   <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
   <script>
+    window.fcWidgetMessengerConfig = { config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } } };
     window.fcSettings = {
       open: false,
+      config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } },
       onInit: function() {
         if (window.fcWidget) {
           window.fcWidget.setExternalId("samt.ag.visitor");
@@ -105,7 +128,7 @@
   <div class="lux-header__inner">
     <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
       <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
-      <span class="lux-wordmark" aria-hidden="true">SAMT<small>AG</small></span>
+      <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
 
     <nav class="lux-nav" aria-label="Main navigation">
@@ -204,7 +227,7 @@
             </div>
             <div>
               <span class="text-white font-semibold block mb-1">Structure:</span>
-              Performance-based, no fixed costs (<strong>€0 monthly base retainer</strong>).
+              Performance-based, no fixed costs (<strong>CHF/EUR 0 monthly base retainer</strong>).
             </div>
             <div class="p-4 bg-samt-navyDark/80 border border-samt-green/30 rounded-xl text-samt-green">
               <span class="font-bold block mb-1">Core Principle (50% Profit Share):</span>
@@ -226,7 +249,7 @@
             </div>
             <div>
               <span class="text-white font-semibold block mb-1">Structure:</span>
-              Individually calculated by target markets, channels and pipeline goals (minimum ad spend from €2,000 / month).
+              Individually calculated by target markets, channels and pipeline goals (minimum ad spend from CHF/EUR 2,000 / month).
             </div>
             <div class="p-4 bg-samt-navyDark/80 border border-samt-blue/30 rounded-xl text-slate-200">
               <span class="font-bold text-samt-blue block mb-1">Core Principle:</span>
@@ -262,21 +285,21 @@
 
       <!-- Controls Grid -->
       <div class="space-y-8">
-        <!-- Budget Slider (Min 2000 €) -->
+        <!-- Budget Slider (Min 2000 CHF/EUR) -->
         <div>
           <div class="flex justify-between items-center mb-2">
             <label class="text-sm font-bold text-white">Monthly Ad Spend Budget:</label>
-            <span id="budgetValue" class="text-xl font-bold text-samt-blue font-poppins">€5,000</span>
+            <span id="budgetValue" class="text-xl font-bold text-samt-blue font-poppins">CHF/EUR 5,000</span>
           </div>
           <input type="range" id="budgetSlider" min="2000" max="35000" step="500" value="5000" class="w-full h-2 bg-samt-navyDark rounded-lg appearance-none cursor-pointer accent-[#2ea3f2]" />
           <div class="flex justify-between text-xs text-slate-400 mt-2">
-            <span>€2,000 (Minimum Budget)</span>
-            <span>€10,000</span>
-            <span>€25,000</span>
-            <span>€35,000+</span>
+            <span>CHF/EUR 2,000 (Minimum Budget)</span>
+            <span>CHF/EUR 10,000</span>
+            <span>CHF/EUR 25,000</span>
+            <span>CHF/EUR 35,000+</span>
           </div>
           <p class="text-xs text-amber-400/90 mt-2">
-            * Note: To ensure statistically valid B2B attribution, the minimum monthly ad spend is €2,000.
+            * Note: To ensure statistically valid B2B attribution, the minimum monthly ad spend is CHF/EUR 2,000.
           </p>
         </div>
 
@@ -290,11 +313,11 @@
             </label>
             <label class="flex items-center p-4 bg-samt-navyDark border border-samt-border hover:border-samt-blue rounded-xl cursor-pointer transition">
               <input type="checkbox" id="channelLinkedin" class="w-4 h-4 text-samt-blue rounded focus:ring-0">
-              <span class="ml-3 text-xs text-slate-200 font-medium">LinkedIn ABM (+€450)</span>
+              <span class="ml-3 text-xs text-slate-200 font-medium">LinkedIn ABM (+CHF/EUR 450)</span>
             </label>
             <label class="flex items-center p-4 bg-samt-navyDark border border-samt-border hover:border-samt-blue rounded-xl cursor-pointer transition">
               <input type="checkbox" id="channelMeta" class="w-4 h-4 text-samt-blue rounded focus:ring-0">
-              <span class="ml-3 text-xs text-slate-200 font-medium">Meta Retargeting (+€350)</span>
+              <span class="ml-3 text-xs text-slate-200 font-medium">Meta Retargeting (+CHF/EUR 350)</span>
             </label>
           </div>
         </div>
@@ -313,7 +336,7 @@
             <label class="flex items-start p-4 bg-samt-navyDark border border-samt-blue/40 rounded-xl cursor-pointer">
               <input type="radio" name="serviceTier" id="tierAdvanced" value="490" class="mt-1 w-4 h-4 text-samt-blue focus:ring-0">
               <div class="ml-3">
-                <div class="text-sm font-bold text-white font-poppins">Advanced Clarity &amp; CRO (+€490)</div>
+                <div class="text-sm font-bold text-white font-poppins">Advanced Clarity &amp; CRO (+CHF/EUR 490)</div>
                 <div class="text-xs text-slate-400 mt-1">Bi-weekly video review calls, Clarity heatmap analysis, continuous conversion rate optimization</div>
               </div>
             </label>
@@ -323,9 +346,9 @@
         <!-- Calculated Summary Box -->
         <div class="border-t border-white/10 pt-8 mt-8 bg-samt-navyDark p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-6">
           <div class="space-y-1 text-center md:text-left">
-            <div class="text-xs text-slate-400">One-Time Setup (Tracking, Clarity &amp; Campaign Architecture): <span class="text-white font-semibold">€1,490 net</span></div>
+            <div class="text-xs text-slate-400">One-Time Setup (Tracking, Clarity &amp; Campaign Architecture): <span class="text-white font-semibold">CHF/EUR 1,490 net</span></div>
             <div class="text-xs text-slate-400">Monthly Management Fee:</div>
-            <div id="calculatedFee" class="text-3xl font-extrabold font-poppins text-samt-blue">€1,250 net / mo.</div>
+            <div id="calculatedFee" class="text-3xl font-extrabold font-poppins text-samt-blue">CHF/EUR 1,250 net / mo.</div>
           </div>
           <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="w-full md:w-auto inline-flex items-center justify-center bg-samt-blue hover:bg-samt-blueHover text-white font-bold text-sm px-8 py-4 rounded-full transition-all font-poppins">
             Request Proposal →
@@ -599,7 +622,7 @@
 
     function calculate() {
       const budget = parseInt(slider.value, 10);
-      budgetVal.innerText = '€' + budget.toLocaleString('en-US');
+      budgetVal.innerText = 'CHF/EUR ' + budget.toLocaleString('en-US');
 
       let baseFee = 0;
       if (budget <= 5000) {
@@ -619,7 +642,7 @@
       let tierExtra = tAdvanced.checked ? 490 : 0;
 
       const totalMonthly = baseFee + extraChannels + tierExtra;
-      feeOutput.innerText = '€' + totalMonthly.toLocaleString('en-US') + ' net / mo.';
+      feeOutput.innerText = 'CHF/EUR ' + totalMonthly.toLocaleString('en-US') + ' net / mo.';
     }
 
     slider.addEventListener('input', calculate);
@@ -636,7 +659,7 @@
       <div>
         <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
       <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
-      <span class="lux-wordmark" aria-hidden="true">SAMT<small>AG</small></span>
+      <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
         <p class="lux-footer__claim">Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.</p>
         <p class="lux-footer__note">Support via website chat widget or exclusive WhatsApp group · <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">samt.learnhouse.io</a></p>
