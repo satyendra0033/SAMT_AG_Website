@@ -598,3 +598,8 @@ html div.w-12.h-12.flex.items-center.justify-center.font-bold { font-weight: 300
 /* Keep fact figures on one line (e.g. "50k → 250k €+") */
 .lux-fact__value { white-space: nowrap; font-size: clamp(1.35rem, 2.6vw, 2.1rem); }
 @media (max-width: 767px) { .lux-fact__value { font-size: 1.2rem; } }
+/* Legal pages: readable body text on the light card (the card itself carries text-slate-300) */
+html .lux-light.text-slate-300 { color: #3f4b54; }
+/* Keep "§ 10" on one line next to wrapping headings */
+.lux-light h2.flex { align-items: baseline; }
+.lux-light h2.flex > span:first-child { white-space: nowrap; flex-shrink: 0; }
