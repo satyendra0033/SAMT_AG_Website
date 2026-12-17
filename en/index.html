@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="SAMT AG | Predictable B2B Growth from a Single Source">
   <meta name="twitter:description" content="Sales, CRM &amp; AI technology and performance marketing from a single source: SAMT AG scales B2B service providers across the DACH region – since 2016.">
   <meta name="twitter:image" content="https://new-claude.samt.ag/assets/img/og-image.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SAMT AG","url":"https://new-claude.samt.ag/","logo":"https://new-claude.samt.ag/assets/img/favicon-192.png","image":"https://new-claude.samt.ag/assets/img/og-image.jpg","foundingDate":"2016","email":"td@samt.ag","address":{"@type":"PostalAddress","streetAddress":"Windeggstr. 24","postalCode":"8203","addressLocality":"Schaffhausen","addressCountry":"CH"},"areaServed":["CH","DE","AT"],"description":"Sales, CRM & AI technology and performance marketing from a single source: SAMT AG scales B2B service providers across the DACH region – since 2016."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SAMT AG","url":"https://new-claude.samt.ag/","logo":"https://new-claude.samt.ag/assets/img/favicon-192.png","image":"https://new-claude.samt.ag/assets/img/og-image.jpg","foundingDate":"2016","email":"in@samt.ag","address":{"@type":"PostalAddress","streetAddress":"Windeggstr. 24","postalCode":"8203","addressLocality":"Schaffhausen","addressCountry":"CH"},"areaServed":["CH","DE","AT"],"description":"Sales, CRM & AI technology and performance marketing from a single source: SAMT AG scales B2B service providers across the DACH region – since 2016."}</script>
   <meta name="google-site-verification" content="-_qTnezSAefN8ngMKI6Iq4fNdoTqiXKNZrGbb-Ur3Ew" />
   
   <!-- Favicons (self-hosted) -->
@@ -35,41 +35,13 @@
   <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png" />
   
-  <!-- Fonts: Poppins (samt.ag brand font, headings & logo) & Inter (body) — sans-serif only -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts: Poppins (headings & logo) & Inter (text), self-hosted — no request to Google -->
+  <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
   
-  <!-- Tailwind CSS with samt.ag authentic color palette -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            poppins: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            samt: {
-              navy: '#0f1d27',         // Refined Rhine navy
-              navyDark: '#0a141b',     // Ink page background
-              card: '#12222d',         // Elevated surface
-              cardHover: '#172a37',
-              blue: '#2ea3f2',         // Brand cerulean — primary action colour
-              blueHover: '#1b8ad6',
-              green: '#c9a96e',        // Accent: champagne gold (brand lime was #8dc63f)
-              greenHover: '#b8975b',
-              gold: '#c9a96e',
-              ivory: '#f6f2ea',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderSubtle: 'rgba(255, 255, 255, 0.06)'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS, compiled & purged at build time (npm run build:css) -->
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
 
   <!-- Google Analytics 4 (GA4) with Consent Mode v2 -->
   <script>
@@ -93,30 +65,8 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
   <script src="/assets/js/tracking.js"></script>
 
-  <!-- Freshworks CRM Tracking & Chat Widget (Opens on Click Only) -->
-  <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
-  <script>
-    window.fcWidgetMessengerConfig = { config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } } };
-    window.fcSettings = {
-      open: false,
-      config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } },
-      onInit: function() {
-        if (window.fcWidget) {
-          window.fcWidget.setExternalId("samt.ag.visitor");
-          window.fcWidget.user.setFirstName("SAMT AG Website");
-          window.fcWidget.user.setEmail("interessent@samt.ag");
-          window.fcWidget.user.setProperties({
-            cf_plan: "DACH Enterprise",
-            cf_status: "Active",
-            website: "SAMT AG (samt.ag)",
-            source_site: "SAMT AG Website",
-            page_url: window.location.href,
-            language: "EN"
-          });
-        }
-      }
-    };
-  </script>
+  <!-- Freshworks chat: loaded only after consent or on click (assets/js/chat.js) -->
+  <script src="/assets/js/chat.js" defer></script>
   <!-- Premium theme layer (shared across all pages) -->
   <link rel="stylesheet" href="/assets/css/premium.css">
   <script src="/assets/js/premium.js" defer></script>
@@ -128,7 +78,7 @@
 <header class="lux-header" id="siteHeader">
   <div class="lux-header__inner">
     <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
 
@@ -184,7 +134,7 @@
 
   <!-- Hero -->
   <section class="lux-hero" aria-labelledby="heroTitle">
-    <img data-lux-img class="lux-hero__img" src="/assets/img/schaffhausen.jpg" alt="Schaffhausen Panorama" />
+    <picture><source type="image/webp" srcset="/assets/img/schaffhausen-768.webp 768w, /assets/img/schaffhausen-1200.webp 1200w, /assets/img/schaffhausen-1920.webp 1920w" sizes="100vw"><img data-lux-img class="lux-hero__img" src="/assets/img/schaffhausen.jpg" alt="Schaffhausen Panorama" width="1920" height="717" fetchpriority="high" decoding="async" /></picture>
     <div class="lux-container">
       <div class="lux-hero__grid">
         <div>
@@ -200,7 +150,7 @@
           <div class="lux-index__label">The 4-Pillar System</div>
           <a href="akademie.html">
             <span class="lux-index__num">01</span>
-            <span class="lux-index__title">Academy<small>Self-Paced Courses &amp; Team Certification</small></span>
+            <span class="lux-index__title">Academy<small>Do-It-Yourself Video Courses &amp; Team Certification</small></span>
             <span class="lux-index__arrow" aria-hidden="true">→</span>
           </a>
           <a href="consulting.html">
@@ -210,7 +160,7 @@
           </a>
           <a href="enterprise.html">
             <span class="lux-index__num">03</span>
-            <span class="lux-index__title">Enterprise<small>Tailored Consulting &amp; Fulfillment</small></span>
+            <span class="lux-index__title">Enterprise<small>Tailored Consulting &amp; Implementation Support</small></span>
             <span class="lux-index__arrow" aria-hidden="true">→</span>
           </a>
           <a href="performance.html">
@@ -240,7 +190,7 @@
         <div class="lux-fact__label">Consulting &amp; advisory</div>
       </div>
       <div class="lux-fact">
-        <div class="lux-fact__value"><img data-lux-img src="/assets/img/proven-expert-recommended.png" alt="ProvenExpert Top Rating" /><span>ProvenExpert</span></div>
+        <div class="lux-fact__value"><img data-lux-img src="/assets/img/proven-expert-recommended.png" alt="ProvenExpert Top Rating" width="300" height="218" loading="lazy" /><span>ProvenExpert</span></div>
         <div class="lux-fact__label">Highest client satisfaction</div>
       </div>
       </div>
@@ -313,7 +263,7 @@
             <span class="lux-pillar__num" aria-hidden="true">03</span>
             <span class="lux-pillar__tag">Pillar 3 • Enterprise</span>
           </div>
-          <h3>Tailored Consulting &amp; Fulfillment</h3>
+          <h3>Tailored Consulting &amp; Implementation Support</h3>
           <p>Your growth strategy – delivered turnkey: CRM, AI workflows, sales hiring.</p>
           <span class="lux-pillar__link">Inquire About Enterprise<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
         </a>
@@ -338,7 +288,7 @@
           <span class="lux-eyebrow">About Us · Since 2016</span>
           <h2>Proven in our own business. Built for yours.</h2>
           <p>SAMT AG is a Swiss stock corporation, active since 2016. Our outbound methodology was born in our own operations – <strong>Capital Introduction and institutional capital raising</strong> – and perfected in a demanding market.</p>
-          <p>Complex decision-makers, strict regulation, sophisticated offerings: the result is a reproducible, data-driven system. Available today as self-paced courses, a consulting program and enterprise fulfillment.</p>
+          <p>Complex decision-makers, strict regulation, sophisticated offerings: the result is a reproducible, data-driven system. Available today as self-paced courses, a consulting program and enterprise consulting.</p>
         </div>
         <div>
           <article class="lux-about__card">
@@ -373,7 +323,7 @@
     <div class="lux-footer__top">
       <div>
         <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
         <p class="lux-footer__claim">Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.</p>
@@ -399,7 +349,7 @@
       </div>
     </div>
     <div class="lux-footer__bottom">
-      <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
+      <div>© <span data-year>2026</span> SAMT AG. All rights reserved. | B2B Consulting for the DACH region (DE · AT · CH) since 2016</div>
       <div class="lux-footer__legal">
         <a href="impressum.html">Imprint</a>
         <a href="agb.html">Terms</a>

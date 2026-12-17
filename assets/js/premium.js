@@ -66,3 +66,9 @@
     });
   });
 })();
+
+/* Footer copyright year, always current */
+(function () {
+  function setYear() { document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setYear); else setYear();
+})();

@@ -83,6 +83,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch (e) {}
     applyConsent(prefs);
+    // Let other scripts (e.g. the consent-aware chat loader) react to the new choice
+    try { window.dispatchEvent(new CustomEvent('samt:consent', { detail: prefs })); } catch (e) {}
     hideBanner();
     hideModal();
   }

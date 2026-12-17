@@ -34,41 +34,13 @@
   <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png" />
   
-  <!-- Fonts: Poppins (samt.ag brand font, headings & logo) & Inter (body) — sans-serif only -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts: Poppins (headings & logo) & Inter (text), self-hosted — no request to Google -->
+  <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
   
-  <!-- Tailwind CSS with samt.ag authentic color palette -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            poppins: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            samt: {
-              navy: '#0f1d27',         // Refined Rhine navy
-              navyDark: '#0a141b',     // Ink page background
-              card: '#12222d',         // Elevated surface
-              cardHover: '#172a37',
-              blue: '#2ea3f2',         // Brand cerulean — primary action colour
-              blueHover: '#1b8ad6',
-              green: '#c9a96e',        // Accent: champagne gold (brand lime was #8dc63f)
-              greenHover: '#b8975b',
-              gold: '#c9a96e',
-              ivory: '#f6f2ea',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderSubtle: 'rgba(255, 255, 255, 0.06)'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS, compiled & purged at build time (npm run build:css) -->
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
 
   <!-- Google Analytics 4 (GA4) with Consent Mode v2 -->
   <script>
@@ -92,30 +64,8 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
   <script src="/assets/js/tracking.js"></script>
 
-  <!-- Freshworks CRM Tracking & Chat Widget (Opens on Click Only) -->
-  <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
-  <script>
-    window.fcWidgetMessengerConfig = { config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } } };
-    window.fcSettings = {
-      open: false,
-      config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } },
-      onInit: function() {
-        if (window.fcWidget) {
-          window.fcWidget.setExternalId("samt.ag.visitor");
-          window.fcWidget.user.setFirstName("SAMT AG Website");
-          window.fcWidget.user.setEmail("interessent@samt.ag");
-          window.fcWidget.user.setProperties({
-            cf_plan: "DACH Enterprise",
-            cf_status: "Active",
-            website: "SAMT AG (samt.ag)",
-            source_site: "SAMT AG Website",
-            page_url: window.location.href,
-            language: "DE"
-          });
-        }
-      }
-    };
-  </script>
+  <!-- Freshworks chat: loaded only after consent or on click (assets/js/chat.js) -->
+  <script src="/assets/js/chat.js" defer></script>
   <!-- Premium theme layer (shared across all pages) -->
   <link rel="stylesheet" href="/assets/css/premium.css">
   <script src="/assets/js/premium.js" defer></script>
@@ -127,7 +77,7 @@
 <header class="lux-header" id="siteHeader">
   <div class="lux-header__inner">
     <a href="./" class="lux-brand" aria-label="SAMT AG – Startseite">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
 
@@ -251,7 +201,7 @@
     <div class="lux-footer__top">
       <div>
         <a href="./" class="lux-brand" aria-label="SAMT AG – Startseite">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
         <p class="lux-footer__claim">Systematische B2B-Vertriebsskalierung, CRM-Technologie &amp; Performance-Wachstum für den gesamten DACH-Raum.</p>
@@ -277,7 +227,7 @@
       </div>
     </div>
     <div class="lux-footer__bottom">
-      <div>© 2025 SAMT AG. Alle Rechte vorbehalten. | B2B Consulting &amp; Fulfillment seit 2016</div>
+      <div>© <span data-year>2026</span> SAMT AG. Alle Rechte vorbehalten. | B2B Consulting für den DACH-Raum (DE · AT · CH) seit 2016</div>
       <div class="lux-footer__legal">
         <a href="impressum.html">Impressum</a>
         <a href="agb.html">AGB</a>

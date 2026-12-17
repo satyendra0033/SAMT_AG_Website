@@ -603,3 +603,29 @@ html .lux-light.text-slate-300 { color: #3f4b54; }
 /* Keep "§ 10" on one line next to wrapping headings */
 .lux-light h2.flex { align-items: baseline; }
 .lux-light h2.flex > span:first-child { white-space: nowrap; flex-shrink: 0; }
+/* Impressum: definition rows + ProvenExpert card */
+.lux-dl { display: grid; gap: 0; margin: 0; }
+.lux-dl > div { display: grid; grid-template-columns: 1fr; gap: 0.15rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(15, 29, 39, 0.08); }
+.lux-dl > div:last-child { border-bottom: 0; }
+@media (min-width: 640px) { .lux-dl > div { grid-template-columns: 12rem 1fr; gap: 1.5rem; } }
+.lux-dl dt { font-weight: 600; color: var(--navy); }
+.lux-dl dd { margin: 0; }
+.lux-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1.25rem; border: 1px solid rgba(15, 29, 39, 0.1); border-radius: 4px; background: #fff; text-decoration: none; color: inherit; transition: border-color 0.3s var(--ease); }
+.lux-pe:hover { border-color: var(--gold); }
+.lux-pe .lux-badge img.is-loaded { width: 140px; height: auto; }
+.lux-pe .lux-badge__text { color: var(--navy); margin: 0; }
+.lux-pe__text { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; }
+.lux-pe__text img.is-loaded { height: 1.4rem; width: auto; }
+.lux-pe__text strong { color: #1a6fa8; font-weight: 600; }
+/* Chat button (stands in for the Freshworks widget until consent/click — assets/js/chat.js) */
+.lux-chat {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 80;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #c3c7c9; color: var(--ink);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.lux-chat:hover { transform: translateY(-2px); background: #d3d6d8; }
+.lux-chat svg { width: 1.6rem; height: 1.6rem; }
+.lux-chat.is-loading { opacity: 0.7; cursor: progress; }

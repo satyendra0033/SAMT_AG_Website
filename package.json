@@ -1,0 +1,11 @@
+{
+  "name": "samt-ag-website",
+  "private": true,
+  "description": "Build tooling for the static SAMT AG website (no runtime dependencies).",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.src.css -o assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -34,41 +34,13 @@
   <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png" />
   
-  <!-- Fonts: Poppins (samt.ag brand font, headings & logo) & Inter (body) — sans-serif only -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts: Poppins (headings & logo) & Inter (text), self-hosted — no request to Google -->
+  <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
   
-  <!-- Tailwind CSS with samt.ag authentic color palette -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            poppins: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            samt: {
-              navy: '#0f1d27',         // Refined Rhine navy
-              navyDark: '#0a141b',     // Ink page background
-              card: '#12222d',         // Elevated surface
-              cardHover: '#172a37',
-              blue: '#2ea3f2',         // Brand cerulean — primary action colour
-              blueHover: '#1b8ad6',
-              green: '#c9a96e',        // Accent: champagne gold (brand lime was #8dc63f)
-              greenHover: '#b8975b',
-              gold: '#c9a96e',
-              ivory: '#f6f2ea',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderSubtle: 'rgba(255, 255, 255, 0.06)'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS, compiled & purged at build time (npm run build:css) -->
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
 
   <!-- Google Analytics 4 (GA4) with Consent Mode v2 -->
   <script>
@@ -92,30 +64,8 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2728P1L1K"></script>
   <script src="/assets/js/tracking.js"></script>
 
-  <!-- Freshworks CRM Tracking & Chat Widget (Opens on Click Only) -->
-  <script src="https://eu.fw-cdn.com/12873460/840461.js" chat="true"></script>
-  <script>
-    window.fcWidgetMessengerConfig = { config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } } };
-    window.fcSettings = {
-      open: false,
-      config: { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } },
-      onInit: function() {
-        if (window.fcWidget) {
-          window.fcWidget.setExternalId("samt.ag.visitor");
-          window.fcWidget.user.setFirstName("SAMT AG Website");
-          window.fcWidget.user.setEmail("interessent@samt.ag");
-          window.fcWidget.user.setProperties({
-            cf_plan: "DACH Enterprise",
-            cf_status: "Active",
-            website: "SAMT AG (samt.ag)",
-            source_site: "SAMT AG Website",
-            page_url: window.location.href,
-            language: "EN"
-          });
-        }
-      }
-    };
-  </script>
+  <!-- Freshworks chat: loaded only after consent or on click (assets/js/chat.js) -->
+  <script src="/assets/js/chat.js" defer></script>
   <!-- Premium theme layer (shared across all pages) -->
   <link rel="stylesheet" href="/assets/css/premium.css">
   <script src="/assets/js/premium.js" defer></script>
@@ -127,7 +77,7 @@
 <header class="lux-header" id="siteHeader">
   <div class="lux-header__inner">
     <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
 
@@ -180,14 +130,13 @@
   <main id="main" class="py-20 px-6 sm:px-12 max-w-4xl mx-auto">
     <div class="mb-12">
       <div class="inline-flex items-center space-x-2 bg-samt-green/15 border border-samt-green/40 px-4 py-1.5 rounded-full text-samt-green text-xs font-bold tracking-wider uppercase mb-5 font-poppins">
-        DATA PROTECTION • FADP (nDSG) &amp; GDPR
+        PRIVACY • FADP &amp; GDPR
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold font-poppins text-white tracking-tight mb-4">
         Privacy Policy – SAMT AG
       </h1>
-      <p class="text-sm text-slate-400">
-        Last updated: Dec 2026 • Applicable to <a href="https://samt.ag" class="text-samt-blue hover:underline">samt.ag</a> and our B2B services
-      </p>
+      <p class="text-sm text-slate-400">Last updated: December 2026 • Applies to <a href="https://samt.ag" class="text-samt-blue hover:underline">samt.ag</a> and our B2B services</p>
+      <p class="text-sm text-slate-400 mt-3">(Convenience English translation. In the event of any discrepancy, the German version shall prevail.)</p>
     </div>
 
     <div class="lux-light bg-samt-card border border-samt-border rounded-3xl p-8 sm:p-12 shadow-2xl space-y-10 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -195,12 +144,14 @@
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
           <span class="text-samt-blue mr-2">1.</span> Name and Contact Details of the Controller
         </h2>
-        <p class="mb-4">
-          The controller responsible for data processing on this website and within the scope of our B2B services is:
-        </p>
+        <p class="mb-4">The controller responsible for data processing on this website and in connection with our B2B services is:</p>
         <div class="bg-samt-navyDark/80 border border-samt-border rounded-xl p-5 text-sm space-y-1">
           <div class="font-bold text-white">SAMT AG</div>
-          <div>Schaffhausen, Switzerland</div>
+          <div>Windeggstr. 24</div>
+          <div>CH-8203 Schaffhausen</div>
+          <div>Switzerland</div>
+          <div>Phone: <a href="tel:+41525391523" class="text-samt-blue hover:underline">+41 52 539 1523</a></div>
+          <div>Email: <a href="mailto:in@samt.ag" class="text-samt-blue font-semibold">in@samt.ag</a></div>
           <div>Website: <a href="https://samt.ag" class="text-samt-blue hover:underline">samt.ag</a></div>
         </div>
       </section>
@@ -209,138 +160,115 @@
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
           <span class="text-samt-blue mr-2">2.</span> General Information &amp; Legal Bases
         </h2>
-        <p class="mb-4">
-          Protecting your personal data is of great importance to SAMT AG. We process your data in compliance with the Swiss Federal Act on Data Protection (FADP / nDSG) and, where applicable, the EU General Data Protection Regulation (GDPR).
-        </p>
-        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-green">
-          <li><strong class="text-white">Exclusively B2B Focus:</strong> Our services are directed exclusively at companies, businesses, and legal entities (B2B). We collect and process personal data primarily to manage business contacts, B2B contracts, and client engagements.</li>
-          <li><strong class="text-white">Legal Bases:</strong> Data is processed for the performance of a contract or pre-contractual measures (Art. 31 para. 2 lit. a FADP / Art. 6 para. 1 lit. b GDPR), on the basis of legitimate interests in providing our online presence (Art. 31 para. 1 FADP / Art. 6 para. 1 lit. f GDPR), or on the basis of your consent (Art. 31 para. 1 FADP / Art. 6 para. 1 lit. a GDPR).</li>
-        </ul>
-      </section>
-
-      <section class="border-t border-white/10 pt-8">
-        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">3.</span> Data Collection When Visiting Our Website (Server Log Files)
-        </h2>
-        <p class="mb-4">
-          When you access our website samt.ag, the browser used on your device automatically transmits information to our website server. This information is temporarily stored in a server log file:
-        </p>
-        <ul class="space-y-2 list-disc list-outside pl-5 marker:text-samt-blue mb-4">
-          <li>IP address of the requesting device</li>
-          <li>Date and time of access</li>
-          <li>Name and URL of the retrieved file</li>
-          <li>Website from which access was made (Referrer URL)</li>
-          <li>Browser used and, where applicable, your operating system and the name of your access provider</li>
-        </ul>
-        <p>
-          The aforementioned data is processed to ensure a smooth connection setup, comfortable use of our website, and evaluation of system security and stability.
-        </p>
-      </section>
-
-      <section class="border-t border-white/10 pt-8">
-        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">4.</span> Contact Inquiries, B2B Onboarding &amp; Strategy Calls
-        </h2>
-        <p class="mb-4">
-          When you submit inquiries to us via contact form, email, or our B2B onboarding widget, the information you provide — including your contact details — is stored for the purpose of processing your inquiry and for follow-up questions:
-        </p>
-        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-green">
-          <li><strong class="text-white">Data Collected:</strong> Company name, first and last name of contact person, business email address, phone number, company website/domain, industry, and inquiry details.</li>
-          <li><strong class="text-white">Purpose:</strong> Processing B2B inquiries, preparing individual SEO/GEO analyses, and issuing proposals.</li>
-          <li><strong class="text-white">Deletion:</strong> We delete the data collected in this context once storage is no longer necessary or processing is restricted, unless statutory retention obligations apply.</li>
-        </ul>
-      </section>
-
-      <section class="border-t border-white/10 pt-8">
-        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">5.</span> Online Appointment Scheduling (e.g., Google Calendar / Calendly / Meeting Tools)
-        </h2>
-        <p class="mb-3">
-          We use online appointment scheduling tools to book complimentary initial consultations and strategy walkthroughs. When you schedule an appointment, the information you enter (name, email address, phone number, inquiry) is transmitted to the respective scheduling tool to organize the meeting.
-        </p>
-        <p>
-          Data processing is carried out based on our legitimate interest in efficient and user-friendly appointment scheduling.
-        </p>
-      </section>
-
-      <section class="border-t border-white/10 pt-8">
-        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">6.</span> Cookies &amp; Consent Management
-        </h2>
-        <p class="mb-4">
-          Our website uses cookies and similar technologies. Cookies are small text files stored on your device.
-        </p>
+        <p class="mb-4">Protecting your personal data is important to SAMT AG. We process your data in accordance with the Swiss Federal Act on Data Protection (FADP) and – where applicable in the individual case – the EU General Data Protection Regulation (GDPR).</p>
         <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue">
-          <li><strong class="text-white">Technically Necessary Cookies:</strong> Required for the basic functionality of the website.</li>
-          <li><strong class="text-white">Functional &amp; Analytics Cookies:</strong> Used only if you have given your explicit consent via our cookie consent banner.</li>
-          <li><strong class="text-white">Management &amp; Withdrawal:</strong> You can adjust your cookie preferences at any time via the consent button in our website footer or withdraw previously granted consent with effect for the future.</li>
+          <li><strong class="text-white">Exclusively B2B:</strong> Our offering is directed exclusively at companies, businesses and legal entities (B2B). We collect and process personal data primarily to initiate and perform business contacts, B2B contracts and engagements. Even in a business context, the data of the respective contact persons is protected in accordance with the applicable legal requirements.</li>
+          <li><strong class="text-white">Legal bases:</strong> Where a legal basis is required, data is processed for the performance of a contract or to take pre-contractual measures (Art. 31(2)(a) FADP / Art. 6(1)(b) GDPR), on the basis of our overriding legitimate interests in the secure and efficient provision of our online offering and in business communication (Art. 31(1) FADP / Art. 6(1)(f) GDPR), to comply with legal obligations (Art. 31(1) FADP / Art. 6(1)(c) GDPR) or on the basis of your express consent (Art. 31(1) FADP / Art. 6(1)(a) GDPR).</li>
         </ul>
       </section>
 
       <section class="border-t border-white/10 pt-8">
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">7.</span> Data Processors &amp; Disclosure to Third Parties
+          <span class="text-samt-blue mr-2">3.</span> Data Collected When You Visit Our Website (Server Log Files)
         </h2>
-        <p class="mb-4">
-          Your personal data is not disclosed to third parties for purposes other than those listed below:
-        </p>
-        <ul class="space-y-2 list-disc list-outside pl-5 marker:text-samt-green mb-4">
-          <li>For the performance of contracts with our B2B clients (e.g., technical service providers, hosting providers).</li>
-          <li>Where a statutory obligation exists to disclose data.</li>
-          <li>Where disclosure is necessary to assert, exercise, or defend legal claims.</li>
+        <p class="mb-4">When you visit our website samt.ag (including the associated staging or preview environment new-claude.samt.ag), the browser on your device automatically sends information to the server of our website. This information is temporarily stored in a so-called server log file:</p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue mb-4">
+          <li>IP address of the requesting computer</li>
+          <li>Date and time of access</li>
+          <li>Name and URL of the file retrieved</li>
+          <li>Website from which access is made (referrer URL)</li>
+          <li>Browser used and, where applicable, your computer's operating system and the name of your access provider</li>
         </ul>
-        <p>
-          All data processors engaged by us are contractually obligated to adhere to data protection standards pursuant to FADP (nDSG) and GDPR.
-        </p>
+        <p class="mb-4">This data is processed to ensure a smooth connection, convenient use of our website and to evaluate system security and stability (overriding legitimate interest pursuant to Art. 31(1) FADP / Art. 6(1)(f) GDPR). For security reasons, server log files are stored for a maximum of 14 days and then deleted automatically, unless further retention is required as evidence in the event of security incidents.</p>
+        <p>Our website is hosted via GitHub Pages (GitHub Inc., USA) and delivered via the content delivery network (CDN) and security infrastructure of Cloudflare (Cloudflare Inc., USA). When pages are accessed, the connection and log data mentioned above is necessarily processed via the servers of Cloudflare and GitHub to ensure delivery, loading speed, stability and protection against attacks (e.g. DDoS protection).</p>
       </section>
 
       <section class="border-t border-white/10 pt-8">
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">8.</span> Cross-Border Data Transfers
+          <span class="text-samt-blue mr-2">4.</span> Contact, B2B Onboarding &amp; Initial Consultations
         </h2>
-        <p class="mb-3">
-          Our core services and data processing take place in Switzerland. The European Commission has recognized Switzerland as providing an adequate level of data protection.
-        </p>
-        <p>
-          Where service providers outside Switzerland or the European Union (EU/EEA) are used in individual cases (e.g., US cloud tools), transfers take place exclusively on the basis of valid adequacy decisions (such as the EU-U.S. Data Privacy Framework) or Standard Contractual Clauses (SCC).
-        </p>
+        <p class="mb-4">If you send us enquiries via contact form, email, phone or B2B onboarding widget, your details, including the contact details you provide, are stored by us for the purpose of processing the enquiry and in case of follow-up questions:</p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue">
+          <li><strong class="text-white">Data collected:</strong> Company name, first and last name of the contact person, business email address, phone number, company website/domain, industry and details of your request.</li>
+          <li><strong class="text-white">Purpose &amp; legal basis:</strong> Processing of B2B enquiries, needs analysis and preparation of proposals for our B2B services as part of pre-contractual measures or the performance of a contract (Art. 31(2)(a) FADP / Art. 6(1)(b) GDPR), and our legitimate interest in efficient client communication (Art. 31(1) FADP / Art. 6(1)(f) GDPR).</li>
+          <li><strong class="text-white">Storage period &amp; deletion:</strong> We delete the data arising in this context as soon as storage is no longer required for the respective purpose and no statutory retention obligations (in particular the ten-year retention obligation under the Swiss Code of Obligations) prevent this.</li>
+          <li><strong class="text-white">Live chat widget (Freshworks):</strong> Our website includes a chat widget provided by Freshworks Inc. (server location EU, eu.fw-cdn.com). When the chat is loaded and used, technical connection data (IP address, browser information, session ID) as well as the messages and contact details you enter in the chat are processed to handle your enquiry.</li>
+        </ul>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">5.</span> Online Appointment Booking
+        </h2>
+        <p class="mb-4">If an online appointment booking tool for free initial consultations is used on our website, the data you enter (name, business email address, phone number, preferred appointment and request) is transmitted to the respective booking service to organise the appointment.</p>
+        <p>Data is processed to take pre-contractual measures (Art. 31(2)(a) FADP / Art. 6(1)(b) GDPR) and on the basis of our overriding legitimate interest in efficient and user-friendly appointment scheduling (Art. 31(1) FADP / Art. 6(1)(f) GDPR). Appointment data is deleted once the appointment has taken place, unless there is a continuing business relationship or a statutory retention obligation.</p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">6.</span> Cookies, Consent Management &amp; Integrated Services
+        </h2>
+        <p class="mb-4">Our website uses cookies and similar technologies. Cookies are small text files that are stored on your device.</p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue">
+          <li><strong class="text-white">Technically necessary cookies:</strong> These are required to operate the basic functions of the website and to store your privacy settings. Processing is based on our overriding legitimate interest in technically error-free provision (Art. 31(1) FADP / Art. 6(1)(f) GDPR).</li>
+          <li><strong class="text-white">Functional, statistics &amp; marketing cookies:</strong> These are only used if you have expressly consented via our cookie consent banner (Art. 31(1) FADP / Art. 6(1)(a) GDPR).</li>
+          <li><strong class="text-white">Third-party services &amp; resources used:</strong> The following technical services are integrated on our website (samt.ag and the preview environment new-claude.samt.ag): Cloudflare CDN (content delivery network, DNS routing, performance optimisation and security functions of Cloudflare Inc., USA), Freshworks Chat (provision of the live chat function via eu.fw-cdn.com), LearnHouse (dynamic retrieval and display of the public course offering in the Academy section via api.learnhouse.io), Google Fonts / Tailwind CDN (provision of fonts and styling resources for consistent display; when these are retrieved, your IP address is transmitted to the respective servers, unless these resources are integrated locally) and ProvenExpert (display of verified client reviews).</li>
+          <li><!-- added (tracker T-22): GA4/Ads disclosure --><strong class="text-white">Google Analytics 4 &amp; Google Ads (only with consent):</strong> With your consent in the cookie banner, we use Google Analytics 4 for the statistical analysis of website usage and – where activated – Google Ads conversion measurement. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Through Google Consent Mode v2, no analytics or advertising cookies are set without your consent; IP addresses are processed in shortened form. A transfer to Google LLC in the USA is possible and takes place on the basis of the EU-U.S. and Swiss-U.S. Data Privacy Framework (Art. 31(1) FADP / Art. 6(1)(a) GDPR). You can withdraw your consent at any time via the cookie settings in the footer.</li>
+          <li><strong class="text-white">Management &amp; withdrawal:</strong> You can adjust your cookie settings at any time via the consent button in the footer of our website or withdraw consent you have given with effect for the future. You can also restrict or delete cookies in your browser settings.</li>
+        </ul>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">7.</span> Processing on Our Behalf &amp; Disclosure to Third Parties
+        </h2>
+        <p class="mb-4">Your personal data is not transferred to third parties for purposes other than those listed below. We only disclose your data if:</p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue mb-4">
+          <li>this is necessary to perform contracts with our B2B clients (e.g. technical service providers, hosting providers, IT support);</li>
+          <li>you have given your express consent;</li>
+          <li>there is a legal obligation to disclose it; or</li>
+          <li>this is necessary to assert, exercise or defend legal claims.</li>
+        </ul>
+        <p>All processors we use are contractually obliged (by means of a data processing agreement) to maintain confidentiality and to comply with the statutory data protection standards under the FADP and GDPR.</p>
+      </section>
+
+      <section class="border-t border-white/10 pt-8">
+        <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
+          <span class="text-samt-blue mr-2">8.</span> Disclosure of Data Abroad
+        </h2>
+        <p class="mb-4">Our core services and data processing take place in Switzerland. The European Commission has recognised that Switzerland provides an adequate level of data protection, and the Swiss Federal Council likewise classifies the EU/EEA member states as countries with adequate data protection.</p>
+        <p>Should service providers outside Switzerland or the EU/EEA be engaged in individual cases (for example in the USA), data is disclosed abroad only under the statutory requirements of Art. 16 et seq. FADP and Art. 44 et seq. GDPR – in particular on the basis of valid adequacy decisions (such as the Swiss-U.S. Data Privacy Framework and the EU-U.S. Data Privacy Framework) or recognised standard data protection clauses (Standard Contractual Clauses – SCC) in conjunction with appropriate technical and organisational safeguards.</p>
       </section>
 
       <section class="border-t border-white/10 pt-8">
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
           <span class="text-samt-blue mr-2">9.</span> Rights of Data Subjects
         </h2>
-        <p class="mb-4">
-          Under the Swiss FADP (and, where applicable, GDPR), you have the following rights regarding your personal data:
-        </p>
-        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue mb-5">
-          <li><strong class="text-white">Right of Access:</strong> You may request confirmation as to whether and which personal data we process about you.</li>
-          <li><strong class="text-white">Right to Rectification:</strong> You may request the immediate correction of inaccurate personal data or completion of incomplete data stored by us.</li>
-          <li><strong class="text-white">Right to Erasure / Restriction:</strong> You may request the deletion or restriction of processing of your data, provided no statutory retention obligations apply.</li>
-          <li><strong class="text-white">Right to Data Portability:</strong> You have the right to receive data that we process automatically in a commonly used, machine-readable format.</li>
-          <li><strong class="text-white">Right to Withdraw Consent:</strong> You may withdraw granted consent at any time with future effect.</li>
+        <p class="mb-4">Under the Swiss Federal Act on Data Protection (FADP) and – where applicable – the GDPR, you have the following rights regarding your personal data:</p>
+        <ul class="space-y-3 list-disc list-outside pl-5 marker:text-samt-blue mb-4">
+          <li><strong class="text-white">Right of access:</strong> You can request information as to whether and which personal data we process about you.</li>
+          <li><strong class="text-white">Right to rectification:</strong> You can request the immediate rectification of inaccurate personal data or the completion of incomplete personal data.</li>
+          <li><strong class="text-white">Right to erasure / restriction:</strong> You can request the erasure or restriction of the processing of your data, provided no statutory retention obligations or overriding legitimate interests prevent this.</li>
+          <li><strong class="text-white">Right to data release and portability:</strong> You have the right to receive personal data that you have provided to us and that we process automatically in a common, machine-readable format, or to have it transferred to another controller.</li>
+          <li><strong class="text-white">Right to object:</strong> Where we process your personal data on the basis of overriding legitimate interests, you have the right to object to the processing at any time on grounds relating to your particular situation. If the objection concerns direct marketing, there is a general right to object without stating reasons.</li>
+          <li><strong class="text-white">Right to withdraw consent:</strong> You can withdraw consent once given at any time with effect for the future, without affecting the lawfulness of the processing carried out before the withdrawal.</li>
+          <li><strong class="text-white">Right to lodge a complaint with a supervisory authority:</strong> If you believe that the processing of your personal data violates data protection law, you have the right to lodge a complaint with a competent data protection supervisory authority. In Switzerland, this is the Federal Data Protection and Information Commissioner (FDPIC/EDÖB), Feldeggweg 1, 3003 Bern (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener" class="text-samt-blue">www.edoeb.admin.ch</a>). Where the GDPR applies in an individual case, you may also contact a competent European data protection supervisory authority.</li>
         </ul>
-        <div class="bg-samt-navyDark/80 border border-samt-blue/30 rounded-xl p-4 text-sm">
-          To exercise your rights, please contact us by email at: <a href="mailto:datenschutz@samt.ag" class="text-samt-blue font-semibold hover:underline">datenschutz@samt.ag</a>.
-        </div>
+        <p>An informal message by email to <a href="mailto:in@samt.ag" class="text-samt-blue font-semibold">in@samt.ag</a> is sufficient to exercise your rights.</p>
       </section>
 
       <section class="border-t border-white/10 pt-8">
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
-          <span class="text-samt-blue mr-2">10.</span> Data Security (SSL/TLS)
+          <span class="text-samt-blue mr-2">10.</span> Data Security (SSL/TLS Encryption)
         </h2>
-        <p>
-          For security reasons and to protect the transmission of confidential content (such as inquiries submitted via contact forms), we use SSL or TLS encryption. You can recognize an encrypted connection by the browser address bar changing from “http://” to “https://” and by the padlock icon in your browser bar.
-        </p>
+        <p>We take appropriate technical and organisational security measures to protect your data against accidental or intentional manipulation, partial or complete loss, destruction or unauthorised access by third parties. For security reasons and to protect the transmission of confidential content, our website uses SSL or TLS encryption. You can recognise an encrypted connection by the browser's address bar changing from «http://» to «https://» and by the lock symbol in your browser bar.</p>
       </section>
 
       <section class="border-t border-white/10 pt-8">
         <h2 class="text-xl font-bold font-poppins text-white mb-4 flex items-center">
           <span class="text-samt-blue mr-2">11.</span> Currency and Amendments to This Privacy Policy
         </h2>
-        <p>
-          This Privacy Policy is currently valid and dated Dec 2026. Due to the further development of our website samt.ag or changes in legal or regulatory requirements, it may become necessary to update this Privacy Policy. The current version can be accessed on our website at any time.
-        </p>
+        <p>This privacy policy is currently valid and dated December 2026. As our website samt.ag evolves, or due to changes in legal or regulatory requirements, it may become necessary to amend this privacy policy. The current version can be accessed at any time on our website at samt.ag.</p>
       </section>
     </div>
 
@@ -355,7 +283,7 @@
     <div class="lux-footer__top">
       <div>
         <a href="./" class="lux-brand" aria-label="SAMT AG – Home">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="34" />
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
         <p class="lux-footer__claim">Systematic B2B sales scaling, CRM technology &amp; performance growth across the entire DACH region and beyond.</p>
@@ -381,7 +309,7 @@
       </div>
     </div>
     <div class="lux-footer__bottom">
-      <div>© 2025 SAMT AG. All rights reserved. | B2B Consulting &amp; Fulfillment since 2016</div>
+      <div>© <span data-year>2026</span> SAMT AG. All rights reserved. | B2B Consulting for the DACH region (DE · AT · CH) since 2016</div>
       <div class="lux-footer__legal">
         <a href="impressum.html">Imprint</a>
         <a href="agb.html">Terms</a>
