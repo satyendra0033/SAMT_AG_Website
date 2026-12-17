@@ -5,8 +5,8 @@
   var isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en') ||
              /^\/en(\/|$)/.test(window.location.pathname); // not "/enterprise.html"
 
-  var privacyUrl = isEn ? '/en/datenschutz.html' : '/datenschutz.html';
-  var imprintUrl = isEn ? '/en/impressum.html' : '/impressum.html';
+  var privacyUrl = isEn ? '/en/datenschutz/' : '/datenschutz/';
+  var imprintUrl = isEn ? '/en/impressum/' : '/impressum/';
 
   var copy = isEn ? {
     badge: 'Privacy & Cookies (FADP / GDPR)',

@@ -629,3 +629,4 @@ html .lux-light.text-slate-300 { color: #3f4b54; }
 .lux-chat:hover { transform: translateY(-2px); background: #d3d6d8; }
 .lux-chat svg { width: 1.6rem; height: 1.6rem; }
 .lux-chat.is-loading { opacity: 0.7; cursor: progress; }
+.lux-pe__text img.is-loaded { align-self: flex-start; }

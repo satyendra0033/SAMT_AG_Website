@@ -74,17 +74,20 @@
     return a;
   }
 
-  status(T.loading);
+  // Pages carry a pre-rendered list (npm run prerender): keep it visible, refresh it silently,
+  // and keep it if the API is unreachable.
+  var pre = root.hasAttribute('data-prerendered');
+  if (!pre) status(T.loading);
   fetch(API, { headers: { Accept: 'application/json' } })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (list) {
       var courses = (Array.isArray(list) ? list : []).filter(function (c) { return c && c.public && c.published; });
-      if (!courses.length) { status(T.error, true); return; }
+      if (!courses.length) { if (!pre) status(T.error, true); return; }
       courses.sort(function (x, y) { return String(y.update_date).localeCompare(String(x.update_date)); });
       root.textContent = '';
       var grid = el('div', 'lux-courses__grid');
       courses.forEach(function (c) { grid.appendChild(card(c)); });
       root.appendChild(grid);
     })
-    .catch(function () { status(T.error, true); });
+    .catch(function () { if (!pre) status(T.error, true); });
 })();

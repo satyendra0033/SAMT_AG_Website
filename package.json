@@ -3,7 +3,11 @@
   "private": true,
   "description": "Build tooling for the static SAMT AG website (no runtime dependencies).",
   "scripts": {
-    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.src.css -o assets/css/tailwind.css --minify"
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.src.css -o assets/css/tailwind.css --minify",
+    "prerender": "node scripts/prerender-courses.js",
+    "sitemap": "node scripts/build-sitemap.js",
+    "build": "npm run prerender && npm run sitemap && npm run build:css",
+    "launch": "node scripts/launch-switch.js"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
