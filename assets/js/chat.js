@@ -2,7 +2,7 @@
    The Freshworks script is NOT loaded on page view. It loads only when
    (a) the visitor accepted "Functional & Marketing" cookies, or
    (b) the visitor clicks the chat button (explicit request), which then opens the chat.
-   No visitor identity is preset (the former dummy "interessent@samt.ag" was removed). */
+   No visitor identity is preset. */
 (function () {
   'use strict';
   var SRC = 'https://eu.fw-cdn.com/12873460/840461.js';
