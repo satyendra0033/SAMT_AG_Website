@@ -630,3 +630,6 @@ html .lux-light.text-slate-300 { color: #3f4b54; }
 .lux-chat svg { width: 1.6rem; height: 1.6rem; }
 .lux-chat.is-loading { opacity: 0.7; cursor: progress; }
 .lux-pe__text img.is-loaded { align-self: flex-start; }
+
+/* Akademie: space between the course cards and the button below them */
+html .lux-courses-cta{margin-top:2.5rem}
