@@ -6,18 +6,18 @@ Company details: SAMT AG, Windeggstr. 24, CH-8203 Schaffhausen, Switzerland · C
 
 ## Four pillars
 
-- [Akademie / Academy](https://new-claude.samt.ag/akademie/): do-it-yourself video courses for B2B sales and marketing teams, with team certification, hosted at samt.learnhouse.io.
-- [Business Club](https://new-claude.samt.ag/business-club/): collaborative expert consulting in a group, team training and a library of tested scripts and templates; admission by application.
-- [Enterprise](https://new-claude.samt.ag/enterprise/): tailored consulting on sales architecture, CRM & AI implementation and the recruiting of setters and closers, with implementation support.
-- [Performance](https://new-claude.samt.ag/performance/): Google & LinkedIn Ads with AI targeting, Microsoft Clarity and conversion optimisation; profit-share model or transparent pricing from CHF/EUR 2,000 ad spend.
+- [Akademie / Academy](https://samt.ag/akademie/): do-it-yourself video courses for B2B sales and marketing teams, with team certification, hosted at samt.learnhouse.io.
+- [Business Club](https://samt.ag/business-club/): collaborative expert consulting in a group, team training and a library of tested scripts and templates; admission by application.
+- [Enterprise](https://samt.ag/enterprise/): tailored consulting on sales architecture, CRM & AI implementation and the recruiting of setters and closers, with implementation support.
+- [Performance](https://samt.ag/performance/): Google & LinkedIn Ads with AI targeting, Microsoft Clarity and conversion optimisation; profit-share model or transparent pricing from CHF/EUR 2,000 ad spend.
 
 ## English pages
 
-- [Home (EN)](https://new-claude.samt.ag/en/)
-- [Academy](https://new-claude.samt.ag/en/akademie/), [Business Club](https://new-claude.samt.ag/en/business-club/), [Enterprise](https://new-claude.samt.ag/en/enterprise/), [Performance](https://new-claude.samt.ag/en/performance/)
+- [Home (EN)](https://samt.ag/en/)
+- [Academy](https://samt.ag/en/akademie/), [Business Club](https://samt.ag/en/business-club/), [Enterprise](https://samt.ag/en/enterprise/), [Performance](https://samt.ag/en/performance/)
 
 ## Legal
 
-- [Impressum / Imprint](https://new-claude.samt.ag/impressum/)
-- [AGB / Terms](https://new-claude.samt.ag/agb/) — the German version is legally binding
-- [Datenschutz / Privacy](https://new-claude.samt.ag/datenschutz/)
+- [Impressum / Imprint](https://samt.ag/impressum/)
+- [AGB / Terms](https://samt.ag/agb/) — the German version is legally binding
+- [Datenschutz / Privacy](https://samt.ag/datenschutz/)

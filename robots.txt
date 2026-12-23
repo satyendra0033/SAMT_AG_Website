@@ -35,4 +35,4 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-Sitemap: https://new-claude.samt.ag/sitemap.xml
+Sitemap: https://samt.ag/sitemap.xml

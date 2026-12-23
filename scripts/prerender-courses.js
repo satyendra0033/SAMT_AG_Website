@@ -8,7 +8,7 @@ const API = 'https://api.learnhouse.io/api/v1/courses/org_slug/samt/page/1/limit
 const ORG_UUID = 'org_d6ecefad-a345-4725-8720-a4eea4fe5f38';
 const MEDIA = 'https://media.cdn.learnhouse.io/content/orgs/' + ORG_UUID + '/courses/';
 const LH = 'https://samt.learnhouse.io';
-const SITE = 'https://new-claude.samt.ag';   // replaced by https://samt.ag at launch
+const SITE = 'https://samt.ag';   // replaced by https://samt.ag at launch
 
 const T = {
   de: { file: 'akademie/index.html', open: 'Zum Kurs', minutes: 'Min.', lang: { de: 'Deutsch', en: 'Englisch' }, page: SITE + '/akademie/' },
