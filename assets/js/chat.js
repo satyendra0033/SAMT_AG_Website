@@ -17,6 +17,19 @@
   // Widget appearance: header in the site's text grey with ink text.
   var look = { headerProperty: { backgroundColor: '#c3c7c9', foregroundColor: '#0a141b' } };
   window.fcWidgetMessengerConfig = { config: look };
+  var chatTracked = false;
+  function trackChatOpen(trigger) {
+    if (chatTracked) return;
+    chatTracked = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'chat_opened',
+      chat_trigger: trigger || 'button_click',
+      page_language: isEn ? 'en' : 'de',
+      page_path: window.location.pathname
+    });
+  }
+
   window.fcSettings = {
     open: false,
     config: look,
@@ -27,6 +40,9 @@
           source_site: 'SAMT AG Website',
           page_url: window.location.href,
           language: isEn ? 'EN' : 'DE'
+        });
+        window.fcWidget.on('widget:opened', function () {
+          trackChatOpen('widget_opened');
         });
       } catch (e) {}
       if (openWhenReady) { try { window.fcWidget.open(); } catch (e) {} }

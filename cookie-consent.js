@@ -71,7 +71,7 @@
     }
   }
 
-  function saveConsent(analytics, marketing) {
+  function saveConsent(analytics, marketing, action) {
     var prefs = {
       necessary: true,
       analytics: !!analytics,
@@ -83,6 +83,14 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch (e) {}
     applyConsent(prefs);
+    // Notify GTM dataLayer so consent-gated tags can fire immediately
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'consent_updated',
+      consent_action: action || (analytics && marketing ? 'accept_all' : (!analytics && !marketing ? 'essential_only' : 'custom')),
+      analytics_granted: !!analytics,
+      marketing_granted: !!marketing
+    });
     // Let other scripts (e.g. the consent-aware chat loader) react to the new choice
     try { window.dispatchEvent(new CustomEvent('samt:consent', { detail: prefs })); } catch (e) {}
     hideBanner();
@@ -145,10 +153,10 @@
     document.body.appendChild(banner);
 
     document.getElementById('samtBtnAcceptAll').addEventListener('click', function () {
-      saveConsent(true, true);
+      saveConsent(true, true, 'accept_all');
     });
     document.getElementById('samtBtnEssentialOnly').addEventListener('click', function () {
-      saveConsent(false, false);
+      saveConsent(false, false, 'essential_only');
     });
     document.getElementById('samtBtnCustomize').addEventListener('click', function () {
       openModal();
@@ -233,15 +241,15 @@
     });
     document.getElementById('samtModalClose').addEventListener('click', hideModal);
     document.getElementById('samtModalEssential').addEventListener('click', function () {
-      saveConsent(false, false);
+      saveConsent(false, false, 'essential_only');
     });
     document.getElementById('samtModalAcceptAll').addEventListener('click', function () {
-      saveConsent(true, true);
+      saveConsent(true, true, 'accept_all');
     });
     document.getElementById('samtModalSave').addEventListener('click', function () {
       var a = document.getElementById('samtToggleAnalytics').checked;
       var m = document.getElementById('samtToggleMarketing').checked;
-      saveConsent(a, m);
+      saveConsent(a, m, 'custom');
     });
   }
 
