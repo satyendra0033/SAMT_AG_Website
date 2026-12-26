@@ -19,7 +19,7 @@
         "accountId": "6440441374",
         "containerId": "329427098",
         "tagId": "1",
-        "name": "GA4 - Google Tag (G-N2728P1L1K)",
+        "name": "GA4 - Google Tag (G-BDFLN7CNQN)",
         "type": "googtag",
         "parameter": [
           {
@@ -1394,7 +1394,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-N2728P1L1K"
+            "value": "G-BDFLN7CNQN"
           }
         ]
       },
