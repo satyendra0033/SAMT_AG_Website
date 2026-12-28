@@ -76,40 +76,71 @@
 <body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FSXJ8QT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  
-<a class="lux-skip" href="#main">Zum Inhalt springen</a>
+  <a class="lux-skip" href="#main">Zum Inhalt springen</a>
 <header class="lux-header" id="siteHeader">
   <div class="lux-header__inner">
     <a href="/" class="lux-brand" aria-label="SAMT AG – Startseite">
       <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
       <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
     </a>
-
     <nav class="lux-nav" aria-label="Hauptnavigation">
-        <a href="/akademie/">Akademie</a>
-        <a href="/business-club/">Business Club</a>
-        <a href="/enterprise/">Enterprise</a>
-        <a href="/performance/">Performance Ads</a>
-        <a href="/ueber-uns/">Über uns</a>
+      <div class="lux-nav__group">
+        <button type="button" class="lux-nav__trigger" aria-expanded="false">Leistungen<svg class="lux-nav__chev" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="lux-nav__menu" role="menu">
+          <a href="/akademie/" role="menuitem">Akademie<small>Selbstlern-Kurse &amp; Team-Prüfung</small></a>
+          <a href="/business-club/" role="menuitem">Business Club<small>Peer-Netzwerk, Videos &amp; IT-Support</small></a>
+          <a href="/enterprise/" role="menuitem">Enterprise<small>Individuelle Beratung &amp; Umsetzung</small></a>
+          <a href="/performance/" role="menuitem">Performance Ads<small>Full-Funnel Ads &amp; ROAS-Fokus</small></a>
+        </div>
+      </div>
+      <a href="/case-studies/" aria-current="page">Fallstudien</a>
+      <div class="lux-nav__group">
+        <a href="/wissen/" class="lux-nav__trigger">Wissen<svg class="lux-nav__chev" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+        <div class="lux-nav__menu" role="menu">
+          <a href="/wissen/" role="menuitem">Wissen-Übersicht<small>Alle 14 Leitfäden &amp; 6 Kurse</small></a>
+          <div class="lux-nav__divider"></div>
+          <a href="/wissen/ki-im-b2b-vertrieb/" role="menuitem">KI im B2B-Vertrieb<small>KI-Agenten &amp; Kaufsignale</small></a>
+          <a href="/wissen/b2b-vertrieb-aufbauen/" role="menuitem">B2B-Vertrieb aufbauen<small>6-Stufen-System &amp; KPIs</small></a>
+          <a href="/wissen/geo-aeo-fuer-b2b/" role="menuitem">GEO &amp; AEO für B2B<small>Sichtbar in KI-Antworten</small></a>
+          <a href="/wissen/roas-berechnen/" role="menuitem">ROAS berechnen<small>Formeln &amp; Break-even-Rechner</small></a>
+          <a href="/wissen/b2b-kaltakquise-dach/" role="menuitem">Kaltakquise: Recht &amp; Praxis<small>Wen darf ich anrufen?</small></a>
+          <div class="lux-nav__divider"></div>
+          <a href="/wissen/#kurse" role="menuitem">Alle 6 Kursseiten<small>Video-Teaser &amp; LearnHouse-Zugang</small></a>
+        </div>
+      </div>
+      <a href="/ueber-uns/">Über uns</a>
     </nav>
-
     <div class="lux-actions">
       <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
       <div class="lux-lang" role="group" aria-label="Sprache">
         <a href="/case-studies/" hreflang="de" lang="de" aria-current="true">DE</a><span></span><a href="/en/case-studies/" hreflang="en" lang="en">EN</a>
       </div>
-      <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--sm">Gespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      <a href="/kontakt/" class="lux-btn lux-btn--sm">Erstgespräch<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
       <button type="button" class="lux-burger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menü öffnen"><span></span><span></span></button>
     </div>
   </div>
-
   <div class="lux-mobile" id="mobileMenu" hidden>
     <nav class="lux-mobile__nav" aria-label="Hauptnavigation">
+      <div class="lux-mobile__label">Leistungen</div>
+      <div class="lux-mobile__sub">
         <a href="/akademie/">Akademie</a>
         <a href="/business-club/">Business Club</a>
         <a href="/enterprise/">Enterprise</a>
         <a href="/performance/">Performance Ads</a>
-        <a href="/ueber-uns/">Über uns</a>
+      </div>
+      <a href="/case-studies/">Fallstudien</a>
+      <div class="lux-mobile__label">Wissen</div>
+      <div class="lux-mobile__sub">
+        <a href="/wissen/">Wissen-Übersicht (14 Leitfäden)</a>
+        <a href="/wissen/ki-im-b2b-vertrieb/">KI im B2B-Vertrieb</a>
+        <a href="/wissen/b2b-vertrieb-aufbauen/">B2B-Vertrieb aufbauen</a>
+        <a href="/wissen/geo-aeo-fuer-b2b/">GEO &amp; AEO für B2B</a>
+        <a href="/wissen/roas-berechnen/">ROAS berechnen</a>
+        <a href="/wissen/b2b-kaltakquise-dach/">Kaltakquise: Recht &amp; Praxis</a>
+        <a href="/wissen/#kurse">Alle 6 Kursseiten</a>
+      </div>
+      <a href="/ueber-uns/">Über uns</a>
+      <a href="/kontakt/">Kontakt</a>
     </nav>
     <div class="lux-mobile__meta">
       <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
@@ -117,7 +148,7 @@
         <a href="/case-studies/" hreflang="de" lang="de" aria-current="true">DE</a><span></span><a href="/en/case-studies/" hreflang="en" lang="en">EN</a>
       </div>
     </div>
-    <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn">Gespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+    <a href="/kontakt/" class="lux-btn">Erstgespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
   </div>
 </header>
 <main id="main">
@@ -132,7 +163,7 @@
       Fallstudien mit echten Zahlen.
     </h1>
     <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-      Wie wir mit Kunden arbeiten: Ausgangslage, Vorgehen und messbare Ergebnisse. Alle Kennzahlen stammen aus dem jeweils genannten Zeitraum.
+      Wie wir mit Kunden arbeiten: Ausgangslage, Vorgehen und messbare Ergebnisse. Alle Kennzahlen stammen aus dem jeweils genannten Auswertungszeitraum (Google Ads Kontodaten, 1. Januar – 31. Dezember 2025 vs. vorheriger 12-Monats-Vergleichszeitraum).
     </p>
   </section>
 
@@ -258,22 +289,16 @@
     <div class="lux-footer__top">
       <div>
         <a href="/" class="lux-brand" aria-label="SAMT AG – Startseite">
-      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
-      <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
-    </a>
+          <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
+          <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
+        </a>
         <p class="lux-footer__claim">Systematische B2B-Vertriebsskalierung, CRM-Technologie &amp; Performance-Wachstum aus einer Hand.</p>
         <p class="lux-footer__note">Support via Chat-Widget auf der Website oder exklusive WhatsApp-Gruppe · <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">samt.learnhouse.io</a></p>
-                <div class="lux-footer__social">
-          <a href="https://www.linkedin.com/in/drulbrich/" target="_blank" rel="noopener noreferrer me">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            Dr. Mirko C. Ulbrich (LinkedIn)
-          </a>
-          <a href="https://www.linkedin.com/company/samt-ag/" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            SAMT AG (LinkedIn)
-          </a>
+        <div class="lux-footer__social">
+          <a href="https://www.linkedin.com/in/drulbrich/" target="_blank" rel="noopener noreferrer me"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>Dr. Mirko C. Ulbrich (LinkedIn)</a>
+          <a href="https://www.linkedin.com/company/samt-ag/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>SAMT AG (LinkedIn)</a>
         </div>
-        <div class="lux-footer__cta"><a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--ghost lux-btn--sm" style="display:inline-flex">Gespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></div>
+        <div class="lux-footer__cta"><a href="/kontakt/" class="lux-btn lux-btn--ghost lux-btn--sm" style="display:inline-flex">Erstgespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></div>
       </div>
       <nav aria-label="Fußzeilen-Navigation">
         <h2>Leistungen</h2>
@@ -288,9 +313,10 @@
         <h2>Unternehmen</h2>
         <ul>
           <li><a href="/ueber-uns/">Über uns</a></li>
-          <li><a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">Login</a></li>
           <li><a href="/case-studies/">Fallstudien</a></li>
-          <li><a href="/impressum/#compliance">Compliance</a></li>
+          <li><a href="/wissen/">Wissen</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+          <li><a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">Login</a></li>
         </ul>
       </div>
     </div>

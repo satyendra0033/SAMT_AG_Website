@@ -80,6 +80,13 @@
     for (var i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i] ^ 73);
     return out;
   }
+  function getPageMeta() {
+    var path = window.location.pathname || '/';
+    var lang = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 || /^\/en(\/|$)/.test(path) ? 'en' : 'de';
+    var clean = path.replace(/^\/en(\/|$)/, '/').replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
+    var section = clean ? clean.split('/')[0] : 'home';
+    return { lang: lang, section: section, path: path };
+  }
   function initContactGuard() {
     var buttons = document.querySelectorAll('button[data-cg][data-cg-t]');
     if (!buttons.length) return;
@@ -96,12 +103,23 @@
         link.className = 'lux-cg-revealed';
         link.textContent = val;
         link.setAttribute('data-cg-active', type);
+        var loc = btn.closest('header') ? 'header' : (btn.closest('footer') ? 'footer' : 'content');
         link.addEventListener('click', function (ev) {
           ev.preventDefault();
-          var contactType = type === 'e' ? 'email' : 'phone';
-          if (window.dataLayer && Array.isArray(window.dataLayer)) {
-            window.dataLayer.push({ event: 'contact_click', contact_type: contactType });
-          }
+          var method = type === 'e' ? 'email' : 'phone';
+          var meta = getPageMeta();
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'contact_click',
+            event_category: 'contact',
+            event_label: 'Contact Click - ' + method,
+            contact_method: method,
+            contact_value: val,
+            cta_location: loc,
+            page_language: meta.lang,
+            page_section: meta.section,
+            page_path: meta.path
+          });
           if (type === 'e') {
             window.location.href = 'mail' + 'to:' + val;
           } else {
@@ -113,6 +131,132 @@
       });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContactGuard);
-  else initContactGuard();
+  function initDropdowns() {
+    var groups = document.querySelectorAll('.lux-nav__group');
+    if (!groups.length) return;
+    groups.forEach(function (g) {
+      var btn = g.querySelector('button.lux-nav__trigger');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = g.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        groups.forEach(function (other) {
+          if (other !== g) {
+            other.classList.remove('is-open');
+            var ob = other.querySelector('button.lux-nav__trigger');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      groups.forEach(function (g) {
+        if (!g.contains(e.target)) {
+          g.classList.remove('is-open');
+          var ob = g.querySelector('button.lux-nav__trigger');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        groups.forEach(function (g) {
+          g.classList.remove('is-open');
+          var ob = g.querySelector('button.lux-nav__trigger');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  }
+  function initTeaserVideoTracking() {
+    document.querySelectorAll('video[data-video-title]').forEach(function (vid) {
+      if (vid.id === 'homeVideo') return;
+      var fired = false;
+      vid.addEventListener('play', function () {
+        if (fired) return;
+        fired = true;
+        var meta = getPageMeta();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'course_teaser_play',
+          event_category: 'video_engagement',
+          video_title: vid.getAttribute('data-video-title') || document.title,
+          page_language: meta.lang,
+          page_section: meta.section,
+          page_path: meta.path
+        });
+      });
+    });
+  }
+  function initHomepageVideo() {
+    var vid = document.getElementById('homeVideo');
+    var playBtn = document.getElementById('homeVideoPlayBtn');
+    if (!vid) return;
+
+    var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) ||
+      (navigator.connection && navigator.connection.saveData);
+    var srcMobile = vid.getAttribute('data-src-mobile') || '';
+    var srcDesktop = vid.getAttribute('data-src-desktop') || '';
+    var chosen = (isMobile && srcMobile) ? srcMobile : (srcDesktop || srcMobile);
+    var variant = (isMobile && srcMobile) ? 'mobile_720p' : 'desktop_1080p';
+
+    var sourceEl = vid.querySelector('source');
+    var loaded = false;
+    if (chosen && sourceEl && !sourceEl.getAttribute('src')) {
+      sourceEl.setAttribute('src', chosen);
+      if (typeof vid.load === 'function') {
+        vid.load();
+        loaded = true;
+      }
+    }
+
+    function ensureLoaded() {
+      if (loaded) return;
+      loaded = true;
+      if (chosen && sourceEl) sourceEl.setAttribute('src', chosen);
+      if (typeof vid.load === 'function') vid.load();
+    }
+
+    var fired = false;
+    function trackPlay() {
+      if (fired) return;
+      fired = true;
+      var meta = getPageMeta();
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'video_play_homepage',
+        event_category: 'video_engagement',
+        video_title: vid.getAttribute('data-video-title') || 'SAMT AG Homepage Overview (DE)',
+        video_variant: variant,
+        page_language: meta.lang,
+        page_section: meta.section || 'home',
+        page_path: meta.path
+      });
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        ensureLoaded();
+        playBtn.classList.add('is-hidden');
+        var p = vid.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () { playBtn.classList.remove('is-hidden'); });
+        }
+      });
+    }
+
+    vid.addEventListener('play', function () {
+      if (playBtn) playBtn.classList.add('is-hidden');
+      trackPlay();
+    });
+  }
+  function boot() {
+    initContactGuard();
+    initDropdowns();
+    initTeaserVideoTracking();
+    initHomepageVideo();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

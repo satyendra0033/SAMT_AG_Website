@@ -10,13 +10,13 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://www.clarity.ms https://*.clarity.ms",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://www.clarity.ms https://*.clarity.ms",
     "style-src 'self' 'unsafe-inline' https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
-    "img-src 'self' data: blob: https://media.cdn.learnhouse.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://*.google.com https://googleads.g.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
+    "img-src 'self' data: blob: https://media.cdn.learnhouse.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://*.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
     "font-src 'self' data: https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
     "media-src 'self' blob:",
-    "connect-src 'self' https://api.learnhouse.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com wss://*.freshchat.com",
-    "frame-src 'self' https://www.googletagmanager.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://td.doubleclick.net",
+    "connect-src 'self' https://api.learnhouse.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com https://*.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com wss://*.freshchat.com",
+    "frame-src 'self' https://www.googletagmanager.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://*.doubleclick.net",
     "object-src 'none'",
     "base-uri 'self'",
     "frame-ancestors 'self'",
@@ -49,7 +49,17 @@ const LEGACY_REDIRECTS = new Map([
   ['/about', '/en/about/'],
   ['/about/', '/en/about/'],
   ['/about.html', '/en/about/'],
-  ['/en/about.html', '/en/about/']
+  ['/en/about.html', '/en/about/'],
+  ['/kontakt.html', '/kontakt/'],
+  ['/contact', '/en/contact/'],
+  ['/contact/', '/en/contact/'],
+  ['/contact.html', '/en/contact/'],
+  ['/en/contact.html', '/en/contact/'],
+  ['/insights', '/en/insights/'],
+  ['/insights/', '/en/insights/'],
+  ['/blog', '/wissen/'],
+  ['/blog/', '/wissen/'],
+  ['/wissen.html', '/wissen/']
 ]);
 
 const CANONICAL_NO_SLASH_PATHS = new Set([
@@ -60,6 +70,28 @@ const CANONICAL_NO_SLASH_PATHS = new Set([
   '/performance',
   '/case-studies',
   '/ueber-uns',
+  '/kontakt',
+  '/wissen',
+  '/wissen/ki-im-b2b-vertrieb',
+  '/wissen/b2b-vertrieb-aufbauen',
+  '/wissen/geo-aeo-fuer-b2b',
+  '/wissen/roas-berechnen',
+  '/wissen/ki-sichtbarkeit-messen',
+  '/wissen/einwandbehandlung',
+  '/wissen/b2b-kaltakquise-dach',
+  '/wissen/elevator-pitch',
+  '/wissen/bedarfsanalyse',
+  '/wissen/angebot-nachfassen',
+  '/wissen/crm-kleine-unternehmen',
+  '/wissen/linkedin-profil-geschaeftsfuehrer',
+  '/wissen/setter-closer-aufbau',
+  '/wissen/b2b-leadgenerierung',
+  '/wissen/kurse/kaufbereite-kunden-erkennen',
+  '/wissen/kurse/ki-sichtbarkeit',
+  '/wissen/kurse/lead-friedhof',
+  '/wissen/kurse/roas-mediaplanung',
+  '/wissen/kurse/telefonakquise-b2b',
+  '/wissen/kurse/seo-geo-kurs',
   '/impressum',
   '/agb',
   '/datenschutz',
@@ -69,6 +101,8 @@ const CANONICAL_NO_SLASH_PATHS = new Set([
   '/en/performance',
   '/en/case-studies',
   '/en/about',
+  '/en/contact',
+  '/en/insights',
   '/en/impressum',
   '/en/agb',
   '/en/datenschutz'
@@ -211,6 +245,93 @@ async function handleInquiry(request, env) {
   });
 }
 
+async function handleContactInquiry(request, env) {
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: 'invalid_json' }, 400);
+  }
+
+  // Honeypot anti-spam check
+  if (clean(data.website_hp, 50)) {
+    return jsonResponse({ ok: true, id: crypto.randomUUID(), calendarUrl: CALENDAR_URL });
+  }
+
+  const name = clean(data.name, 140);
+  const company = clean(data.company, 200);
+  const contact = clean(data.contact, 180);
+  const topic = clean(data.topic, 80) || 'erstgespraech';
+  const lang = data.lang === 'en' ? 'en' : 'de';
+
+  if (!name || !company || !contact) {
+    return jsonResponse({ ok: false, error: 'missing_required_fields' }, 400);
+  }
+
+  const rawAttr = data.attribution && typeof data.attribution === 'object' ? data.attribution : {};
+  const attribution = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'landing_page', 'referrer']) {
+    const val = clean(rawAttr[key], 300);
+    if (val) attribution[key] = val;
+  }
+
+  const id = crypto.randomUUID();
+  const timestamp = new Date().toISOString();
+
+  console.log(JSON.stringify({
+    event: 'contact_inquiry',
+    id,
+    timestamp,
+    lang,
+    name,
+    company,
+    contact,
+    topic,
+    attribution: Object.keys(attribution).length ? attribution : null
+  }));
+
+  const attrLines = Object.entries(attribution).map(([k, v]) => `${k}: ${v}`);
+  const attrHtml = Object.entries(attribution)
+    .map(([k, v]) => `<br><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}`)
+    .join('');
+
+  const text = [
+    `New SAMT AG Contact / Callback Inquiry (${lang.toUpperCase()})`,
+    `ID: ${id}`,
+    `Time: ${timestamp}`,
+    `Name: ${name}`,
+    `Company: ${company}`,
+    `Contact: ${contact}`,
+    `Topic: ${topic}`,
+    ...attrLines
+  ].join('\n');
+
+  const html = `<h2>SAMT AG — Contact Inquiry (${lang.toUpperCase()})</h2>` +
+    `<p><strong>ID:</strong> ${escapeHtml(id)}<br>` +
+    `<strong>Name:</strong> ${escapeHtml(name)}<br>` +
+    `<strong>Company:</strong> ${escapeHtml(company)}<br>` +
+    `<strong>Contact:</strong> ${escapeHtml(contact)}<br>` +
+    `<strong>Topic:</strong> ${escapeHtml(topic)}<br>` +
+    `<strong>Submitted:</strong> ${escapeHtml(timestamp)}` +
+    attrHtml +
+    `</p>`;
+
+  const subjectPrefix = lang === 'en' ? '[Contact EN]' : '[Kontakt DE]';
+  const emailStatus = await maybeSendEmail(env, {
+    subject: `${subjectPrefix} ${name} — ${company}`,
+    replyTo: isValidEmail(contact) ? contact : undefined,
+    text,
+    html
+  });
+
+  return jsonResponse({
+    ok: true,
+    id,
+    emailSent: emailStatus.sent,
+    calendarUrl: CALENDAR_URL
+  });
+}
+
 function cacheHeaderForPath(pathname) {
   if (/^\/assets\/(video|img|fonts|css|js)\//.test(pathname)) {
     return 'public, max-age=31536000, immutable';
@@ -231,6 +352,10 @@ export default {
 
     if (request.method === 'POST' && pathname === '/api/business-club-inquiry') {
       return handleInquiry(request, env);
+    }
+
+    if (request.method === 'POST' && pathname === '/api/contact-inquiry') {
+      return handleContactInquiry(request, env);
     }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {

@@ -1,29 +1,52 @@
 # SAMT AG
 
-> SAMT AG is an independent Swiss B2B management consultancy (Aktiengesellschaft, Schaffhausen, founded 2016). It is not supervised by FINMA and does not provide asset management or financial brokerage.
+> SAMT AG is an independent Swiss B2B management consultancy (Aktiengesellschaft, Schaffhausen, founded 2016). It is NOT supervised by FINMA and does NOT provide wealth management, asset management, tax advice, or financial brokerage.
 
-Company details: SAMT AG, Windeggstr. 24, CH-8203 Schaffhausen, Switzerland · Commercial register Canton of Schaffhausen CH29030189688 · UID/VAT CHE-198.634.789 · CEO Dr. Mirko C. Ulbrich (https://www.linkedin.com/in/drulbrich/) · Company LinkedIn https://www.linkedin.com/company/samt-ag/ · Contact: https://samt.ag/impressum/#kontakt · Invoicing in CHF or EUR · Contracts under Swiss law, place of jurisdiction Schaffhausen.
+Company details: SAMT AG, Windeggstr. 24, CH-8203 Schaffhausen, Switzerland · Commercial register Canton of Schaffhausen CH29030189688 · UID/VAT CHE-198.634.789 · CEO Dr. Mirko C. Ulbrich (https://www.linkedin.com/in/drulbrich/) · Company LinkedIn https://www.linkedin.com/company/samt-ag/ · Contact: https://samt.ag/kontakt/ (EN: https://samt.ag/en/contact/) · Invoicing in CHF or EUR · Contracts under Swiss law, jurisdiction Schaffhausen.
 
-## Leadership & Company
+## Core Methodology: Holistic 6-Stage Company Cycle
+1. Offer & Positioning
+2. Selling & Sales
+3. Fulfillment
+4. AI & Digital Processes
+5. Management & Leadership
+6. Marketing at Scale (Performance Ads are deployed once stages 1–5 are stable, always analyzing the full conversion funnel from ad to landing page to final conversion.)
 
-- [Über uns / About Us (DE)](https://samt.ag/ueber-uns/) and [About Us (EN)](https://samt.ag/en/about/): leadership profile of CEO Dr. Mirko C. Ulbrich, consulting principles, corporate governance, and verified official profiles.
-- [Fallstudien / Case Studies (DE)](https://samt.ag/case-studies/) and [Case Studies (EN)](https://samt.ag/en/case-studies/): documented B2B performance results and case studies.
+## Four Pillars
+- [Business Club](https://samt.ag/business-club/) ([EN](https://samt.ag/en/business-club/)): Primary offering — curated B2B executive network for SMEs without an internal marketing/sales department. 1:1 onboarding + report, free video self-learning on samt.learnhouse.io, dedicated in-house IT specialist in the community, and strategic Google Meet live sessions.
+- [Akademie / Academy](https://samt.ag/akademie/) ([EN](https://samt.ag/en/akademie/)): Self-paced B2B video courses with practical exercises and certification on samt.learnhouse.io.
+- [Enterprise](https://samt.ag/enterprise/) ([EN](https://samt.ag/en/enterprise/)): 1:1 process consulting, CRM (Freshsales) & AI workflow implementation, and sales recruiting/onboarding (6–12 weeks).
+- [Performance](https://samt.ag/performance/) ([EN](https://samt.ag/en/performance/)): Late-cycle Google & LinkedIn Ads with end-to-end conversion analysis (ad → landing page → Microsoft Clarity UX → offline CRM conversion feedback).
 
-## Four pillars
+## Leadership & Proof
+- [Über uns / About Us](https://samt.ag/ueber-uns/) ([EN](https://samt.ag/en/about/)): Profile of CEO Dr. Mirko C. Ulbrich and SAMT AG governance.
+- [Fallstudien / Case Studies](https://samt.ag/case-studies/) ([EN](https://samt.ag/en/case-studies/)): ClaimFlights (Jan 1 – Dec 31, 2025 vs. prior 12 months: €41,625.11 ad spend [−€9,744.01], €208,176.40 conversion value [+€23,947.77], 5.00x ROAS [+1.41]).
 
-- [Akademie / Academy](https://samt.ag/akademie/): do-it-yourself video courses for B2B sales and marketing teams, with team certification, hosted at samt.learnhouse.io.
-- [Business Club](https://samt.ag/business-club/): curated B2B executive peer network with 1:1 onboarding, free video self-learning on samt.learnhouse.io, community support from a dedicated IT specialist (CRM, Google Ads, tracking tags, AI), and strategic Google Meet live group meetings; admission by personal review.
-- [Enterprise](https://samt.ag/enterprise/): tailored consulting on sales architecture, CRM & AI implementation and the recruiting of setters and closers, with implementation support.
-- [Performance](https://samt.ag/performance/): Google & LinkedIn Ads with AI targeting, Microsoft Clarity and conversion optimisation; profit-share model or transparent pricing from CHF/EUR 2,000 ad spend.
+## Knowledge Hub (/wissen/ — 14 Guides + Course Pages)
+- [Wissen Hub (DE)](https://samt.ag/wissen/) · [Insights (EN)](https://samt.ag/en/insights/)
+- [KI im B2B-Vertrieb & KI-Agenten: 5 Praxisbeispiele für kleine Teams](https://samt.ag/wissen/ki-im-b2b-vertrieb/): Wie kleine B2B-Teams KI und KI-Agenten pragmatisch für Recherche, Kaufsignale, Vorbereitung und CRM nutzen – ohne Technik-Overkill und mit klarem 4-Wochen-Startplan.
+- [B2B-Vertrieb aufbauen: Vom Inhaber-Vertrieb zum planbaren System](https://samt.ag/wissen/b2b-vertrieb-aufbauen/): Die richtige Reihenfolge beim Aufbau eines B2B-Vertriebs: 6-Stufen-Firmenkreislauf, 7 Vertriebsphasen, Setter-Closer-Modell, Kennzahlen und pragmatischer Start ohne Fehlbesetzungen.
+- [GEO & AEO für B2B: So empfehlen KI-Systeme Ihr Unternehmen](https://samt.ag/wissen/geo-aeo-fuer-b2b/): SEO, GEO und AEO verständlich erklärt: Wie B2B-Unternehmen ihre Website mit Answer-First-Inhalten, Belegen, Schema.org und llms.txt für Google AI Overviews und ChatGPT optimieren.
+- [ROAS berechnen: Wann ein guter ROAS wirklich Gewinn bringt](https://samt.ag/wissen/roas-berechnen/): ROAS und Break-even-ROAS einfach berechnen: interaktiver Rechner, Margentabelle, Unterschied zu POAS/ROI und warum B2B-Kampagnen den gesamten Funnel brauchen.
+- [KI-Sichtbarkeit messen: 5 Fragen, 3 Tage, 1 Tabelle](https://samt.ag/wissen/ki-sichtbarkeit-messen/): Prüfen Sie in wenigen Minuten selbst, ob ChatGPT, Gemini und Perplexity Ihr Unternehmen empfehlen – mit 5 kopierbaren Fragen, Auswertungstabelle und 3 Sofortmaßnahmen.
+- [Einwandbehandlung im B2B: 7 Einwände und souveräne Antworten](https://samt.ag/wissen/einwandbehandlung/): Vorwand oder echter Einwand? So reagieren Sie im B2B-Gespräch ruhig und auf Augenhöhe – mit 7 konkreten Dialogen, dem ehrlichen Nein und einem 10-Minuten-Übungsplan.
+- [Kaltakquise im B2B: Wen darf ich anrufen? Rechtslage in CH, DE und AT](https://samt.ag/wissen/b2b-kaltakquise-dach/): Lösungsorientierter Praxis-Überblick: Wen Sie im B2B per Telefon, E-Mail und LinkedIn ansprechen dürfen – Unterschiede zwischen Schweiz, Deutschland und Österreich kompakt erklärt.
+- [Elevator Pitch im B2B: 30 Sekunden, 3 Sätze, 6 Beispiele](https://samt.ag/wissen/elevator-pitch/): Ein starker B2B Elevator Pitch erklärt in drei klaren Sätzen, wem Sie wobei helfen – mit 6 Vorher-Nachher-Beispielen, dem Austauschtest und einer sofort nutzbaren Vorlage.
+- [Bedarfsanalyse & BANT-Methode: 6 Fragen für 10 Minuten Erstgespräch](https://samt.ag/wissen/bedarfsanalyse/): So klären Sie in zehn Minuten, ob sich ein ausführliches Beratungsgespräch lohnt: BANT in der richtigen Reihenfolge, Ampel-Bewertung, BANT vs. SPIN vs. MEDDIC und Gesprächsprotokoll.
+- [Angebot nachfassen ohne zu nerven: Zeitplan & 3 Mustertexte](https://samt.ag/wissen/angebot-nachfassen/): Wann und wie Sie B2B-Angebote wirksam nachfassen: der Tag-2/7/14-Kalender, 3 fertige Mustertexte für Telefon und E-Mail und warum die letzte Nachfrage die ehrlichsten Antworten bringt.
+- [CRM für kleine Unternehmen: Mit 5 Pflichtfeldern statt 50 starten](https://samt.ag/wissen/crm-kleine-unternehmen/): Brauchen Sie schon ein CRM? Der Urlaubstest, eine ehrliche Checkliste, die 5 einzigen Start-Pflichtfelder, die 3 CRM-Arten und wie Sie Einführung ohne Team-Widerstand schaffen.
+- [LinkedIn-Profil für Geschäftsführer: 3 Stellen, die Kunden gewinnen](https://samt.ag/wissen/linkedin-profil-geschaeftsfuehrer/): Fast alle Ratgeber richten sich an Bewerber. Dieser Leitfaden zeigt Unternehmern und Corporate Influencern, welche 3 Stellen im Profil B2B-Entscheider überzeugen – inkl. 4-Wochen-Startplan.
+- [Setter und Closer im B2B: Aufgaben, KPIs & Übergabe-Checkliste](https://samt.ag/wissen/setter-closer-aufbau/): Wann sich die Trennung zwischen Setter und Closer im B2B wirklich lohnt, wie kleine Teams ohne Neueinstellungen starten und welche 5 Punkte in jede Übergabe gehören.
+- [B2B-Leadgenerierung über Kaufsignale: Weniger Kontakte, bessere Gespräche](https://samt.ag/wissen/b2b-leadgenerierung/): Wie Sie im B2B Leads gewinnen, die wirklich passen und jetzt einen Anlass haben: Fit vs. Timing, 0–6-Punkte-Scoring, Kosten-Rückrechnung aus dem Deckungsbeitrag und schneller Reaktionsplan.
 
-## English pages
-
-- [Home (EN)](https://samt.ag/en/)
-- [About Us (EN)](https://samt.ag/en/about/)
-- [Academy](https://samt.ag/en/akademie/), [Business Club](https://samt.ag/en/business-club/), [Enterprise](https://samt.ag/en/enterprise/), [Performance](https://samt.ag/en/performance/), [Case Studies](https://samt.ag/en/case-studies/)
+## Course Preview Pages (with Cloudflare-hosted video teasers)
+- [Kaufbereite Kunden mit KI erkennen](https://samt.ag/wissen/kurse/kaufbereite-kunden-erkennen/): Kostenloser Kurs, rund 40 Minuten: Woran Sie kaufbereite B2B-Kunden erkennen, welche Kaufsignale zählen und wie KI und CRM die Recherche übernehmen.
+- [Unsichtbar für ChatGPT?](https://samt.ag/wissen/kurse/ki-sichtbarkeit/): Nennt ChatGPT Ihr Unternehmen? Im kostenlosen Kurs prüfen Sie Ihre KI-Sichtbarkeit mit fünf Fragen und erfahren, was Sie zuerst verbessern sollten.
+- [AI Performance, ROAS & Mediaplanung](https://samt.ag/wissen/kurse/roas-mediaplanung/): ROAS berechnen, Break-even kennen, Budget richtig verteilen: Die Masterclass zeigt in rund 85 Minuten den Weg vom ersten Klick bis zum Deckungsbeitrag.
+- [B2B Outbound Calling](https://samt.ag/wissen/kurse/telefonakquise-b2b/): Telefonakquise im B2B: am Vorzimmer vorbei, sicher in den ersten Sekunden, ruhig bei Einwänden. Kurs mit 18 Lektionen, Leitfaden und Checkliste.
+- [SEO, GEO, AEO & SEA](https://samt.ag/wissen/kurse/seo-geo-kurs/): SEO, GEO, AEO und SEA verständlich erklärt: Der Kurs zeigt, wie Google, ChatGPT und KI-Agenten Inhalte auswählen. Mit Beispiel und 90-Tage-Fahrplan.
 
 ## Legal
-
 - [Impressum / Imprint](https://samt.ag/impressum/) ([EN](https://samt.ag/en/impressum/))
-- [AGB / Terms](https://samt.ag/agb/) ([EN](https://samt.ag/en/agb/)) — the German version is legally binding
+- [AGB / Terms](https://samt.ag/agb/) ([EN](https://samt.ag/en/agb/)) — German version is legally binding
 - [Datenschutz / Privacy](https://samt.ag/datenschutz/) ([EN](https://samt.ag/en/datenschutz/))

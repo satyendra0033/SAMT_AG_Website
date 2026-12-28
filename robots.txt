@@ -1,4 +1,4 @@
-# SAMT AG — production robots.txt (all crawlers welcome, incl. AI answer engines)
+# SAMT AG — production robots.txt (all search & AI answer engines welcome)
 User-agent: *
 Allow: /
 
@@ -33,6 +33,9 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://samt.ag/sitemap.xml

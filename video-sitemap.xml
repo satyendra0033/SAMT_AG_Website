@@ -1,46 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://samt.ag/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://samt.ag/assets/img/homepage-video-poster.jpg</video:thumbnail_loc>
+      <video:title>SAMT AG – Wie planbares B2B-Wachstum in der Praxis entsteht</video:title>
+      <video:description>Überblick über das integrierte 4-Säulen-System der SAMT AG aus Vertrieb, CRM- &amp; KI-Technologie und Performance-Marketing.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/samt-homepage-1080p.mp4</video:content_loc>
+      <video:duration>341</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
   <url>
     <loc>https://samt.ag/business-club/</loc>
-    <lastmod>2026-12-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://samt.ag/assets/img/business-club-poster-de.webp</video:thumbnail_loc>
-      <video:title>SAMT Business Club: B2B-Unternehmernetzwerk &amp; Consulting</video:title>
-      <video:description>Erklärung des SAMT Business Clubs: 1:1-Onboarding, kostenloses Video-Selbststudium auf samt.learnhouse.io, Community mit eigener IT-Fachkraft (CRM, Google Ads, Tags, KI) und strategische Google Meet Live-Meetings.</video:description>
+      <video:title>SAMT Business Club Executive Overview (DE)</video:title>
+      <video:description>1:1-Onboarding, kostenloses Video-Selbststudium auf samt.learnhouse.io, Community mit eigener IT-Fachkraft und strategische Google Meet Live-Meetings.</video:description>
       <video:content_loc>https://samt.ag/assets/video/samt-business-club-de.mp4</video:content_loc>
-      <video:player_loc>https://samt.ag/business-club/#clubVideo</video:player_loc>
       <video:duration>216</video:duration>
-      <video:publication_date>2026-12-27T12:00:00+01:00</video:publication_date>
+      <video:publication_date>2026-12-28</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:live>no</video:live>
-      <video:tag>SAMT Business Club</video:tag>
-      <video:tag>B2B Vertrieb</video:tag>
-      <video:tag>Executive Coaching</video:tag>
-      <video:tag>CRM Beratung</video:tag>
-      <video:tag>KI im Vertrieb</video:tag>
     </video:video>
   </url>
   <url>
     <loc>https://samt.ag/en/business-club/</loc>
-    <lastmod>2026-12-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://samt.ag/assets/img/business-club-poster-en.webp</video:thumbnail_loc>
-      <video:title>SAMT Business Club: B2B Executive Network &amp; Consulting</video:title>
-      <video:description>Overview of the SAMT Business Club: 1:1 onboarding, free video self-learning on samt.learnhouse.io, community with dedicated IT specialist (CRM, Google Ads, tracking tags, AI), and strategic Google Meet live group meetings for B2B leaders.</video:description>
+      <video:title>SAMT Business Club Executive Overview (EN)</video:title>
+      <video:description>1:1 onboarding, free video self-learning on samt.learnhouse.io, community with dedicated IT specialist, and strategic Google Meet live sessions.</video:description>
       <video:content_loc>https://samt.ag/assets/video/samt-business-club-en.mp4</video:content_loc>
-      <video:player_loc>https://samt.ag/en/business-club/#clubVideo</video:player_loc>
-      <video:duration>203</video:duration>
-      <video:publication_date>2026-12-27T12:00:00+01:00</video:publication_date>
+      <video:duration>216</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:live>no</video:live>
-      <video:tag>SAMT Business Club</video:tag>
-      <video:tag>B2B Sales</video:tag>
-      <video:tag>Executive Coaching</video:tag>
-      <video:tag>CRM Consulting</video:tag>
-      <video:tag>B2B Consulting</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://samt.ag/wissen/kurse/kaufbereite-kunden-erkennen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://media.cdn.learnhouse.io/content/orgs/org_d6ecefad-a345-4725-8720-a4eea4fe5f38/courses/course_419f51d0-c60b-4983-a46d-bc277ca79808/thumbnails/e4bbbbe3-96c7-40d0-bfb4-534ba44aa032_thumbnail.jpg</video:thumbnail_loc>
+      <video:title>Kaufbereite Kunden mit KI erkennen — Teaser</video:title>
+      <video:description>Kostenloser Kurs, rund 40 Minuten: Woran Sie kaufbereite B2B-Kunden erkennen, welche Kaufsignale zählen und wie KI und CRM die Recherche übernehmen.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/teasers/teaser-kaufbereite-kunden.mp4</video:content_loc>
+      <video:duration>44</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://samt.ag/wissen/kurse/ki-sichtbarkeit/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://samt.ag/assets/img/course-ki-sichtbarkeit.jpg</video:thumbnail_loc>
+      <video:title>Unsichtbar für ChatGPT? — Teaser</video:title>
+      <video:description>Nennt ChatGPT Ihr Unternehmen? Im kostenlosen Kurs prüfen Sie Ihre KI-Sichtbarkeit mit fünf Fragen und erfahren, was Sie zuerst verbessern sollten.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/teasers/teaser-ki-sichtbarkeit.mp4</video:content_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://samt.ag/wissen/kurse/roas-mediaplanung/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://media.cdn.learnhouse.io/content/orgs/org_d6ecefad-a345-4725-8720-a4eea4fe5f38/courses/course_0c7c2473-ac99-474e-aedf-f4dd19bc2062/thumbnails/62c40211-de8f-4dcc-9055-8362f9b5ece7_thumbnail.png</video:thumbnail_loc>
+      <video:title>AI Performance, ROAS &amp; Mediaplanung — Teaser</video:title>
+      <video:description>ROAS berechnen, Break-even kennen, Budget richtig verteilen: Die Masterclass zeigt in rund 85 Minuten den Weg vom ersten Klick bis zum Deckungsbeitrag.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/teasers/teaser-roas-mediaplanung.mp4</video:content_loc>
+      <video:duration>166</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://samt.ag/wissen/kurse/telefonakquise-b2b/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://media.cdn.learnhouse.io/content/orgs/org_d6ecefad-a345-4725-8720-a4eea4fe5f38/courses/course_aeee30fd-99ee-4add-bef9-9a93c435a4ea/thumbnails/521c7965-c64c-42cd-b5a7-01deadf34cd8_thumbnail.png</video:thumbnail_loc>
+      <video:title>B2B Outbound Calling — Teaser</video:title>
+      <video:description>Telefonakquise im B2B: am Vorzimmer vorbei, sicher in den ersten Sekunden, ruhig bei Einwänden. Kurs mit 18 Lektionen, Leitfaden und Checkliste.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/teasers/teaser-telefonakquise.mp4</video:content_loc>
+      <video:duration>259</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://samt.ag/wissen/kurse/seo-geo-kurs/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://media.cdn.learnhouse.io/content/orgs/org_d6ecefad-a345-4725-8720-a4eea4fe5f38/courses/course_c320f790-0c07-41fa-9fe2-0df0a55aa563/thumbnails/8c970aa3-5835-414c-bc20-44f8a35d27e2_thumbnail.jpg</video:thumbnail_loc>
+      <video:title>Ranken bei Google und in KI-Antworten — Teaser</video:title>
+      <video:description>SEO, GEO, AEO und SEA verständlich erklärt: Der Kurs zeigt, wie Google, ChatGPT und KI-Agenten Inhalte auswählen. Mit Beispiel und 90-Tage-Fahrplan.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/teasers/teaser-seo-geo.mp4</video:content_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2026-12-28</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 </urlset>
