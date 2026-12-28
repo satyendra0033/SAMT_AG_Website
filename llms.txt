@@ -1,23 +1,29 @@
 # SAMT AG
 
-> SAMT AG is a Swiss B2B management consultancy (Aktiengesellschaft, Schaffhausen, founded 2016) focused exclusively on business clients in the DACH region: Germany, Austria and Switzerland. It is not supervised by FINMA and does not provide asset management or financial brokerage.
+> SAMT AG is an independent Swiss B2B management consultancy (Aktiengesellschaft, Schaffhausen, founded 2016). It is not supervised by FINMA and does not provide asset management or financial brokerage.
 
-Company details: SAMT AG, Windeggstr. 24, CH-8203 Schaffhausen, Switzerland · Commercial register Canton of Schaffhausen CH29030189688 · UID/VAT CHE-198.634.789 · CEO Dr. Mirko C. Ulbrich · Phone +41 52 539 1523 · Email td@samt.ag · Invoicing in CHF or EUR · Contracts under Swiss law, place of jurisdiction Schaffhausen.
+Company details: SAMT AG, Windeggstr. 24, CH-8203 Schaffhausen, Switzerland · Commercial register Canton of Schaffhausen CH29030189688 · UID/VAT CHE-198.634.789 · CEO Dr. Mirko C. Ulbrich (https://www.linkedin.com/in/drulbrich/) · Company LinkedIn https://www.linkedin.com/company/samt-ag/ · Contact: https://samt.ag/impressum/#kontakt · Invoicing in CHF or EUR · Contracts under Swiss law, place of jurisdiction Schaffhausen.
+
+## Leadership & Company
+
+- [Über uns / About Us (DE)](https://samt.ag/ueber-uns/) and [About Us (EN)](https://samt.ag/en/about/): leadership profile of CEO Dr. Mirko C. Ulbrich, consulting principles, corporate governance, and verified official profiles.
+- [Fallstudien / Case Studies (DE)](https://samt.ag/case-studies/) and [Case Studies (EN)](https://samt.ag/en/case-studies/): documented B2B performance results and case studies.
 
 ## Four pillars
 
 - [Akademie / Academy](https://samt.ag/akademie/): do-it-yourself video courses for B2B sales and marketing teams, with team certification, hosted at samt.learnhouse.io.
-- [Business Club](https://samt.ag/business-club/): collaborative expert consulting in a group, team training and a library of tested scripts and templates; admission by application.
+- [Business Club](https://samt.ag/business-club/): curated B2B executive peer network with 1:1 onboarding, free video self-learning on samt.learnhouse.io, community support from a dedicated IT specialist (CRM, Google Ads, tracking tags, AI), and strategic Google Meet live group meetings; admission by personal review.
 - [Enterprise](https://samt.ag/enterprise/): tailored consulting on sales architecture, CRM & AI implementation and the recruiting of setters and closers, with implementation support.
 - [Performance](https://samt.ag/performance/): Google & LinkedIn Ads with AI targeting, Microsoft Clarity and conversion optimisation; profit-share model or transparent pricing from CHF/EUR 2,000 ad spend.
 
 ## English pages
 
 - [Home (EN)](https://samt.ag/en/)
-- [Academy](https://samt.ag/en/akademie/), [Business Club](https://samt.ag/en/business-club/), [Enterprise](https://samt.ag/en/enterprise/), [Performance](https://samt.ag/en/performance/)
+- [About Us (EN)](https://samt.ag/en/about/)
+- [Academy](https://samt.ag/en/akademie/), [Business Club](https://samt.ag/en/business-club/), [Enterprise](https://samt.ag/en/enterprise/), [Performance](https://samt.ag/en/performance/), [Case Studies](https://samt.ag/en/case-studies/)
 
 ## Legal
 
-- [Impressum / Imprint](https://samt.ag/impressum/)
-- [AGB / Terms](https://samt.ag/agb/) — the German version is legally binding
-- [Datenschutz / Privacy](https://samt.ag/datenschutz/)
+- [Impressum / Imprint](https://samt.ag/impressum/) ([EN](https://samt.ag/en/impressum/))
+- [AGB / Terms](https://samt.ag/agb/) ([EN](https://samt.ag/en/agb/)) — the German version is legally binding
+- [Datenschutz / Privacy](https://samt.ag/datenschutz/) ([EN](https://samt.ag/en/datenschutz/))

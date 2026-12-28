@@ -1,0 +1,302 @@
+// SAMT AG — Cloudflare Worker (Canonical 301 Redirects, Security Headers, Branded 404, Static Assets & Business Club Inquiry API)
+const CALENDAR_URL = 'https://calendar.app.google/zPS2yERXuhWTopxi8';
+const CANONICAL_HOST = 'samt.ag';
+
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://www.clarity.ms https://*.clarity.ms",
+    "style-src 'self' 'unsafe-inline' https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
+    "img-src 'self' data: blob: https://media.cdn.learnhouse.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://*.google.com https://googleads.g.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
+    "font-src 'self' data: https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
+    "media-src 'self' blob:",
+    "connect-src 'self' https://api.learnhouse.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com wss://*.freshchat.com",
+    "frame-src 'self' https://www.googletagmanager.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://td.doubleclick.net",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'self'",
+    "form-action 'self'"
+  ].join('; ')
+};
+
+const LEGACY_REDIRECTS = new Map([
+  ['/index.html', '/'],
+  ['/en/index.html', '/en/'],
+  ['/consulting', '/business-club/'],
+  ['/consulting/', '/business-club/'],
+  ['/consulting.html', '/business-club/'],
+  ['/en/consulting', '/en/business-club/'],
+  ['/en/consulting/', '/en/business-club/'],
+  ['/en/consulting.html', '/en/business-club/'],
+  ['/agb.html', '/agb/'],
+  ['/en/agb.html', '/en/agb/'],
+  ['/akademie.html', '/akademie/'],
+  ['/en/akademie.html', '/en/akademie/'],
+  ['/datenschutz.html', '/datenschutz/'],
+  ['/en/datenschutz.html', '/en/datenschutz/'],
+  ['/enterprise.html', '/enterprise/'],
+  ['/en/enterprise.html', '/en/enterprise/'],
+  ['/impressum.html', '/impressum/'],
+  ['/en/impressum.html', '/en/impressum/'],
+  ['/performance.html', '/performance/'],
+  ['/en/performance.html', '/en/performance/'],
+  ['/ueber-uns.html', '/ueber-uns/'],
+  ['/about', '/en/about/'],
+  ['/about/', '/en/about/'],
+  ['/about.html', '/en/about/'],
+  ['/en/about.html', '/en/about/']
+]);
+
+const CANONICAL_NO_SLASH_PATHS = new Set([
+  '/en',
+  '/akademie',
+  '/business-club',
+  '/enterprise',
+  '/performance',
+  '/case-studies',
+  '/ueber-uns',
+  '/impressum',
+  '/agb',
+  '/datenschutz',
+  '/en/akademie',
+  '/en/business-club',
+  '/en/enterprise',
+  '/en/performance',
+  '/en/case-studies',
+  '/en/about',
+  '/en/impressum',
+  '/en/agb',
+  '/en/datenschutz'
+]);
+
+function redirectResponse(targetUrl) {
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: targetUrl,
+      'Cache-Control': 'public, max-age=86400',
+      ...SECURITY_HEADERS
+    }
+  });
+}
+
+function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS
+    }
+  });
+}
+
+function clean(value, maxLen = 400) {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function escapeHtml(str) {
+  return str
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+async function maybeSendEmail(env, payload) {
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') {
+    return { sent: false, reason: 'email_binding_not_configured' };
+  }
+  try {
+    await env.EMAIL.send({
+      from: { email: 'noreply@notify.samt.ag', name: 'SAMT AG Website' },
+      to: 'th@samt.ag',
+      replyTo: payload.replyTo || undefined,
+      subject: payload.subject,
+      text: payload.text,
+      html: payload.html
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'email_send_error', message: err instanceof Error ? err.message : String(err) }));
+    return { sent: false, reason: 'email_send_failed' };
+  }
+}
+
+async function handleInquiry(request, env) {
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: 'invalid_json' }, 400);
+  }
+
+  // Honeypot anti-spam check
+  if (clean(data.website_hp, 50)) {
+    return jsonResponse({ ok: true, id: crypto.randomUUID(), calendarUrl: CALENDAR_URL });
+  }
+
+  const name = clean(data.name, 140);
+  const company = clean(data.company, 200);
+  const role = clean(data.role, 100);
+  const email = clean(data.email, 180);
+  const focus = clean(data.focus, 1200);
+  const lang = data.lang === 'en' ? 'en' : 'de';
+
+  if (!name || !company || !role) {
+    return jsonResponse({ ok: false, error: 'missing_required_fields' }, 400);
+  }
+  if (email && !isValidEmail(email)) {
+    return jsonResponse({ ok: false, error: 'invalid_email' }, 400);
+  }
+
+  const id = crypto.randomUUID();
+  const timestamp = new Date().toISOString();
+
+  console.log(JSON.stringify({
+    event: 'business_club_inquiry',
+    id,
+    timestamp,
+    lang,
+    name,
+    company,
+    role,
+    email: email || null,
+    focus: focus || null
+  }));
+
+  const text = [
+    `New SAMT Business Club Admission Inquiry (${lang.toUpperCase()})`,
+    `ID: ${id}`,
+    `Time: ${timestamp}`,
+    `Name: ${name}`,
+    `Company: ${company}`,
+    `Role: ${role}`,
+    email ? `Email: ${email}` : null,
+    focus ? `Strategic Focus: ${focus}` : null
+  ].filter(Boolean).join('\n');
+
+  const html = `<h2>SAMT Business Club — Admission Inquiry (${lang.toUpperCase()})</h2>` +
+    `<p><strong>ID:</strong> ${escapeHtml(id)}<br>` +
+    `<strong>Name:</strong> ${escapeHtml(name)}<br>` +
+    `<strong>Company:</strong> ${escapeHtml(company)}<br>` +
+    `<strong>Role:</strong> ${escapeHtml(role)}<br>` +
+    (email ? `<strong>Email:</strong> ${escapeHtml(email)}<br>` : '') +
+    (focus ? `<strong>Strategic Focus:</strong> ${escapeHtml(focus)}<br>` : '') +
+    `<strong>Submitted:</strong> ${escapeHtml(timestamp)}</p>`;
+
+  const emailStatus = await maybeSendEmail(env, {
+    subject: `[Business Club ${lang.toUpperCase()}] ${name} — ${company}`,
+    replyTo: email || undefined,
+    text,
+    html
+  });
+
+  return jsonResponse({
+    ok: true,
+    id,
+    emailSent: emailStatus.sent,
+    calendarUrl: CALENDAR_URL
+  });
+}
+
+function cacheHeaderForPath(pathname) {
+  if (/^\/assets\/(video|img|fonts|css|js)\//.test(pathname)) {
+    return 'public, max-age=31536000, immutable';
+  }
+  if (pathname === '/cookie-consent.js') {
+    return 'public, max-age=86400';
+  }
+  if (pathname === '/robots.txt' || pathname === '/sitemap.xml' || pathname === '/video-sitemap.xml' || pathname === '/llms.txt') {
+    return 'public, max-age=3600';
+  }
+  return 'public, max-age=300';
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (request.method === 'POST' && pathname === '/api/business-club-inquiry') {
+      return handleInquiry(request, env);
+    }
+
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response('Method Not Allowed', { status: 405, headers: SECURITY_HEADERS });
+    }
+
+    const lowerPath = pathname.toLowerCase();
+
+    // 1. Canonical host & HTTPS enforcement (www.samt.ag -> samt.ag, http -> https)
+    if (url.hostname === `www.${CANONICAL_HOST}` || (url.hostname === CANONICAL_HOST && url.protocol === 'http:')) {
+      const legacyTarget = LEGACY_REDIRECTS.get(lowerPath);
+      const nextPath = legacyTarget || (CANONICAL_NO_SLASH_PATHS.has(lowerPath) ? `${pathname}/` : pathname);
+      return redirectResponse(`https://${CANONICAL_HOST}${nextPath}${url.search}`);
+    }
+
+    // 2. Explicit legacy .html and alias 301 redirects
+    const legacyTarget = LEGACY_REDIRECTS.get(lowerPath);
+    if (legacyTarget) {
+      return redirectResponse(`https://${url.hostname}${legacyTarget}${url.search}`);
+    }
+
+    // 3. Canonical trailing-slash 301 redirects (eliminates Static Assets 307 redirects)
+    if (CANONICAL_NO_SLASH_PATHS.has(lowerPath)) {
+      return redirectResponse(`https://${url.hostname}${pathname}/${url.search}`);
+    }
+
+    // 4. Static asset fetch with security headers & branded HTML 404 fallback
+    if (env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+      const assetResponse = await env.ASSETS.fetch(request);
+
+      if (assetResponse.status === 404) {
+        const contentType = assetResponse.headers.get('content-type') || '';
+        if (!contentType.includes('text/html')) {
+          const notFoundReq = new Request(new URL('/404.html', url.origin).toString(), { method: request.method });
+          const notFoundRes = await env.ASSETS.fetch(notFoundReq);
+          if (notFoundRes.status === 200) {
+            const nfHeaders = new Headers(notFoundRes.headers);
+            for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+              nfHeaders.set(k, v);
+            }
+            nfHeaders.set('Content-Type', 'text/html; charset=utf-8');
+            nfHeaders.set('Cache-Control', 'no-store');
+            return new Response(notFoundRes.body, { status: 404, headers: nfHeaders });
+          }
+        }
+      }
+
+      const headers = new Headers(assetResponse.headers);
+      for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+        headers.set(k, v);
+      }
+      if (assetResponse.status === 200 || assetResponse.status === 206) {
+        headers.set('Cache-Control', cacheHeaderForPath(pathname));
+      } else if (assetResponse.status === 404) {
+        headers.set('Cache-Control', 'no-store');
+      }
+      return new Response(assetResponse.body, {
+        status: assetResponse.status,
+        statusText: assetResponse.statusText,
+        headers
+      });
+    }
+
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS }
+    });
+  }
+};

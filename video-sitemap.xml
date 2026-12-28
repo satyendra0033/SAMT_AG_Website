@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://samt.ag/business-club/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://samt.ag/assets/img/business-club-poster-de.webp</video:thumbnail_loc>
+      <video:title>SAMT Business Club: B2B-Unternehmernetzwerk &amp; Consulting</video:title>
+      <video:description>Erklärung des SAMT Business Clubs: 1:1-Onboarding, kostenloses Video-Selbststudium auf samt.learnhouse.io, Community mit eigener IT-Fachkraft (CRM, Google Ads, Tags, KI) und strategische Google Meet Live-Meetings.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/samt-business-club-de.mp4</video:content_loc>
+      <video:player_loc>https://samt.ag/business-club/#clubVideo</video:player_loc>
+      <video:duration>216</video:duration>
+      <video:publication_date>2026-12-27T12:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+      <video:tag>SAMT Business Club</video:tag>
+      <video:tag>B2B Vertrieb</video:tag>
+      <video:tag>Executive Coaching</video:tag>
+      <video:tag>CRM Beratung</video:tag>
+      <video:tag>KI im Vertrieb</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://samt.ag/en/business-club/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://samt.ag/assets/img/business-club-poster-en.webp</video:thumbnail_loc>
+      <video:title>SAMT Business Club: B2B Executive Network &amp; Consulting</video:title>
+      <video:description>Overview of the SAMT Business Club: 1:1 onboarding, free video self-learning on samt.learnhouse.io, community with dedicated IT specialist (CRM, Google Ads, tracking tags, AI), and strategic Google Meet live group meetings for B2B leaders.</video:description>
+      <video:content_loc>https://samt.ag/assets/video/samt-business-club-en.mp4</video:content_loc>
+      <video:player_loc>https://samt.ag/en/business-club/#clubVideo</video:player_loc>
+      <video:duration>203</video:duration>
+      <video:publication_date>2026-12-27T12:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+      <video:tag>SAMT Business Club</video:tag>
+      <video:tag>B2B Sales</video:tag>
+      <video:tag>Executive Coaching</video:tag>
+      <video:tag>CRM Consulting</video:tag>
+      <video:tag>B2B Consulting</video:tag>
+    </video:video>
+  </url>
+</urlset>

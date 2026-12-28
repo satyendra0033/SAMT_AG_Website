@@ -72,3 +72,47 @@
   function setYear() { document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setYear); else setYear();
 })();
+
+/* Anti-scraper contact protection: decodes XOR-73 byte arrays only on user click */
+(function () {
+  function decode(bytes) {
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i] ^ 73);
+    return out;
+  }
+  function initContactGuard() {
+    var buttons = document.querySelectorAll('button[data-cg][data-cg-t]');
+    if (!buttons.length) return;
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var raw = btn.getAttribute('data-cg') || '';
+        var type = btn.getAttribute('data-cg-t') || '';
+        if (!raw || (type !== 'e' && type !== 'p')) return;
+        var nums = raw.split(',').map(function (n) { return parseInt(n, 10); });
+        if (nums.some(function (n) { return isNaN(n); })) return;
+        var val = decode(nums);
+        var link = document.createElement('a');
+        link.href = '#';
+        link.className = 'lux-cg-revealed';
+        link.textContent = val;
+        link.setAttribute('data-cg-active', type);
+        link.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var contactType = type === 'e' ? 'email' : 'phone';
+          if (window.dataLayer && Array.isArray(window.dataLayer)) {
+            window.dataLayer.push({ event: 'contact_click', contact_type: contactType });
+          }
+          if (type === 'e') {
+            window.location.href = 'mail' + 'to:' + val;
+          } else {
+            window.location.href = 'te' + 'l:' + val.replace(/\s+/g, '');
+          }
+        });
+        btn.replaceWith(link);
+        link.focus();
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContactGuard);
+  else initContactGuard();
+})();
