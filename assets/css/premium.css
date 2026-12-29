@@ -493,8 +493,8 @@ html label:focus-within {
 
 /* About (paper) */
 .lux-about { background: var(--paper); color: #3f4b54; }
-.lux-about .lux-eyebrow { color: #9a7a3f; }
-.lux-about .lux-eyebrow::before { background: #9a7a3f; }
+.lux-about .lux-eyebrow { color: #735723; }
+.lux-about .lux-eyebrow::before { background: #735723; }
 .lux-about h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--navy); margin: 1.25rem 0 2rem; }
 .lux-about__grid { display: grid; gap: 4rem; }
 @media (min-width: 1024px) { .lux-about__grid { grid-template-columns: 5fr 7fr; gap: 6rem; } }
@@ -508,7 +508,7 @@ html label:focus-within {
   margin-top: 1.5rem; padding: 1.25rem 1.5rem; border-left: 2px solid var(--gold);
   background: #f3eee4; font-size: 0.92rem; line-height: 1.75; color: var(--navy);
 }
-.lux-legal-note { margin-top: 2rem; font-size: 0.78rem; line-height: 1.7; color: #7b858c; }
+.lux-legal-note { margin-top: 2rem; font-size: 0.78rem; line-height: 1.7; color: #4b5563; }
 .lux-textlink {
   display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem;
   font-size: 0.9rem; font-weight: 600; color: var(--navy); text-decoration: none;

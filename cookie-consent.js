@@ -139,7 +139,7 @@
         '<a href="' + imprintUrl + '" class="text-[#2ea3f2] hover:underline font-medium">' + copy.imprintLink + '</a>' +
       '</p>' +
       '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">' +
-        '<button type="button" id="samtBtnAcceptAll" class="flex-1 bg-[#2ea3f2] hover:bg-[#1b87d2] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-[#2ea3f2]/25 transition-all font-poppins cursor-pointer">' +
+        '<button type="button" id="samtBtnAcceptAll" class="flex-1 bg-[#0f6cb6] hover:bg-[#0c5a99] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-[#0f6cb6]/25 transition-all font-poppins cursor-pointer">' +
           copy.acceptAll +
         '</button>' +
         '<button type="button" id="samtBtnEssentialOnly" class="flex-1 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-white/15 transition-all font-poppins cursor-pointer">' +

@@ -23,7 +23,7 @@
     var header = document.getElementById('siteHeader');
     if (header) {
       var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 12); };
-      onScroll();
+      if (window.requestAnimationFrame) window.requestAnimationFrame(onScroll); else onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
     }
 
