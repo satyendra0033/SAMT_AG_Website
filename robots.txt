@@ -1,12 +1,15 @@
 # SAMT AG — production robots.txt (all search & AI answer engines welcome)
 User-agent: *
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /

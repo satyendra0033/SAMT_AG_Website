@@ -340,14 +340,19 @@ function cacheHeaderForPath(pathname) {
   if (/^\/assets\/(video|img|fonts|css|js)\//.test(pathname)) {
     return 'public, max-age=31536000, immutable';
   }
+  if (pathname === '/favicon.ico') {
+    return 'public, max-age=604800';
+  }
   if (pathname === '/cookie-consent.js') {
     return 'public, max-age=86400';
   }
-  if (pathname === '/robots.txt' || pathname === '/sitemap.xml' || pathname === '/video-sitemap.xml' || pathname === '/llms.txt') {
+  if (pathname === '/robots.txt' || pathname === '/ads.txt' || pathname === '/sitemap.xml' || pathname === '/video-sitemap.xml' || pathname === '/llms.txt') {
     return 'public, max-age=3600';
   }
   return 'public, max-age=300';
 }
+
+const LEGACY_GONE_PATTERN = /^\/(dividenden-sammler|comments\/feed|feed|wp-admin|wp-login\.php|xmlrpc\.php)(\/|$)/i;
 
 export default {
   async fetch(request, env) {
@@ -362,11 +367,36 @@ export default {
       return handleContactInquiry(request, env);
     }
 
+    if (pathname.startsWith('/api/') && request.method !== 'POST') {
+      return new Response('Method Not Allowed', {
+        status: 405,
+        headers: {
+          Allow: 'POST',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'no-store',
+          ...SECURITY_HEADERS
+        }
+      });
+    }
+
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method Not Allowed', { status: 405, headers: SECURITY_HEADERS });
     }
 
     const lowerPath = pathname.toLowerCase();
+
+    // Return 410 Gone for retired legacy WordPress / wealth-management paths
+    if (LEGACY_GONE_PATTERN.test(lowerPath)) {
+      return new Response('Gone', {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'public, max-age=86400',
+          ...SECURITY_HEADERS
+        }
+      });
+    }
 
     // 0. Legacy en.samt.ag subdomain -> canonical https://samt.ag/en/
     if (url.hostname === `en.${CANONICAL_HOST}` || url.hostname === `www.en.${CANONICAL_HOST}`) {
