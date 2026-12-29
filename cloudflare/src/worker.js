@@ -86,6 +86,10 @@ const CANONICAL_NO_SLASH_PATHS = new Set([
   '/wissen/linkedin-profil-geschaeftsfuehrer',
   '/wissen/setter-closer-aufbau',
   '/wissen/b2b-leadgenerierung',
+  '/wissen/b2b-neukundenakquise',
+  '/wissen/b2b-sales-funnel',
+  '/wissen/vertriebskennzahlen',
+  '/wissen/vertrieb-delegieren',
   '/wissen/kurse/kaufbereite-kunden-erkennen',
   '/wissen/kurse/ki-sichtbarkeit',
   '/wissen/kurse/lead-friedhof',
@@ -363,6 +367,11 @@ export default {
     }
 
     const lowerPath = pathname.toLowerCase();
+
+    // 0. Legacy en.samt.ag subdomain -> canonical https://samt.ag/en/
+    if (url.hostname === `en.${CANONICAL_HOST}` || url.hostname === `www.en.${CANONICAL_HOST}`) {
+      return redirectResponse(`https://${CANONICAL_HOST}/en/`);
+    }
 
     // 1. Canonical host & HTTPS enforcement (www.samt.ag -> samt.ag, http -> https)
     if (url.hostname === `www.${CANONICAL_HOST}` || (url.hostname === CANONICAL_HOST && url.protocol === 'http:')) {

@@ -16,6 +16,7 @@ export default defineConfig({
     triggers: [
       triggers.fetch({ pattern: "samt.ag/*", zone: "samt.ag" }),
       triggers.fetch({ pattern: "www.samt.ag/*", zone: "samt.ag" }),
+      triggers.fetch({ pattern: "en.samt.ag/*", zone: "samt.ag" }),
     ],
     assets: {
       htmlHandling: "auto-trailing-slash",
