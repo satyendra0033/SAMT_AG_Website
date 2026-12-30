@@ -12,6 +12,7 @@
     badge: 'Privacy & Cookies (FADP / GDPR)',
     title: 'We respect your privacy',
     desc: 'We use technically necessary cookies to operate this website securely. With your consent, we also use analytics and functional cookies (e.g., Google Analytics 4) to continuously optimize our B2B offerings. You can adjust or withdraw your consent at any time.',
+    descShort: 'We use necessary cookies and, with consent, analytics (GA4) to improve samt.ag.',
     acceptAll: 'Accept All',
     essentialOnly: 'Essential Only',
     customize: 'Settings',
@@ -31,6 +32,7 @@
     badge: 'Datenschutz & Cookies (nDSG / DSGVO)',
     title: 'Wir respektieren Ihre Privatsphäre',
     desc: 'Wir verwenden technisch notwendige Cookies für den sicheren Betrieb dieser Website. Mit Ihrer Einwilligung setzen wir zusätzlich Analyse- und Funktions-Cookies (z. B. Google Analytics 4) ein, um unser B2B-Angebot laufend zu optimieren. Sie können Ihre Auswahl jederzeit anpassen oder widerrufen.',
+    descShort: 'Wir nutzen notwendige Cookies und mit Einwilligung Analyse (GA4).',
     acceptAll: 'Alle akzeptieren',
     essentialOnly: 'Nur notwendige',
     customize: 'Einstellungen',
@@ -109,7 +111,18 @@
       '.samt-cookie-toggle input:checked + .samt-cookie-slider { background: rgba(201, 169, 110, 0.25); border-color: #c9a96e; }',
       '.samt-cookie-toggle input:checked + .samt-cookie-slider::after { transform: translateX(20px); background: #c9a96e; }',
       '@keyframes samtSlideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }',
-      '.samt-cookie-animate { animation: samtSlideUp 0.28s ease-out forwards; }'
+      '.samt-cookie-animate { animation: samtSlideUp 0.28s ease-out forwards; }',
+      '.samt-cb-desc-mobile { display: none; }',
+      '.samt-cb-inline-btn { background: none; border: 0; padding: 0; font: inherit; color: #93c5fd; text-decoration: underline; cursor: pointer; }',
+      '@media (max-width: 639px) {',
+      '  #samtCookieBanner { bottom: 0 !important; left: 0 !important; right: 0 !important; max-width: none !important; border-radius: 14px 14px 0 0 !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; padding: 11px 14px calc(11px + env(safe-area-inset-bottom, 0px)) !important; }',
+      '  #samtCookieBanner .samt-cb-header { display: none !important; }',
+      '  #samtCookieBanner .samt-cb-desc-desktop { display: none !important; }',
+      '  #samtCookieBanner .samt-cb-desc-mobile { display: block !important; font-size: 11.5px !important; line-height: 1.38 !important; color: #cbd5e1 !important; margin: 0 0 9px !important; }',
+      '  #samtCookieBanner .samt-cb-actions { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }',
+      '  #samtCookieBanner .samt-cb-actions button { padding: 9px 10px !important; min-height: 38px !important; font-size: 12px !important; line-height: 1.2 !important; border-radius: 10px !important; }',
+      '  #samtCookieBanner #samtBtnCustomize { display: none !important; }',
+      '}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -123,7 +136,7 @@
     banner.className = 'hidden fixed bottom-5 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-[540px] z-[90] bg-[#0f1d27]/95 backdrop-blur-xl border border-[#c9a96e]/25 rounded-2xl shadow-2xl p-6 text-slate-100 samt-cookie-animate';
 
     banner.innerHTML =
-      '<div class="flex items-start justify-between gap-4 mb-3">' +
+      '<div class="samt-cb-header flex items-start justify-between gap-4 mb-3">' +
         '<div>' +
           '<div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#c9a96e] font-poppins mb-1">' +
             '<svg class="w-3.5 h-3.5 text-[#c9a96e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>' +
@@ -132,13 +145,21 @@
           '<h3 class="text-base sm:text-lg font-bold text-white font-poppins">' + copy.title + '</h3>' +
         '</div>' +
       '</div>' +
-      '<p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-5">' +
+      '<p class="samt-cb-desc-desktop text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-5">' +
         copy.desc + ' ' +
         '<a href="' + privacyUrl + '" class="text-[#2ea3f2] hover:underline font-medium">' + copy.privacyLink + '</a>' +
         ' · ' +
         '<a href="' + imprintUrl + '" class="text-[#2ea3f2] hover:underline font-medium">' + copy.imprintLink + '</a>' +
       '</p>' +
-      '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">' +
+      '<p class="samt-cb-desc-mobile">' +
+        copy.descShort + ' ' +
+        '<a href="' + privacyUrl + '" style="color:#93c5fd;text-decoration:underline;">' + copy.privacyLink + '</a>' +
+        ' · ' +
+        '<a href="' + imprintUrl + '" style="color:#93c5fd;text-decoration:underline;">' + copy.imprintLink + '</a>' +
+        ' · ' +
+        '<button type="button" id="samtBtnCustomizeMobile" class="samt-cb-inline-btn">' + copy.customize + '</button>' +
+      '</p>' +
+      '<div class="samt-cb-actions flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">' +
         '<button type="button" id="samtBtnAcceptAll" class="flex-1 bg-[#0f6cb6] hover:bg-[#0c5a99] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-[#0f6cb6]/25 transition-all font-poppins cursor-pointer">' +
           copy.acceptAll +
         '</button>' +
@@ -161,6 +182,8 @@
     document.getElementById('samtBtnCustomize').addEventListener('click', function () {
       openModal();
     });
+    var mobCust = document.getElementById('samtBtnCustomizeMobile');
+    if (mobCust) mobCust.addEventListener('click', function () { openModal(); });
   }
 
   function buildModal() {
