@@ -837,19 +837,31 @@
   var err1 = document.getElementById('tier1Error');
   var sub1 = document.getElementById('tier1Submit');
   if (form1 && ok1) {
+    function getFieldVal(fieldName) {
+      var el = form1.elements && form1.elements.namedItem ? form1.elements.namedItem(fieldName) : null;
+      return el && typeof el.value === 'string' ? el.value.trim() : '';
+    }
     form1.addEventListener('submit', function(e) {
       e.preventDefault();
       err1.classList.remove('is-visible');
       sub1.disabled = true;
-      var payload = {
-        lang: 'en',
-        name: form1.name.value.trim(),
-        email: form1.email.value.trim(),
-        company: form1.company.value.trim(),
-        role: form1.role.value,
-        focus: form1.focus.value.trim(),
-        website_hp: form1.website_hp.value
-      };
+      var payload;
+      try {
+        payload = {
+          lang: 'en',
+          name: getFieldVal('name'),
+          email: getFieldVal('email'),
+          company: getFieldVal('company'),
+          role: getFieldVal('role'),
+          focus: getFieldVal('focus'),
+          website_hp: getFieldVal('website_hp')
+        };
+      } catch (err) {
+        err1.textContent = 'Submission could not be completed right now. Please check your entries or book directly via Google Calendar.';
+        err1.classList.add('is-visible');
+        sub1.disabled = false;
+        return;
+      }
       fetch('/api/business-club-inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -860,7 +872,13 @@
         if (!res.ok || !res.data.ok) throw new Error('request_failed');
         form1.style.display = 'none';
         ok1.classList.add('is-visible');
-        track('business_club_inquiry_submitted', { lang: 'en', form_name: 'Business Club Admission Inquiry' });
+        track('business_club_inquiry_submitted', {
+          lang: 'en',
+          event_category: 'lead_generation',
+          event_label: 'Business Club Contact Form',
+          form_name: 'Business Club Admission Inquiry',
+          form_location: 'business_club_modal'
+        });
       }).catch(function() {
         err1.textContent = 'Submission could not be completed right now. Please book directly via Google Calendar or reach us via our Imprint (/en/impressum/#kontakt).';
         err1.classList.add('is-visible');
