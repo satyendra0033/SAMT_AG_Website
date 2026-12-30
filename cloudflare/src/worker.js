@@ -65,7 +65,15 @@ const LEGACY_REDIRECTS = new Map([
   ['/wissen/vertriebsstrategie', '/wissen/b2b-vertrieb-aufbauen/'],
   ['/wissen/vertriebsstrategie/', '/wissen/b2b-vertrieb-aufbauen/'],
   ['/wissen/sales-funnel', '/wissen/b2b-sales-funnel/'],
-  ['/wissen/sales-funnel/', '/wissen/b2b-sales-funnel/']
+  ['/wissen/sales-funnel/', '/wissen/b2b-sales-funnel/'],
+  ['/club', '/business-club/'],
+  ['/club/', '/business-club/'],
+  ['/wissen/geo-ki-sichtbarkeit', '/wissen/geo-aeo-fuer-b2b/'],
+  ['/wissen/geo-ki-sichtbarkeit/', '/wissen/geo-aeo-fuer-b2b/'],
+  ['/wissen/linkedin-b2b-leadgenerierung', '/wissen/linkedin-profil-geschaeftsfuehrer/'],
+  ['/wissen/linkedin-b2b-leadgenerierung/', '/wissen/linkedin-profil-geschaeftsfuehrer/'],
+  ['/wissen/b2b-kaltakquise-leitfaden', '/wissen/b2b-kaltakquise-dach/'],
+  ['/wissen/b2b-kaltakquise-leitfaden/', '/wissen/b2b-kaltakquise-dach/']
 ]);
 
 const CANONICAL_NO_SLASH_PATHS = new Set([
