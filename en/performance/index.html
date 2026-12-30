@@ -59,23 +59,18 @@
       });
     })();
   </script>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-5FSXJ8QT');</script>
+  <script>
+    // GTM (GTM-5FSXJ8QT) is loaded strictly after explicit opt-in via /cookie-consent.js?v=5</script>
   <script src="/assets/js/tracking.js?v=4" defer></script>
 
   <!-- Freshworks chat: loaded only after consent or on click (assets/js/chat.js) -->
   <script src="/assets/js/chat.js" defer></script>
   <!-- Premium theme layer (shared across all pages) -->
-  <link rel="stylesheet" href="/assets/css/premium.css?v=4">
-  <script src="/assets/js/premium.js?v=4" defer></script>
+  <link rel="stylesheet" href="/assets/css/premium.css?v=5">
+  <script src="/assets/js/premium.js?v=5" defer></script>
 </head>
 
 <body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FSXJ8QT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="lux-skip" href="#main">Skip to content</a>
 <header class="lux-header" id="siteHeader">
   <div class="lux-header__inner">
@@ -245,7 +240,7 @@
             <label class="text-sm font-bold text-white">Monthly Ad Spend Budget:</label>
             <span id="budgetValue" class="text-xl font-bold text-samt-blue font-poppins">CHF/EUR 5,000</span>
           </div>
-          <input type="range" id="budgetSlider" min="2000" max="35000" step="500" value="5000" class="w-full h-2 bg-samt-navyDark rounded-lg appearance-none cursor-pointer accent-[#2ea3f2]" />
+          <input type="range" id="budgetSlider" aria-label="Monthly advertising budget in CHF or EUR" min="2000" max="35000" step="500" value="5000" class="w-full h-2 bg-samt-navyDark rounded-lg appearance-none cursor-pointer accent-[#2ea3f2]" />
           <div class="flex justify-between text-xs text-slate-400 mt-2">
             <span>CHF/EUR 2,000 (Minimum Budget)</span>
             <span>CHF/EUR 10,000</span>
@@ -262,15 +257,15 @@
           <label class="text-sm font-bold text-white block mb-3 font-poppins">Desired B2B Marketing Channels:</label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label class="flex items-center p-4 bg-samt-navyDark border border-samt-blue/40 rounded-xl cursor-pointer">
-              <input type="checkbox" id="channelGoogle" checked disabled class="w-4 h-4 text-samt-blue rounded focus:ring-0">
+              <input type="checkbox" id="channelGoogle" aria-label="Google Ads channel (base)" checked disabled class="w-4 h-4 text-samt-blue rounded focus:ring-0">
               <span class="ml-3 text-xs text-slate-200 font-medium">Google Search &amp; YouTube (Included)</span>
             </label>
             <label class="flex items-center p-4 bg-samt-navyDark border border-samt-border hover:border-samt-blue rounded-xl cursor-pointer transition">
-              <input type="checkbox" id="channelLinkedin" class="w-4 h-4 text-samt-blue rounded focus:ring-0">
+              <input type="checkbox" id="channelLinkedin" aria-label="Add LinkedIn Ads channel" class="w-4 h-4 text-samt-blue rounded focus:ring-0">
               <span class="ml-3 text-xs text-slate-200 font-medium">LinkedIn ABM (+CHF/EUR 450)</span>
             </label>
             <label class="flex items-center p-4 bg-samt-navyDark border border-samt-border hover:border-samt-blue rounded-xl cursor-pointer transition">
-              <input type="checkbox" id="channelMeta" class="w-4 h-4 text-samt-blue rounded focus:ring-0">
+              <input type="checkbox" id="channelMeta" aria-label="Add Meta Ads channel" class="w-4 h-4 text-samt-blue rounded focus:ring-0">
               <span class="ml-3 text-xs text-slate-200 font-medium">Meta Retargeting (+CHF/EUR 350)</span>
             </label>
           </div>
@@ -281,14 +276,14 @@
           <label class="text-sm font-bold text-white block mb-3 font-poppins">Service Tier:</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label class="flex items-start p-4 bg-samt-navyDark border border-samt-border rounded-xl cursor-pointer">
-              <input type="radio" name="serviceTier" id="tierStandard" value="0" checked class="mt-1 w-4 h-4 text-samt-blue focus:ring-0">
+              <input type="radio" name="serviceTier" id="tierStandard" aria-label="Select Standard Management tier" value="0" checked class="mt-1 w-4 h-4 text-samt-blue focus:ring-0">
               <div class="ml-3">
                 <div class="text-sm font-bold text-white font-poppins">Standard Management</div>
                 <div class="text-xs text-slate-400 mt-1">Weekly bid &amp; keyword optimization, AI campaigns, monthly KPI reporting (including channel analysis)</div>
               </div>
             </label>
             <label class="flex items-start p-4 bg-samt-navyDark border border-samt-blue/40 rounded-xl cursor-pointer">
-              <input type="radio" name="serviceTier" id="tierAdvanced" value="490" class="mt-1 w-4 h-4 text-samt-blue focus:ring-0">
+              <input type="radio" name="serviceTier" id="tierAdvanced" aria-label="Select Advanced Management with landing page optimization" value="490" class="mt-1 w-4 h-4 text-samt-blue focus:ring-0">
               <div class="ml-3">
                 <div class="text-sm font-bold text-white font-poppins">Advanced Clarity &amp; CRO (+CHF/EUR 490)</div>
                 <div class="text-xs text-slate-400 mt-1">Bi-weekly video review calls, Clarity heatmap analysis, continuous conversion rate optimization</div>
@@ -630,6 +625,6 @@
   </div>
 </footer>
 
-<script src="/cookie-consent.js?v=4" defer></script>
+<script src="/cookie-consent.js?v=5" defer></script>
 </body>
 </html>

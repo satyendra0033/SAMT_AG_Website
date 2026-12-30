@@ -21,7 +21,7 @@
   --blue-deep: #1b8ad6;
   --text: #e9e4da;
   --text-muted: #a9b1b8;
-  --text-dim: #7d8891;
+  --text-dim: #94a3b8;
   --line: rgba(255, 255, 255, 0.08);
   /* Sans-serif only (client brief): Poppins = samt.ag brand font for headings & logo, Inter for text */
   --display: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -327,15 +327,15 @@ html label:focus-within {
 .lux-light .text-slate-200, .lux-light .text-slate-300 { color: #3f4b54; }
 .lux-light .text-slate-400, .lux-light .text-slate-500 { color: #6b757d; }
 .lux-light .text-samt-blue { color: #1a6fa8; }
-.lux-light .text-samt-green, .lux-light .text-amber-400 { color: #9a7a3f; }
+.lux-light .text-samt-green, .lux-light .text-amber-400 { color: #735723; }
 .lux-light .border-white\/10, .lux-light .border-samt-border, .lux-light .border-white\/5 { border-color: rgba(15, 29, 39, 0.09) !important; }
 .lux-light .bg-samt-card, .lux-light .bg-samt-navyDark\/70, .lux-light .bg-samt-navyDark\/90, .lux-light .bg-samt-navyDark\/80 {
   background: #fff !important; border-color: rgba(15, 29, 39, 0.08) !important;
 }
 .lux-light a.text-samt-blue:hover { color: var(--navy); }
-.lux-light ol, .lux-light ul { --tw-marker: #9a7a3f; }
-.lux-light ol li::marker, .lux-light ul li::marker { color: #9a7a3f !important; }
-.lux-light h2 .text-samt-blue, .lux-light h3 .text-samt-blue { color: #9a7a3f !important; }
+.lux-light ol, .lux-light ul { --tw-marker: #735723; }
+.lux-light ol li::marker, .lux-light ul li::marker { color: #735723 !important; }
+.lux-light h2 .text-samt-blue, .lux-light h3 .text-samt-blue { color: #735723 !important; }
 .lux-light h2 { font-size: 1.4rem !important; }
 .lux-light a.text-samt-blue { text-decoration: underline; text-decoration-color: rgba(26, 111, 168, 0.35); text-underline-offset: 3px; }
 .lux-light.shadow-2xl { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6); }
@@ -514,7 +514,7 @@ html label:focus-within {
   font-size: 0.9rem; font-weight: 600; color: var(--navy); text-decoration: none;
   border-bottom: 1px solid var(--gold); padding-bottom: 0.35rem;
 }
-.lux-textlink svg { width: 1rem; height: 1rem; color: #9a7a3f; transition: transform 0.4s var(--ease); }
+.lux-textlink svg { width: 1rem; height: 1rem; color: #735723; transition: transform 0.4s var(--ease); }
 .lux-textlink:hover svg { transform: translateX(4px); }
 
 /* Closing CTA */
@@ -653,9 +653,9 @@ html .lux-courses-cta{margin-top:2.5rem}
   color: var(--navy); background: #f3eee4; border-color: rgba(154, 122, 63, 0.35);
 }
 .lux-light .lux-cg:hover, .about-exec-card .lux-cg:hover {
-  border-color: #9a7a3f; background: #eae1d0; color: var(--ink);
+  border-color: #735723; background: #eae1d0; color: var(--ink);
 }
-.lux-light .lux-cg svg, .about-exec-card .lux-cg svg { color: #9a7a3f; }
+.lux-light .lux-cg svg, .about-exec-card .lux-cg svg { color: #735723; }
 .lux-cg-revealed {
   font-weight: 600; color: var(--gold); text-decoration: underline;
   text-decoration-color: rgba(201, 169, 110, 0.45); text-underline-offset: 3px;
@@ -706,7 +706,7 @@ html .lux-courses-cta{margin-top:2.5rem}
 .exec-sig__slot { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7b858c; text-align: center; }
 .exec-sig__eyebrow {
   display: block; font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
-  font-weight: 600; color: #9a7a3f; margin-bottom: 0.35rem;
+  font-weight: 600; color: #735723; margin-bottom: 0.35rem;
 }
 .exec-sig__name {
   font-family: var(--display); font-size: 1.5rem !important; font-weight: 600 !important;
@@ -725,7 +725,7 @@ html .lux-courses-cta{margin-top:2.5rem}
 }
 .exec-sig__li:hover { border-color: var(--gold); background: #f3eee4; color: var(--ink); }
 .exec-sig__li svg { width: 0.95rem; height: 0.95rem; color: var(--navy); flex-shrink: 0; }
-.exec-sig__li:hover svg { color: #9a7a3f; }
+.exec-sig__li:hover svg { color: #735723; }
 .exec-sig__sub {
   text-align: center; font-size: 0.78rem; font-weight: 600; color: #1a6fa8;
   text-decoration: none; padding-bottom: 0.15rem;
@@ -754,7 +754,7 @@ html .lux-courses-cta{margin-top:2.5rem}
 }
 .about-li-btn--light:hover { border-color: var(--gold); background: #f3eee4; color: var(--ink); }
 .about-li-btn--light svg { width: 1rem; height: 1rem; color: var(--navy); flex-shrink: 0; }
-.about-li-btn--light:hover svg { color: #9a7a3f; }
+.about-li-btn--light:hover svg { color: #735723; }
 .about-exec-card {
   background: #fff; border: 1px solid rgba(15, 29, 39, 0.1); border-radius: 4px;
   padding: 1.75rem; box-shadow: 0 24px 60px -36px rgba(10, 20, 27, 0.28);
@@ -784,7 +784,7 @@ html .lux-courses-cta{margin-top:2.5rem}
 .about-exec-meta { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(15, 29, 39, 0.1); }
 .about-exec-eyebrow {
   font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: #9a7a3f; font-weight: 600; display: block; margin-bottom: 0.45rem;
+  color: #735723; font-weight: 600; display: block; margin-bottom: 0.45rem;
 }
 .about-exec-name { font-family: var(--display); font-size: 1.45rem; font-weight: 600; color: var(--navy); line-height: 1.2; margin: 0; }
 .about-exec-role { font-size: 0.88rem; color: #3f4b54; margin: 0.35rem 0 0.2rem; }
@@ -804,7 +804,7 @@ html .lux-courses-cta{margin-top:2.5rem}
   display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem;
   padding: 1.4rem 0; border-bottom: 1px solid rgba(15, 29, 39, 0.12); align-items: baseline;
 }
-.about-principle__num { font-family: var(--display); font-size: 0.95rem; color: #9a7a3f; font-weight: 500; }
+.about-principle__num { font-family: var(--display); font-size: 0.95rem; color: #735723; font-weight: 500; }
 .about-principle h3 { font-size: 1.15rem; color: var(--navy); margin: 0 0 0.35rem; font-weight: 600; }
 .about-principle p { font-size: 0.92rem; line-height: 1.75; color: #4a5660; margin: 0; }
 .about-thesis-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
@@ -847,7 +847,7 @@ html .lux-courses-cta{margin-top:2.5rem}
 }
 .about-profile-card__tag {
   font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: #9a7a3f; font-weight: 600;
+  color: #735723; font-weight: 600;
 }
 .about-profile-card__icon { width: 1rem; height: 1rem; color: var(--navy); }
 .about-profile-card h3 { font-size: 1.05rem; color: var(--navy); margin: 0 0 0.3rem; font-weight: 600; }
@@ -1061,7 +1061,7 @@ main { overflow-x: clip; }
   padding: 0.85rem 1rem; background: #fff; border: 1px solid rgba(15, 29, 39, 0.09); border-radius: 3px;
   font-size: 0.94rem; color: var(--navy);
 }
-.ws-lesson span:first-child { font-family: var(--display); font-weight: 600; color: #9a7a3f; font-size: 0.86rem; }
+.ws-lesson span:first-child { font-family: var(--display); font-weight: 600; color: #735723; font-size: 0.86rem; }
 .ws-faq { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
 .ws-faq details {
   background: var(--navy-2); border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.4rem;
@@ -1179,7 +1179,7 @@ main { overflow-x: clip; }
 
 .ws-notice-legal {
   margin: 1.5rem 0 2rem; padding: 1.15rem 1.4rem;
-  background: #f5f2ea; border: 1px solid rgba(154, 122, 63, 0.35); border-left: 3px solid #9a7a3f;
+  background: #f5f2ea; border: 1px solid rgba(154, 122, 63, 0.35); border-left: 3px solid #735723;
   border-radius: 3px; font-size: 0.86rem; line-height: 1.65; color: #36424b;
 }
 .ws-notice-legal strong { color: var(--navy); }
@@ -1213,13 +1213,13 @@ main { overflow-x: clip; }
 }
 .ws-script-card strong.ws-script-label {
   display: block; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: #9a7a3f; margin-bottom: 0.45rem;
+  color: #735723; margin-bottom: 0.45rem;
 }
 
 .ws-checklist { list-style: none !important; padding-left: 0 !important; display: grid; gap: 0.65rem; }
 .ws-checklist li { position: relative; padding-left: 1.65rem; }
 .ws-checklist li::before {
-  content: "✓"; position: absolute; left: 0; top: 0; color: #9a7a3f; font-weight: 700;
+  content: "✓"; position: absolute; left: 0; top: 0; color: #735723; font-weight: 700;
 }
 
 .ws-money-callout {
@@ -1281,8 +1281,8 @@ main { overflow-x: clip; }
   transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
 }
 .ws-inline-link:hover {
-  color: #9a7a3f;
-  text-decoration-color: #9a7a3f;
+  color: #735723;
+  text-decoration-color: #735723;
 }
 .lux-hero .ws-inline-link,
 .ws-card .ws-inline-link,

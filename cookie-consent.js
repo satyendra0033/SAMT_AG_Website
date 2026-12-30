@@ -60,6 +60,23 @@
     }
   }
 
+  var GTM_ID = 'GTM-5FSXJ8QT';
+  var gtmLoaded = false;
+
+  function loadGTM() {
+    if (gtmLoaded || document.getElementById('samt-gtm-script')) return;
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.id = 'samt-gtm-script';
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    var first = document.getElementsByTagName('script')[0];
+    if (first && first.parentNode) first.parentNode.insertBefore(s, first);
+    else document.head.appendChild(s);
+  }
+
   function applyConsent(prefs) {
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
@@ -70,6 +87,9 @@
         'functionality_storage': 'granted',
         'security_storage': 'granted'
       });
+    }
+    if (prefs && (prefs.analytics || prefs.marketing)) {
+      loadGTM();
     }
   }
 

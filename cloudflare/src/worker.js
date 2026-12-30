@@ -59,7 +59,13 @@ const LEGACY_REDIRECTS = new Map([
   ['/insights/', '/en/insights/'],
   ['/blog', '/wissen/'],
   ['/blog/', '/wissen/'],
-  ['/wissen.html', '/wissen/']
+  ['/wissen.html', '/wissen/'],
+  ['/wissen/ki-vertrieb', '/wissen/ki-im-b2b-vertrieb/'],
+  ['/wissen/ki-vertrieb/', '/wissen/ki-im-b2b-vertrieb/'],
+  ['/wissen/vertriebsstrategie', '/wissen/b2b-vertrieb-aufbauen/'],
+  ['/wissen/vertriebsstrategie/', '/wissen/b2b-vertrieb-aufbauen/'],
+  ['/wissen/sales-funnel', '/wissen/b2b-sales-funnel/'],
+  ['/wissen/sales-funnel/', '/wissen/b2b-sales-funnel/']
 ]);
 
 const CANONICAL_NO_SLASH_PATHS = new Set([
@@ -90,6 +96,9 @@ const CANONICAL_NO_SLASH_PATHS = new Set([
   '/wissen/b2b-sales-funnel',
   '/wissen/vertriebskennzahlen',
   '/wissen/vertrieb-delegieren',
+  '/wissen/positionierung',
+  '/wissen/lead-nurturing',
+  '/wissen/umsatz-steigern',
   '/wissen/kurse/kaufbereite-kunden-erkennen',
   '/wissen/kurse/ki-sichtbarkeit',
   '/wissen/kurse/lead-friedhof',

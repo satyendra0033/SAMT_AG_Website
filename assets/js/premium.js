@@ -203,20 +203,17 @@
 
     var sourceEl = vid.querySelector('source');
     var loaded = false;
-    if (chosen && sourceEl && !sourceEl.getAttribute('src')) {
-      sourceEl.setAttribute('src', chosen);
-      if (typeof vid.load === 'function') {
-        vid.load();
-        loaded = true;
-      }
-    }
 
     function ensureLoaded() {
       if (loaded) return;
       loaded = true;
-      if (chosen && sourceEl) sourceEl.setAttribute('src', chosen);
+      if (chosen && sourceEl && !sourceEl.getAttribute('src')) {
+        sourceEl.setAttribute('src', chosen);
+      }
       if (typeof vid.load === 'function') vid.load();
     }
+
+    vid.addEventListener('pointerdown', ensureLoaded, { once: true });
 
     var fired = false;
     function trackPlay() {
