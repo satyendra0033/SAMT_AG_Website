@@ -73,7 +73,9 @@ const LEGACY_REDIRECTS = new Map([
   ['/wissen/linkedin-b2b-leadgenerierung', '/wissen/linkedin-profil-geschaeftsfuehrer/'],
   ['/wissen/linkedin-b2b-leadgenerierung/', '/wissen/linkedin-profil-geschaeftsfuehrer/'],
   ['/wissen/b2b-kaltakquise-leitfaden', '/wissen/b2b-kaltakquise-dach/'],
-  ['/wissen/b2b-kaltakquise-leitfaden/', '/wissen/b2b-kaltakquise-dach/']
+  ['/wissen/b2b-kaltakquise-leitfaden/', '/wissen/b2b-kaltakquise-dach/'],
+  ['/wissen/b2b-vertriebsberatung-auswaehlen', '/wissen/b2b-vertriebsberatung/'],
+  ['/wissen/b2b-vertriebsberatung-auswaehlen/', '/wissen/b2b-vertriebsberatung/']
 ]);
 
 const CANONICAL_NO_SLASH_PATHS = new Set([
@@ -107,6 +109,11 @@ const CANONICAL_NO_SLASH_PATHS = new Set([
   '/wissen/positionierung',
   '/wissen/lead-nurturing',
   '/wissen/umsatz-steigern',
+  '/wissen/key-account-management-b2b',
+  '/wissen/b2b-vertriebsberatung',
+  '/wissen/b2b-customer-journey-trust-marketing',
+  '/wissen/automatische-lead-loops-ki-crm',
+  '/wissen/crm-offline-conversions-ads',
   '/wissen/kurse/kaufbereite-kunden-erkennen',
   '/wissen/kurse/ki-sichtbarkeit',
   '/wissen/kurse/lead-friedhof',
@@ -369,7 +376,7 @@ function cacheHeaderForPath(pathname) {
   return 'public, max-age=300';
 }
 
-const LEGACY_GONE_PATTERN = /^\/(dividenden-sammler|comments\/feed|feed|wp-admin|wp-login\.php|xmlrpc\.php)(\/|$)/i;
+const LEGACY_GONE_PATTERN = /^\/(dividenden-sammler|comments\/feed|feed|wp-admin|wp-login\.php|xmlrpc\.php|etf|saeule-3a|darf-man-als-deutscher|vermoegensverwaltung|kapitalanlage|geldanlage|bitcoin-futures|assets-under-management|handel-commodities|global-capital-investment|capital-asset-management|issuer-risk|behavioral-finance-theory|dividend|11-habits-of-successful-investors|real-estate-investing|what-are-emerging-markets|asset-backed-securities|investing-strategy)(\/|$|-|_)/i;
 
 export default {
   async fetch(request, env) {
