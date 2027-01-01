@@ -2,6 +2,23 @@
 
 This repository contains the live production website for **https://samt.ag/** (deployed on **Cloudflare Workers + Static Assets** with **Cloudflare Email Sending** on `notify.samt.ag`).
 
+## Latest Release (January 1, 2027)
+
+- **Full Bilingual DE ↔ EN Parity (`88` indexable URLs, `44` reciprocal `hreflang` pairs):**
+  - Launched **32 new SEO/GEO-optimized English pages**: 26 guides under `/en/insights/<slug>/` (incl. translated interactive Break-Even ROAS Calculator), 5 course previews under `/en/insights/courses/<slug>/`, and `/en/videos/` (66 YouTube videos & Shorts).
+  - Applied **DE SEO quick-wins**: 17 shortened Meta Titles (50–60 chars), 22 tightened Meta Descriptions (141–151 chars), `64` → `66 YouTube-Spots` across all 44 DE pages, `noindex` `hreflang` cleanup on `/wissen/kurse/lead-friedhof/`, and `video-sitemap.xml` duration alignment (`203s`).
+  - Updated `sitemap.xml` (`88` URLs), `src/canonical-paths.generated.js` (`88` 301 trailing-slash paths), and `llms.txt` (all DE+EN links + video hub).
+  - Live Cloudflare Worker Version ID: `d946abc8-fb30-4a4c-b77d-a787fc128642` (previous rollback: `f95a608a-41bb-437d-a48b-2558b10ecc6d`).
+
+## 3-Level Backup & Rollback Strategy
+
+1. **Ebene 1 — Cloudflare Workers Versions (5-Second Rollback):** Cloudflare automatically stores the last 10 deployments of `samt-ag-preview` (*Workers & Pages → `samt-ag-preview` → Deployments → Rollback*).
+2. **Ebene 2 — Git / GitHub Annotated Release Tags:** `SAMT_AG_Website_repo` tracks every file with descriptive annotated tags named `release-YYYY-MM-DD_<kurzname>` (current: `release-2027-01-01_en-32-pages-de-seo-videos66`).
+3. **Ebene 3 — Google Drive Off-Site Archive (`SAMT_AG_Website_Backups`):**
+   - `Releases/` (`17gDDpakv212p8mkO9cx6-IkkIiHltG1L`): Rolling archive of the latest **5** code ZIPs (`samt-ag_YYYY-MM-DD_HHmm_<kurzname>.zip`, ~2–3 MB each, excl. `.mp4`).
+   - `Media_Assets_Static/` (`1j0qejtRpx1bi_q13EShlyug1pFM_2uCI`): One-time archive of all 9 static `.mp4` videos + 1 `.vtt` subtitle file (~151 MB).
+   - Generate snapshot before every deploy: `node scripts/backup-to-drive.mjs --label=<kurzname> --zip-only --out=<dir>` then upload via `gdrive mutate upload <zip> --parent 17gDDpakv212p8mkO9cx6-IkkIiHltG1L`.
+
 ## Key Updates (December 29, 2026)
 
 1. **New Knowledge Hub (`/wissen/` & `/en/insights/`):**
