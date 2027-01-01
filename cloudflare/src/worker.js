@@ -1,4 +1,6 @@
 // SAMT AG — Cloudflare Worker (Canonical 301 Redirects, Security Headers, Branded 404, Static Assets & Business Club Inquiry API)
+import { CANONICAL_NO_SLASH_PATHS } from './canonical-paths.generated.js';
+
 const CALENDAR_URL = 'https://calendar.app.google/zPS2yERXuhWTopxi8';
 const CANONICAL_HOST = 'samt.ag';
 
@@ -12,11 +14,11 @@ const SECURITY_HEADERS = {
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://www.clarity.ms https://*.clarity.ms",
     "style-src 'self' 'unsafe-inline' https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
-    "img-src 'self' data: blob: https://media.cdn.learnhouse.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://*.google.com https://www.google.ch https://*.google.ch https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
+    "img-src 'self' data: blob: https://i.ytimg.com https://media.cdn.learnhouse.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://*.google.com https://www.google.ch https://*.google.ch https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
     "font-src 'self' data: https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com",
     "media-src 'self' blob:",
     "connect-src 'self' https://api.learnhouse.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com https://*.google.com https://www.google.ch https://*.google.ch https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.clarity.ms https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://*.freshmarketer.eu wss://*.freshchat.com",
-    "frame-src 'self' https://www.googletagmanager.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://*.doubleclick.net",
+    "frame-src 'self' https://www.youtube-nocookie.com https://www.googletagmanager.com https://eu.fw-cdn.com https://*.freshchat.com https://*.freshworks.com https://*.doubleclick.net",
     "object-src 'none'",
     "base-uri 'self'",
     "frame-ancestors 'self'",
@@ -75,65 +77,13 @@ const LEGACY_REDIRECTS = new Map([
   ['/wissen/b2b-kaltakquise-leitfaden', '/wissen/b2b-kaltakquise-dach/'],
   ['/wissen/b2b-kaltakquise-leitfaden/', '/wissen/b2b-kaltakquise-dach/'],
   ['/wissen/b2b-vertriebsberatung-auswaehlen', '/wissen/b2b-vertriebsberatung/'],
-  ['/wissen/b2b-vertriebsberatung-auswaehlen/', '/wissen/b2b-vertriebsberatung/']
-]);
-
-const CANONICAL_NO_SLASH_PATHS = new Set([
-  '/en',
-  '/akademie',
-  '/business-club',
-  '/enterprise',
-  '/performance',
-  '/case-studies',
-  '/ueber-uns',
-  '/kontakt',
-  '/wissen',
-  '/wissen/ki-im-b2b-vertrieb',
-  '/wissen/b2b-vertrieb-aufbauen',
-  '/wissen/geo-aeo-fuer-b2b',
-  '/wissen/roas-berechnen',
-  '/wissen/ki-sichtbarkeit-messen',
-  '/wissen/einwandbehandlung',
-  '/wissen/b2b-kaltakquise-dach',
-  '/wissen/elevator-pitch',
-  '/wissen/bedarfsanalyse',
-  '/wissen/angebot-nachfassen',
-  '/wissen/crm-kleine-unternehmen',
-  '/wissen/linkedin-profil-geschaeftsfuehrer',
-  '/wissen/setter-closer-aufbau',
-  '/wissen/b2b-leadgenerierung',
-  '/wissen/b2b-neukundenakquise',
-  '/wissen/b2b-sales-funnel',
-  '/wissen/vertriebskennzahlen',
-  '/wissen/vertrieb-delegieren',
-  '/wissen/positionierung',
-  '/wissen/lead-nurturing',
-  '/wissen/umsatz-steigern',
-  '/wissen/key-account-management-b2b',
-  '/wissen/b2b-vertriebsberatung',
-  '/wissen/b2b-customer-journey-trust-marketing',
-  '/wissen/automatische-lead-loops-ki-crm',
-  '/wissen/crm-offline-conversions-ads',
-  '/wissen/kurse/kaufbereite-kunden-erkennen',
-  '/wissen/kurse/ki-sichtbarkeit',
-  '/wissen/kurse/lead-friedhof',
-  '/wissen/kurse/roas-mediaplanung',
-  '/wissen/kurse/telefonakquise-b2b',
-  '/wissen/kurse/seo-geo-kurs',
-  '/impressum',
-  '/agb',
-  '/datenschutz',
-  '/en/akademie',
-  '/en/business-club',
-  '/en/enterprise',
-  '/en/performance',
-  '/en/case-studies',
-  '/en/about',
-  '/en/contact',
-  '/en/insights',
-  '/en/impressum',
-  '/en/agb',
-  '/en/datenschutz'
+  ['/wissen/b2b-vertriebsberatung-auswaehlen/', '/wissen/b2b-vertriebsberatung/'],
+  ['/spots', '/videos/'],
+  ['/spots/', '/videos/'],
+  ['/werbespots', '/videos/'],
+  ['/werbespots/', '/videos/'],
+  ['/werbung', '/videos/'],
+  ['/werbung/', '/videos/']
 ]);
 
 function redirectResponse(targetUrl) {
@@ -376,7 +326,7 @@ function cacheHeaderForPath(pathname) {
   return 'public, max-age=300';
 }
 
-const LEGACY_GONE_PATTERN = /^\/(dividenden-sammler|comments\/feed|feed|wp-admin|wp-login\.php|xmlrpc\.php|etf|saeule-3a|darf-man-als-deutscher|vermoegensverwaltung|kapitalanlage|geldanlage|bitcoin-futures|assets-under-management|handel-commodities|global-capital-investment|capital-asset-management|issuer-risk|behavioral-finance-theory|dividend|11-habits-of-successful-investors|real-estate-investing|what-are-emerging-markets|asset-backed-securities|investing-strategy)(\/|$|-|_)/i;
+const LEGACY_GONE_PATTERN = /^\/(dividenden-sammler|comments\/feed|en\/feed|feed|wp-admin|wp-login\.php|xmlrpc\.php|etf|saeule-3a|markowitz|11-most-important-behavioral-finance|finance-blog|blog-glossary|darf-man-als-deutscher|vermoegensverwaltung|kapitalanlage|geldanlage|bitcoin-futures|assets-under-management|handel-commodities|global-capital-investment|capital-asset-management|issuer-risk|behavioral-finance-theory|dividend|11-habits-of-successful-investors|real-estate-investing|what-are-emerging-markets|asset-backed-securities|investing-strategy)(\/|$|-|_)/i;
 
 export default {
   async fetch(request, env) {

@@ -5,7 +5,7 @@
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.src.css -o assets/css/tailwind.css --minify",
     "prerender": "node scripts/prerender-courses.js",
-    "sitemap": "node scripts/build-sitemap.js",
+    "sitemap": "node scripts/build-sitemap.mjs",
     "build": "npm run prerender && npm run sitemap && npm run build:css",
     "launch": "node scripts/launch-switch.js"
   },

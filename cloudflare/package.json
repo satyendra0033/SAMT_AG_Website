@@ -4,7 +4,10 @@
   "type": "module",
   "description": "Cloudflare Workers + Static Assets deployment for SAMT AG (samt.ag)",
   "scripts": {
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "predeploy:dry": "node scripts/generate-sitemap.mjs",
     "deploy:dry": "cf deploy --dry-run",
+    "predeploy": "node scripts/generate-sitemap.mjs",
     "deploy": "cf deploy"
   },
   "devDependencies": {
