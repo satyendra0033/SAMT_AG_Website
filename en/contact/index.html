@@ -207,7 +207,20 @@
           if(!result.ok) throw new Error('submit_failed');
           f.style.display='none'; ok.classList.add('is-visible');
           window.dataLayer=window.dataLayer||[];
-          window.dataLayer.push({event:'contact_form_submit',event_category:'lead_generation',form_name:'Contact Page Callback Form',form_location:'contact_page',page_language:'en',page_section:'contact'});
+          var ecEvt={event:'contact_form_submit',event_category:'lead_generation',form_name:'Contact Page Callback Form',form_location:'contact_page',page_language:'en',page_section:'contact'};
+          try {
+            var _cs=JSON.parse(localStorage.getItem('samt_cookie_consent_v1')||'null');
+            if(_cs && _cs.marketing===true){
+              var _c=(payload.contact||'').trim();
+              if(_c.indexOf('@')>0){
+                ecEvt.user_data={email:_c.toLowerCase()};
+              } else {
+                var _ph=_c.replace(/[\s\-/().]/g,'').replace(/^00/,'+');
+                if(/^\+\d{7,15}$/.test(_ph)) ecEvt.user_data={phone_number:_ph};
+              }
+            }
+          } catch(_e){}
+          window.dataLayer.push(ecEvt);
         })
         .catch(function(){
           errBox.innerHTML='Your inquiry could not be sent. Please try again or <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" style="color:#fecaca;text-decoration:underline;">book a time directly in Google Calendar</a>.';

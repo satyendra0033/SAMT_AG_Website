@@ -88,7 +88,7 @@
         'security_storage': 'granted'
       });
     }
-    if (prefs && (prefs.analytics || prefs.marketing)) {
+    if (prefs) {
       loadGTM();
     }
   }
@@ -333,6 +333,7 @@
       applyConsent(saved);
     } else {
       showBanner();
+      loadGTM();
     }
   }
 

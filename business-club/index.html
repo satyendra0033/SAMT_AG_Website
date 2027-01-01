@@ -902,13 +902,20 @@
         if (!res.ok || !res.data.ok) throw new Error('request_failed');
         form1.style.display = 'none';
         ok1.classList.add('is-visible');
-        track('business_club_inquiry_submitted', {
+        var ecParams = {
           lang: 'de',
           event_category: 'lead_generation',
           event_label: 'Business Club Contact Form',
           form_name: 'Business Club Admission Inquiry',
           form_location: 'business_club_modal'
-        });
+        };
+        try {
+          var _cs = JSON.parse(localStorage.getItem('samt_cookie_consent_v1') || 'null');
+          if (_cs && _cs.marketing === true && payload.email && payload.email.indexOf('@') > 0) {
+            ecParams.user_data = { email: payload.email.toLowerCase().trim() };
+          }
+        } catch (_e) {}
+        track('business_club_inquiry_submitted', ecParams);
       }).catch(function() {
         err1.textContent = 'Die Übermittlung hat gerade nicht geklappt. Sie können direkt über Google Calendar oder über unser Impressum (/impressum/#kontakt) Kontakt aufnehmen.';
         err1.classList.add('is-visible');
