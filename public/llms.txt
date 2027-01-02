@@ -22,8 +22,9 @@ Company details: SAMT AG, Windeggstr. 24, CH-8203 Schaffhausen, Switzerland · C
 - [Über uns / About Us](https://samt.ag/ueber-uns/) ([EN](https://samt.ag/en/about/)): Profile of CEO Dr. Mirko C. Ulbrich and SAMT AG governance.
 - [Fallstudien / Case Studies](https://samt.ag/case-studies/) ([EN](https://samt.ag/en/case-studies/)): ClaimFlights (Jan 1 – Dec 31, 2025 vs. prior 12 months: €41,625.11 ad spend [−€9,744.01], €208,176.40 conversion value [+€23,947.77], 5.00x ROAS [+1.41]).
 
-## Video Hub (66 B2B YouTube Videos & Shorts)
-- [B2B-Videos & Shorts: „Der Chef im Büro“ (DE)](https://samt.ag/videos/) · [B2B Sales Humor Videos & Shorts (EN)](https://samt.ag/en/videos/): All 66 satirical B2B sales videos and YouTube Shorts by SAMT AG (28 vertical Shorts on top, 31 widescreen episodes below; audio in German).
+## Video Hub (67 B2B YouTube Videos & Shorts)
+- [B2B-Videos & Shorts: „Der Chef im Büro“ (DE)](https://samt.ag/videos/) · [B2B Sales Humor Videos & Shorts (EN)](https://samt.ag/en/videos/): All 67 B2B sales videos and YouTube Shorts by SAMT AG (28 vertical Shorts on top, 32 widescreen videos below incl. flagship tutorial; audio in German).
+- [Flagship Tutorial: KI sucht, Sie verkaufen — KI im Vertrieb für kleine Unternehmen (8:55)](https://www.youtube.com/watch?v=p0IpxuA0CNI): End-to-end B2B walkthrough from first click to invoice (AI research, lead scoring, CRM automation, Google Ads Offline Conversions) paired with [DE Guide](https://samt.ag/wissen/ki-im-b2b-vertrieb/) and [EN Guide](https://samt.ag/en/insights/ai-sales-agents-b2b/).
 
 ## Knowledge Hub (DE `/wissen/` & EN `/en/insights/` — 26 Bilingual Guides)
 - [Wissen Hub (DE)](https://samt.ag/wissen/) · [Insights Hub (EN)](https://samt.ag/en/insights/)

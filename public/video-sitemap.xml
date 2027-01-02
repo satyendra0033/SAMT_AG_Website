@@ -96,4 +96,16 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
+  <url>
+    <loc>https://samt.ag/wissen/ki-im-b2b-vertrieb/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/p0IpxuA0CNI/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>KI sucht, Sie verkaufen: KI im Vertrieb für kleine Unternehmen</video:title>
+      <video:description>Wir begleiten einen B2B-Lead vom ersten Klick bis zur Rechnung: KI-Leadrecherche, Lead-Scoring, CRM-Automatisierung, tägliche Auswertung und Offline Conversions in Google Ads.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube-nocookie.com/embed/p0IpxuA0CNI</video:player_loc>
+      <video:duration>535</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>

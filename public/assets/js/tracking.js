@@ -5,6 +5,12 @@
 (function () {
   'use strict';
 
+  try {
+    if (window.__SAMT_NO_TRACK === true || /(?:^|;\s*)samt_no_track=1(?:;|$)/.test(document.cookie || '')) {
+      return;
+    }
+  } catch (e) {}
+
   window.dataLayer = window.dataLayer || [];
 
   var path = window.location.pathname || '/';

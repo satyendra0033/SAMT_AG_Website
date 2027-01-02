@@ -855,6 +855,195 @@ html .lux-courses-cta{margin-top:2.5rem}
 .about-profile-card__link { font-size: 0.8rem; font-weight: 600; color: #1a6fa8; }
 .about-profile-card:hover .about-profile-card__link { color: var(--navy); }
 
+/* ---------- Local Zero-Tracking LinkedIn Company Card (/ueber-uns/ & /en/about/) ---------- */
+.about-li-company-card {
+  margin-top: 2rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(18, 40, 76, 0.16);
+  background: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(10, 20, 27, 0.08);
+}
+.about-li-company-card__banner {
+  position: relative;
+  height: 122px;
+  background: #12284C;
+  overflow: hidden;
+}
+.about-li-company-card__banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+.about-li-company-card__banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 40, 76, 0.25) 0%, rgba(18, 40, 76, 0.62) 100%);
+}
+.about-li-company-card__pill {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.95rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(18, 40, 76, 0.9);
+  border: 1px solid rgba(201, 169, 110, 0.6);
+  color: #F4E6C3;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.34rem 0.7rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.about-li-company-card__pill svg { width: 0.82rem; height: 0.82rem; color: #E7CE98; flex-shrink: 0; }
+.about-li-company-card__body {
+  position: relative;
+  padding: 0 1.6rem 1.55rem;
+}
+.about-li-company-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding-top: 0.85rem;
+  position: relative;
+  z-index: 3;
+}
+.about-li-company-card__identity {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  min-width: 0;
+}
+.about-li-company-card__avatar {
+  width: 78px;
+  height: 78px;
+  margin-top: -46px;
+  border-radius: 8px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(18, 40, 76, 0.22);
+  background: #12284C;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.about-li-company-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-li-company-card__title-wrap { padding-bottom: 0.2rem; }
+.about-li-company-card__name {
+  margin: 0 !important;
+  font-size: 1.32rem !important;
+  line-height: 1.18 !important;
+  font-weight: 700 !important;
+  color: #12284C !important;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.about-li-company-card__verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #12284C;
+  color: #E7CE98;
+  flex-shrink: 0;
+}
+.about-li-company-card__verified svg { width: 11px; height: 11px; }
+.about-li-company-card__meta {
+  margin: 0.22rem 0 0 !important;
+  font-size: 0.84rem !important;
+  color: #4A5B70 !important;
+  line-height: 1.35 !important;
+}
+.about-li-company-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding-bottom: 0.2rem;
+}
+.about-li-company-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #12284C;
+  color: #FFFFFF !important;
+  border: 1px solid #12284C;
+  border-radius: 5px;
+  padding: 0.62rem 1.05rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.about-li-company-card__cta:hover {
+  background: #1A3A6E;
+  border-color: #C9A96E;
+  transform: translateY(-1px);
+}
+.about-li-company-card__cta svg { width: 0.95rem; height: 0.95rem; flex-shrink: 0; }
+.about-li-company-card__sublink {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #12284C;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.7);
+  padding-bottom: 1px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.about-li-company-card__sublink:hover { color: #735723; border-bottom-color: #735723; }
+.about-li-company-card__desc {
+  margin: 1rem 0 0.95rem !important;
+  font-size: 0.88rem !important;
+  line-height: 1.6 !important;
+  color: #334155 !important;
+  max-width: 68ch;
+}
+.about-li-company-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(18, 40, 76, 0.09);
+}
+.about-li-company-card__chip {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #12284C;
+  background: #F4F6F9;
+  border: 1px solid rgba(18, 40, 76, 0.14);
+  border-radius: 4px;
+  padding: 0.28rem 0.6rem;
+}
+.about-li-company-card__chip--gold {
+  background: rgba(201, 169, 110, 0.12);
+  border-color: rgba(201, 169, 110, 0.45);
+  color: #6B501D;
+}
+@media (max-width: 640px) {
+  .about-li-company-card__banner { height: 98px; }
+  .about-li-company-card__body { padding: 0 1.15rem 1.25rem; }
+  .about-li-company-card__head { align-items: flex-start; padding-top: 0.7rem; }
+  .about-li-company-card__avatar { width: 64px; height: 64px; margin-top: -40px; }
+  .about-li-company-card__identity { align-items: flex-start; flex-direction: column; gap: 0.55rem; }
+  .about-li-company-card__actions { width: 100%; }
+  .about-li-company-card__cta { width: 100%; justify-content: center; }
+}
+
 
 /* ---------- Local Restructure Dummy: Preview Bar -------------------------- */
 .lux-preview-bar {
