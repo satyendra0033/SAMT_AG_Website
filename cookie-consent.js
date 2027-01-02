@@ -142,7 +142,8 @@
       '  #samtCookieBanner .samt-cb-actions { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }',
       '  #samtCookieBanner .samt-cb-actions button { padding: 9px 10px !important; min-height: 38px !important; font-size: 12px !important; line-height: 1.2 !important; border-radius: 10px !important; }',
       '  #samtCookieBanner #samtBtnCustomize { display: none !important; }',
-      '}'
+      '}',
+      '@media (max-width: 767px) { footer { padding-bottom: 5.5rem !important; } }'
     ].join('\n');
     document.head.appendChild(style);
   }

@@ -83,7 +83,11 @@ const LEGACY_REDIRECTS = new Map([
   ['/werbespots', '/videos/'],
   ['/werbespots/', '/videos/'],
   ['/werbung', '/videos/'],
-  ['/werbung/', '/videos/']
+  ['/werbung/', '/videos/'],
+  ['/termin', '/kontakt/'],
+  ['/termin/', '/kontakt/'],
+  ['/en/termin', '/en/contact/'],
+  ['/en/termin/', '/en/contact/']
 ]);
 
 function redirectResponse(targetUrl) {
@@ -419,6 +423,10 @@ export default {
       const headers = new Headers(assetResponse.headers);
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
         headers.set(k, v);
+      }
+      if (assetResponse.status === 200 && !headers.get('content-type')) {
+        if (pathname.endsWith('.xml')) headers.set('Content-Type', 'application/xml; charset=utf-8');
+        else if (pathname.endsWith('/') || pathname.endsWith('.html')) headers.set('Content-Type', 'text/html; charset=utf-8');
       }
       if (assetResponse.status === 200 || assetResponse.status === 206) {
         headers.set('Cache-Control', cacheHeaderForPath(pathname));
