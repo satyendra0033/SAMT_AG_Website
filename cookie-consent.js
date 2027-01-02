@@ -63,7 +63,17 @@
   var GTM_ID = 'GTM-5FSXJ8QT';
   var gtmLoaded = false;
 
+  function isTrackingExcluded() {
+    try {
+      if (window.__SAMT_NO_TRACK === true) return true;
+      return /(?:^|;\s*)samt_no_track=1(?:;|$)/.test(document.cookie || '');
+    } catch (e) {
+      return false;
+    }
+  }
+
   function loadGTM() {
+    if (isTrackingExcluded()) return;
     if (gtmLoaded || document.getElementById('samt-gtm-script')) return;
     gtmLoaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -78,6 +88,19 @@
   }
 
   function applyConsent(prefs) {
+    if (isTrackingExcluded()) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied',
+          'analytics_storage': 'denied',
+          'functionality_storage': 'granted',
+          'security_storage': 'granted'
+        });
+      }
+      return;
+    }
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         'ad_storage': prefs.marketing ? 'granted' : 'denied',
@@ -105,14 +128,16 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch (e) {}
     applyConsent(prefs);
-    // Notify GTM dataLayer so consent-gated tags can fire immediately
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'consent_updated',
-      consent_action: action || (analytics && marketing ? 'accept_all' : (!analytics && !marketing ? 'essential_only' : 'custom')),
-      analytics_granted: !!analytics,
-      marketing_granted: !!marketing
-    });
+    if (!isTrackingExcluded()) {
+      // Notify GTM dataLayer so consent-gated tags can fire immediately
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'consent_updated',
+        consent_action: action || (analytics && marketing ? 'accept_all' : (!analytics && !marketing ? 'essential_only' : 'custom')),
+        analytics_granted: !!analytics,
+        marketing_granted: !!marketing
+      });
+    }
     // Let other scripts (e.g. the consent-aware chat loader) react to the new choice
     try { window.dispatchEvent(new CustomEvent('samt:consent', { detail: prefs })); } catch (e) {}
     hideBanner();
