@@ -910,10 +910,10 @@ html .lux-courses-cta{margin-top:2.5rem}
 .about-li-company-card__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
-  margin-top: -36px;
+  gap: 0.85rem 1.5rem;
+  padding-top: 0.85rem;
   position: relative;
   z-index: 3;
 }
@@ -924,8 +924,9 @@ html .lux-courses-cta{margin-top:2.5rem}
   min-width: 0;
 }
 .about-li-company-card__avatar {
-  width: 74px;
-  height: 74px;
+  width: 78px;
+  height: 78px;
+  margin-top: -46px;
   border-radius: 8px;
   border: 3px solid #FFFFFF;
   box-shadow: 0 8px 20px rgba(18, 40, 76, 0.22);
@@ -1036,8 +1037,8 @@ html .lux-courses-cta{margin-top:2.5rem}
 @media (max-width: 640px) {
   .about-li-company-card__banner { height: 98px; }
   .about-li-company-card__body { padding: 0 1.15rem 1.25rem; }
-  .about-li-company-card__head { align-items: flex-start; margin-top: -30px; }
-  .about-li-company-card__avatar { width: 62px; height: 62px; }
+  .about-li-company-card__head { align-items: flex-start; padding-top: 0.7rem; }
+  .about-li-company-card__avatar { width: 64px; height: 64px; margin-top: -40px; }
   .about-li-company-card__identity { align-items: flex-start; flex-direction: column; gap: 0.55rem; }
   .about-li-company-card__actions { width: 100%; }
   .about-li-company-card__cta { width: 100%; justify-content: center; }
