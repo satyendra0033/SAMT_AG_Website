@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertriebskennzahlen: Sales KPIs &amp; Looker Studio | SAMT AG</title>
+  <meta name="description" content="Vertriebskennzahlen &amp; Sales KPIs im B2B: Leads-in messen, Conversion-Funnel prüfen, Pipeline Velocity &amp; CAC berechnen mit Freshsales &amp; Looker Studio.">
+  <link rel="canonical" href="https://samt.ag/wissen/vertriebskennzahlen/">
+  <link rel="alternate" hreflang="de" href="https://samt.ag/wissen/vertriebskennzahlen/">
+  <link rel="alternate" hreflang="en" href="https://samt.ag/en/insights/b2b-sales-kpis-dashboard/">
+  <link rel="alternate" hreflang="x-default" href="https://samt.ag/wissen/vertriebskennzahlen/">
+  <meta name="theme-color" content="#0a141b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="SAMT AG">
+  <meta property="og:title" content="Vertriebskennzahlen: Sales KPIs &amp; Looker Studio | SAMT AG">
+  <meta property="og:description" content="Vertriebskennzahlen &amp; Sales KPIs im B2B: Leads-in messen, Conversion-Funnel prüfen, Pipeline Velocity &amp; CAC berechnen mit Freshsales &amp; Looker Studio.">
+  <meta property="og:url" content="https://samt.ag/wissen/vertriebskennzahlen/">
+  <meta property="og:image" content="https://samt.ag/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vertriebskennzahlen & Sales KPIs: Looker Studio & Funnel-Check | SAMT AG">
+  <meta property="article:author" content="https://samt.ag/ueber-uns/#dr-ulbrich">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vertriebskennzahlen: Sales KPIs &amp; Looker Studio | SAMT AG">
+  <meta name="twitter:description" content="Vertriebskennzahlen &amp; Sales KPIs im B2B: Leads-in messen, Conversion-Funnel prüfen, Pipeline Velocity &amp; CAC berechnen mit Freshsales &amp; Looker Studio.">
+  <meta name="twitter:image" content="https://samt.ag/assets/img/og-image.jpg">
+  <script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://samt.ag/#organization","name":"SAMT AG","legalName":"SAMT AG","url":"https://samt.ag/","logo":{"@type":"ImageObject","url":"https://samt.ag/assets/img/favicon-192.png","width":192,"height":192},"image":"https://samt.ag/assets/img/og-image.jpg","description":"Die SAMT AG ist eine unabhängige Schweizer B2B-Unternehmensberatung mit Sitz in Schaffhausen, aktiv seit 2016.","foundingDate":"2016","vatID":"CHE-198.634.789","identifier":{"@type":"PropertyValue","name":"Handelsregister Kanton Schaffhausen","value":"CH29030189688"},"address":{"@type":"PostalAddress","streetAddress":"Windeggstr. 24","postalCode":"8203","addressLocality":"Schaffhausen","addressRegion":"SH","addressCountry":"CH"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","url":"https://samt.ag/kontakt/","availableLanguage":["de","en"]},"founder":{"@id":"https://samt.ag/#ceo"},"sameAs":["https://www.provenexpert.com/samt-ag/","https://www.linkedin.com/company/samt-ag/","https://www.youtube.com/@samt-ag-schweiz"]},{"@type":"Person","@id":"https://samt.ag/#ceo","name":"Dr. Mirko C. Ulbrich","jobTitle":"CEO & Mitglied des Verwaltungsrates","url":"https://samt.ag/ueber-uns/#dr-ulbrich","worksFor":{"@id":"https://samt.ag/#organization"},"sameAs":["https://www.linkedin.com/in/drulbrich/"]},{"@type":"WebSite","@id":"https://samt.ag/#website","url":"https://samt.ag/","name":"SAMT AG","inLanguage":"de","publisher":{"@id":"https://samt.ag/#organization"}},{"@type":"Article","@id":"https://samt.ag/wissen/vertriebskennzahlen/#article","headline":"Vertriebskennzahlen & Sales KPIs: Leads-in, Conversion-Funnel & Looker Studio","description":"Vertriebskennzahlen & Vertriebscontrolling im B2B: Leads-in messen, Conversion-Funnel prüfen, Pipeline Velocity & CAC berechnen und Freshsales mit Looker Studio verbinden.","url":"https://samt.ag/wissen/vertriebskennzahlen/","inLanguage":"de","image":"https://samt.ag/assets/img/og-image.jpg","author":{"@id":"https://samt.ag/#ceo"},"publisher":{"@id":"https://samt.ag/#organization"},"datePublished":"2026-12-29","dateModified":"2026-12-30","mainEntityOfPage":"https://samt.ag/wissen/vertriebskennzahlen/","speakable":{"@type":"SpeakableSpecification","cssSelector":[".ws-answer-box",".ws-hero h1"]}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Vertriebskennzahlen (Sales KPIs) braucht ein B2B-Geschäftsführer wirklich?","acceptedAnswer":{"@type":"Answer","text":"Für die laufende Steuerung genügen drei Ebenen: Frühindikatoren (Leads-in nach Kanal, Reaktionszeit, erreichte Entscheider), Funnel-Kennzahlen (Stufen-Conversion, Pipeline Coverage 3–4×, Pipeline Velocity) und Wirtschaftlichkeit (Abschlussquote, CAC, CAC Payback und Break-even-ROAS)."}},{"@type":"Question","name":"Wie binde ich Freshsales CRM, GA4 und Google Ads an Looker Studio an?","acceptedAnswer":{"@type":"Answer","text":"Google Ads und GA4 verbinden sich nativ mit Looker Studio. Für Freshsales CRM nutzen Sie entweder einen automatischen No-Code-Connector (z. B. Coupler.io, Windsor.ai oder CData über die Freshsales-API) oder eine Automations-Bridge (Make/Zapier → Google Sheets oder BigQuery), die Looker Studio sauber ausliest."}},{"@type":"Question","name":"Wie messe ich Leads-in und Conversion-Funnels ohne Datenfehler?","acceptedAnswer":{"@type":"Answer","text":"Trennen Sie Leads-in immer nach Akquisekanal (Google Ads, SEO/GEO, KI-Assistenten, LinkedIn, Outbound), übergeben Sie konsistente UTM-Parameter bis ins CRM und definieren Sie feste Kriterien für Lead, MQL, SQL und Angebot. Prüfen Sie jede Übergangsquote einzeln statt nur einer Gesamtzahl."}},{"@type":"Question","name":"Was sagt die Pipeline Velocity aus und wie berechnet man sie?","acceptedAnswer":{"@type":"Answer","text":"Die Pipeline Velocity misst, wie viel Umsatz Ihre Vertriebspipeline rechnerisch pro Tag erzeugt: (Anzahl qualifizierter Opportunities × durchschnittliche Dealgröße × Abschlussquote) geteilt durch die durchschnittliche Verkaufszyklus-Länge in Tagen. Sie zeigt sofort die vier wirksamsten Wachstumshebel."}},{"@type":"Question","name":"Was ist ein gesunder Wert für die CAC Payback Period im B2B?","acceptedAnswer":{"@type":"Answer","text":"Die CAC Payback Period zeigt, nach wie vielen Monaten ein Neukunde seine Akquisekosten über den laufenden Deckungsbeitrag (nicht Bruttoumsatz) zurückverdient hat. Unter 12 Monaten gilt im B2B als sehr stark, 12 bis 18 Monate sind bei stabilen Folge- und Retainer-Beziehungen solide."}},{"@type":"Question","name":"Wie vermeide ich typische Fehler beim Data Blending in Looker Studio?","acceptedAnswer":{"@type":"Answer","text":"Vermeiden Sie ungenaue Join-Schlüssel, die zu doppelten Zeilen (Many-to-Many) führen. Für kleine Teams empfiehlt sich eine vorab bereinigte Tabelle in Google Sheets oder BigQuery als saubere Datenbasis für Looker Studio statt komplexer Live-Blends über vier Quellen gleichzeitig."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://samt.ag/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://samt.ag/wissen/"},{"@type":"ListItem","position":3,"name":"Vertriebskennzahlen & Sales KPIs","item":"https://samt.ag/wissen/vertriebskennzahlen/"}]}]}</script>
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png" />
+  <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/premium.css?v=5">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem('samt_cookie_consent_v1')); } catch(e) {}
+      gtag('consent', 'default', {
+        'ad_storage': saved && saved.marketing ? 'granted' : 'denied',
+        'ad_user_data': saved && saved.marketing ? 'granted' : 'denied',
+        'ad_personalization': saved && saved.marketing ? 'granted' : 'denied',
+        'analytics_storage': saved && saved.analytics ? 'granted' : 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    })();
+  </script>
+  <script>
+    // GTM (GTM-5FSXJ8QT) is loaded strictly after explicit opt-in via /cookie-consent.js?v=6</script>
+  <script src="/assets/js/tracking.js?v=4" defer></script>
+  <script src="/assets/js/chat.js" defer></script>
+  <script src="/assets/js/premium.js?v=5" defer></script>
+</head>
+<body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
+<a class="lux-skip" href="#main">Zum Inhalt springen</a>
+<header class="lux-header" id="siteHeader">
+  <div class="lux-header__inner">
+    <a href="/" class="lux-brand" aria-label="SAMT AG – Startseite">
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
+      <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
+    </a>
+    <nav class="lux-nav" aria-label="Hauptnavigation">
+      <div class="lux-nav__group">
+        <button type="button" class="lux-nav__trigger" aria-expanded="false">Leistungen<svg class="lux-nav__chev" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="lux-nav__menu" role="menu">
+          <a href="/akademie/" role="menuitem">Akademie<small>Selbstlern-Kurse &amp; Team-Prüfung</small></a>
+          <a href="/business-club/" role="menuitem">Business Club<small>Peer-Netzwerk, Videos &amp; IT-Support</small></a>
+          <a href="/enterprise/" role="menuitem">Enterprise<small>Individuelle Beratung &amp; Umsetzung</small></a>
+          <a href="/performance/" role="menuitem">Performance Ads<small>Full-Funnel Ads &amp; ROAS-Fokus</small></a>
+        </div>
+      </div>
+      <a href="/case-studies/">Fallstudien</a>
+      <div class="lux-nav__group">
+        <a href="/wissen/" class="lux-nav__trigger" aria-current="page">Wissen<svg class="lux-nav__chev" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+        <div class="lux-nav__menu" role="menu">
+          <a href="/wissen/" role="menuitem">Wissen-Übersicht<small>Alle 26 Leitfäden &amp; 6 Kurse</small></a>
+          <div class="lux-nav__divider"></div>
+          <a href="/wissen/ki-im-b2b-vertrieb/" role="menuitem">KI im B2B-Vertrieb<small>KI-Agenten &amp; Kaufsignale</small></a>
+          <a href="/wissen/b2b-vertrieb-aufbauen/" role="menuitem">B2B-Vertrieb aufbauen<small>6-Stufen-System &amp; KPIs</small></a>
+          <a href="/wissen/geo-aeo-fuer-b2b/" role="menuitem">GEO &amp; AEO für B2B<small>Sichtbar in KI-Antworten</small></a>
+          <a href="/wissen/roas-berechnen/" role="menuitem">ROAS berechnen<small>Formeln &amp; Break-even-Rechner</small></a>
+          <a href="/wissen/b2b-kaltakquise-dach/" role="menuitem">Kaltakquise: Recht &amp; Praxis<small>Wen darf ich anrufen?</small></a>
+          <div class="lux-nav__divider"></div>
+          <a href="/wissen/#kurse" role="menuitem">Alle 6 Kursseiten<small>Video-Teaser &amp; LearnHouse-Zugang</small></a>
+          <a href="/videos/" role="menuitem">B2B-Videos &amp; Shorts<small>„Der Chef im Büro“ – 66 YouTube-Spots</small></a>
+        </div>
+      </div>
+      <a href="/ueber-uns/">Über uns</a>
+    </nav>
+    <div class="lux-actions">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Sprache">
+        <a href="/wissen/vertriebskennzahlen/" hreflang="de" lang="de" aria-current="true">DE</a><span></span><a href="/en/insights/b2b-sales-kpis-dashboard/" hreflang="en" lang="en">EN</a>
+      </div>
+      <a href="/kontakt/" class="lux-btn lux-btn--sm">Erstgespräch<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      <button type="button" class="lux-burger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menü öffnen"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="lux-mobile" id="mobileMenu" hidden>
+    <nav class="lux-mobile__nav" aria-label="Hauptnavigation">
+      <div class="lux-mobile__label">Leistungen</div>
+      <div class="lux-mobile__sub">
+        <a href="/akademie/">Akademie</a>
+        <a href="/business-club/">Business Club</a>
+        <a href="/enterprise/">Enterprise</a>
+        <a href="/performance/">Performance Ads</a>
+      </div>
+      <a href="/case-studies/">Fallstudien</a>
+      <div class="lux-mobile__label">Wissen</div>
+      <div class="lux-mobile__sub">
+        <a href="/wissen/">Wissen-Übersicht (26 Leitfäden)</a>
+        <a href="/wissen/ki-im-b2b-vertrieb/">KI im B2B-Vertrieb</a>
+        <a href="/wissen/b2b-vertrieb-aufbauen/">B2B-Vertrieb aufbauen</a>
+        <a href="/wissen/geo-aeo-fuer-b2b/">GEO &amp; AEO für B2B</a>
+        <a href="/wissen/roas-berechnen/">ROAS berechnen</a>
+        <a href="/wissen/b2b-kaltakquise-dach/">Kaltakquise: Recht &amp; Praxis</a>
+        <a href="/wissen/#kurse">Alle 6 Kursseiten</a>
+        <a href="/videos/">B2B-Videos &amp; Shorts</a>
+      </div>
+      <a href="/ueber-uns/">Über uns</a>
+      <a href="/kontakt/">Kontakt</a>
+    </nav>
+    <div class="lux-mobile__meta">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Sprache">
+        <a href="/wissen/vertriebskennzahlen/" hreflang="de" lang="de" aria-current="true">DE</a><span></span><a href="/en/insights/b2b-sales-kpis-dashboard/" hreflang="en" lang="en">EN</a>
+      </div>
+    </div>
+    <a href="/kontakt/" class="lux-btn">Erstgespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section class="ws-hero">
+    <div class="lux-container">
+      <nav class="ws-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Startseite</a><span>/</span><a href="/wissen/">Wissen</a><span>/</span><span>Vertriebskennzahlen</span>
+      </nav>
+      <span class="lux-eyebrow">Deep-Research-Leitfaden · Sales KPIs &amp; Looker Studio</span>
+      <h1>Vertriebskennzahlen &amp; Sales KPIs: Leads-in, Conversion-Funnel &amp; Looker Studio</h1>
+      <div class="ws-meta-bar">
+        <span>Von <a href="/ueber-uns/#dr-ulbrich"><strong>Dr. Mirko C. Ulbrich</strong></a></span>
+        <span class="ws-meta-sep">·</span>
+        <span>Zuletzt geprüft: <strong>Dezember 2026</strong></span>
+        <span class="ws-meta-sep">·</span>
+        <span>12 Min. Lesezeit</span>
+      </div>
+      <div class="ws-answer-box"><strong>Kurz beantwortet:</strong> Wirksames B2B-Vertriebscontrolling verbindet drei Ebenen: <strong>Leads-in &amp; Frühindikatoren</strong> (was heute reinkommt), den <strong>stufenweisen Conversion-Funnel-Check</strong> (wo Anfragen abbrechen) und <strong>Rentabilitäts-KPIs</strong> wie Pipeline Velocity, CAC und Break-even-ROAS. Über eine saubere Datenanbindung von GA4, Google Ads und Freshsales CRM an <strong>Looker Studio</strong> steuern Geschäftsführer ihren gesamten Vertrieb in 15 Minuten pro Woche.</div>
+      <nav class="ws-toc" aria-label="Inhalt">
+        <a href="#system">3 KPI-Ebenen</a>
+        <a href="#formeln">Pipeline Velocity &amp; CAC</a>
+        <a href="#leads-in">Leads-in &amp; Funnel-Check</a>
+        <a href="#looker">Looker Studio Anbindung</a>
+        <a href="#wochencheck">15-Minuten-Routine</a>
+        <a href="#fallen">Schein-KPIs vermeiden</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="lux-section lux-about">
+    <div class="lux-container">
+      <div class="ws-prose">
+        <h2 id="system" class="ws-section-anchor">1. Die drei Ebenen professioneller B2B-Vertriebskennzahlen</h2>
+        <p>Der Monatsumsatz auf der BWA ist ein Blick in den Rückspiegel: Er zeigt heute, wie gut Ihr Vertrieb vor zwei bis vier Monaten gearbeitet hat. Ein belastbares <strong>Vertriebscontrolling</strong> verknüpft deshalb gezielt Frühindikatoren, Prozess-Kennzahlen und finanzielle Ergebnisse:</p>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Ebene</th>
+                <th>Zentrale Sales KPIs</th>
+                <th>Orientierungswert im B2B</th>
+                <th>Steuerungsfrage für den CEO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Leads-in &amp; Frühindikatoren</strong></td>
+                <td>Leads-in nach Kanal, Erstreaktionszeit, erreichte Entscheider</td>
+                <td>Reaktionszeit &lt; 1 Werktag · Inbound Lead-to-Termin 20–40 %</td>
+                <td>Kommen genug passende Anfragen herein – und reagieren wir schnell genug?</td>
+              </tr>
+              <tr>
+                <td><strong>2. Funnel &amp; Pipeline</strong></td>
+                <td>MQL→SQL-Quote, Angebots-Abschlussquote, Pipeline Coverage, Pipeline Velocity</td>
+                <td>Qualifizierung 50–70 % · Win-Rate 20–35 % · Pipeline Coverage 3–4× Monatsziel</td>
+                <td>Auf welcher Stufe brechen gute Kontakte ab – und reicht die Pipeline für die nächsten 90 Tage?</td>
+              </tr>
+              <tr>
+                <td><strong>3. Ergebnis &amp; Profitabilität</strong></td>
+                <td>CAC, CAC Payback Period, Deckungsbeitrag, Break-even-ROAS, CLV</td>
+                <td>CAC Payback &lt; 12–18 Monate · CLV ≥ 3× CAC</td>
+                <td>Welche Kanäle verdienen nach Abzug aller Kosten echtes Geld?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="formeln" class="ws-section-anchor">2. Die zwei stärksten CEO-Formeln: Pipeline Velocity &amp; CAC Payback</h2>
+        <p>Statt 30 isolierte Einzelzahlen zu wälzen, bündeln zwei Kennzahlen die gesamte Dynamik Ihres B2B-Vertriebs auf einen Blick:</p>
+
+        <h3>Pipeline Velocity (Umsatzgeschwindigkeit pro Tag)</h3>
+        <div class="ws-callout">
+          <p><strong>Formel:</strong> <code>Pipeline Velocity = (Qualifizierte Opportunities × Ø Dealgröße × Abschlussquote) ÷ Ø Verkaufszyklus in Tagen</code></p>
+          <p style="margin-top:0.6rem;"><strong>Praxisbeispiel:</strong> 20 qualifizierte Opportunities × 12.000 € Ø Auftragswert × 25 % Abschlussquote ÷ 60 Tage Zyklus = <strong>1.000 € erwarteter Neugeschäfts-Umsatz pro Tag</strong>. Steigern Sie durch besseres <a href="/wissen/angebot-nachfassen/" class="ws-inline-link">Nachfassen</a> die Abschlussquote auf 30 % und verkürzen den Zyklus durch frühe Entscheider-Einbindung auf 45 Tage, steigt Ihre Pipeline Velocity bei exakt gleicher Lead-Anzahl auf <strong>1.600 € pro Tag (+60 %)</strong>.</p>
+        </div>
+
+        <h3>CAC &amp; CAC Payback Period (Kapitalrückfluss auf Deckungsbeitragsbasis)</h3>
+        <p>Viele Unternehmen rechnen die Kundenakquisekosten (<strong>CAC</strong> = Marketing- + Vertriebskosten ÷ gewonnene Neukunden) fälschlich gegen den Bruttoumsatz statt gegen den <strong>Deckungsbeitrag</strong>. Korrekt lautet die Amortisationsdauer:</p>
+        <div class="ws-callout">
+          <p><strong>Formel:</strong> <code>CAC Payback (Monate) = CAC ÷ (Monatlicher Umsatz pro Kunde × Bruttomarge %)</code></p>
+          <p style="margin-top:0.6rem;">Beispiel: Bei 3.600 € CAC, 1.500 € monatlichem Retainer und 60 % Bruttomarge (900 € Deckungsbeitrag/Monat) ist der Neukunde nach exakt <strong>4 Monaten</strong> vollständig bezahlt. Für Werbekampagnen ergänzen Sie diese Rechnung direkt mit unserem <a href="/wissen/roas-berechnen/" class="ws-inline-link">interaktiven Break-even-ROAS-Rechner</a>.</p>
+        </div>
+
+        <h2 id="leads-in" class="ws-section-anchor">3. Leads-in messen &amp; den Conversion-Funnel stufenweise prüfen</h2>
+        <p>Die häufigste Fehlerquelle im Vertriebsreporting ist ein einziger Mischwert für „Leads“. Ein Kontakt, der über einen konkreten Google-Suchbegriff ein Erstgespräch bucht, konvertiert völlig anders als ein kalter Outbound-Kontakt oder ein kostenloser Kurs-Teilnehmer. Prüfen Sie Ihren Conversion-Funnel deshalb konsequent nach dieser Struktur:</p>
+        <ol>
+          <li><strong>Leads-in sauber nach Quelle segmentieren:</strong> Trennen Sie mindestens in <em>Paid Search (Google Ads)</em>, <em>LinkedIn Ads</em>, <em>Organische Suche (SEO)</em>, <em>KI-Empfehlungen (ChatGPT / Perplexity / Gemini)</em>, <em>Outbound-Akquise</em> und <em>Empfehlungen</em>.</li>
+          <li><strong>Verbindliche Stufendefinitionen ohne „Definitional Drift“:</strong> Marketing und Vertrieb arbeiten mit identischen Kriterien dafür, ab wann ein Kontakt als Lead, MQL, SQL oder Opportunity zählt (Details im Leitfaden <a href="/wissen/b2b-sales-funnel/" class="ws-inline-link">B2B Sales Funnel</a>).</li>
+          <li><strong>Stufen-Drop-off einzeln prüfen:</strong> Berechnen Sie jede Übergangsquote separat (z. B. <code>SQL ÷ MQL</code> und <code>Gewonnen ÷ Angebot</code>). Ein einzelner Einbruch in der Mitte des Funnels wird in der Gesamtquote („Besucher zu Kunde“) fast immer unsichtbar.</li>
+          <li><strong>Cost per Qualified Lead (CPQL) statt Cost per Lead (CPL):</strong> Ein Kanal mit 35 € CPL und 5 % Qualifizierungsquote kostet <strong>700 € pro echtem Gespräch</strong> – und ist damit deutlich teurer als ein Kanal mit 120 € CPL und 40 % Qualifizierung (<strong>300 € CPQL</strong>).</li>
+        </ol>
+
+        <h2 id="looker" class="ws-section-anchor">4. Datenanbindung über Looker Studio: GA4, Google Ads &amp; Freshsales verbinden</h2>
+        <p>Mit <strong>Google Looker Studio</strong> (kostenlos nutzbar) erstellen Sie ein automatisiertes Executive-Dashboard, ohne manuelle Excel-Exports am Monatsende. Die größte Hürde im B2B ist das Zusammenführen von Web-/Werbedaten (GA4, Google Ads) mit echten Abschlussdaten aus dem CRM (z. B. Freshsales).</p>
+
+        <h3>Schritt 1: Einheitliche Schlüssel (UTM-Durchreiche ins CRM)</h3>
+        <p>Damit Looker Studio weiß, welche Google-Ads-Kampagne drei Monate später zu einem 15.000-€-Auftrag geführt hat, übergeben Sie konsistente UTM-Parameter (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>) über versteckte Formularfelder direkt in die Kontakt- und Deal-Felder von Freshsales. Ohne saubere UTM-Durchreiche bleibt die Brücke zwischen Klick und Umsatz blind.</p>
+
+        <h3>Schritt 2: Zwei praxistaugliche Wege für die Freshsales-Anbindung</h3>
+        <p>Google Ads und Google Analytics 4 lassen sich direkt per nativem Google-Connector in Looker Studio einbinden. Für Freshsales CRM gibt es keinen nativen 1-Klick-Google-Connector – in der KMU-Praxis bewähren sich zwei saubere Architekturen:</p>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Integrationsweg</th>
+                <th>So funktioniert es</th>
+                <th>Ideal für</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Weg A: No-Code ETL-Connector</strong><br>(z. B. Coupler.io, Windsor.ai, CData)</td>
+                <td>Autorisierung per Freshsales-API-Key; automatische Synchronisierung von Leads, Deals, Phasen und Custom Fields im 15-Min.- oder Tages-Intervall direkt nach Looker Studio.</td>
+                <td>Teams, die ohne eigenen Entwickler innerhalb eines Nachmittags ein stabiles Live-Dashboard wünschen.</td>
+              </tr>
+              <tr>
+                <td><strong>Weg B: Automations-Bridge</strong><br>(Make / Zapier → Google Sheets oder BigQuery)</td>
+                <td>Neue Leads, Phasenwechsel und Abschlüsse in Freshsales schreiben automatisch eine saubere Zeile in Google Sheets oder BigQuery; Looker Studio liest die vorab bereinigte Tabelle.</td>
+                <td>Unternehmen, die Google Ads, GA4 und CRM sauber voraggregieren möchten, um fehleranfällige Live-Data-Blends (Many-to-Many-Duplikate) zu vermeiden.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Schritt 3: Das 3-Seiten-Dashboard statt unlesbarem „Mega-Report“</h3>
+        <p>Trennen Sie Ihr Looker-Studio-Reporting strikt nach Entscheidungsrolle, damit jede Seite unter 30 Sekunden erfassbar bleibt:</p>
+        <ul>
+          <li><strong>Seite 1 – Executive Overview (Geschäftsführung):</strong> Werbeausgaben nach Kanal, Leads-in (gesamt &amp; qualifiziert), CPQL, Pipeline-Volumen, gewichteter Monats-Forecast und CAC.</li>
+          <li><strong>Seite 2 – Conversion-Funnel-Check (Marketing &amp; Vertrieb):</strong> Looker-Studio-Trichterdiagramm (Impressionen → Klicks → Anfragen → MQL → SQL → Angebot → Auftrag) mit berechneten Feldern für jede Stufen-Conversion und Periodenvergleich (Vormonat / Vorquartal).</li>
+          <li><strong>Seite 3 – Pipeline-Hygiene (Operativer Vertrieb):</strong> Offene Angebote älter als 14 Tage ohne Wiedervorlage, durchschnittliche Verweildauer pro Pipeline-Phase und Abschlussquote je Mitarbeiter bzw. Angebotskategorie.</li>
+        </ul>
+        <p><em>Praxishinweis zur Datenqualität:</em> Jedes Looker-Studio-Dashboard ist nur so zuverlässig wie die Disziplin im CRM. Starten Sie deshalb im ersten Schritt mit den <a href="/wissen/crm-kleine-unternehmen/" class="ws-inline-link">5 verbindlichen CRM-Pflichtfeldern</a>, bevor Sie komplexe Auswertungen ergänzen.</p>
+
+        <h2 id="wochencheck" class="ws-section-anchor">5. Ihre 15-Minuten-Wochenroutine im Vertriebscontrolling</h2>
+        <p>Planbare <strong>Umsatzplanung</strong> entsteht nicht in Quartals-Präsentationen, sondern durch einen kurzen, festen Rhythmus jeden Freitag mit Blick auf Ihr Looker-Studio-Dashboard:</p>
+        <ol>
+          <li><strong>5 Minuten · Leads-in &amp; Geschwindigkeit:</strong> Wie viele neue Zielkontakte kamen pro Kanal herein, und wurden alle Anfragen innerhalb eines Werktags qualifiziert?</li>
+          <li><strong>5 Minuten · Conversion-Lecks &amp; offene Angebote:</strong> Welche Funnel-Stufe fiel unter den Richtwert? Hat jeder offene Deal ein verbindliches nächstes Datum im CRM?</li>
+          <li><strong>5 Minuten · Eine konkrete Maßnahme festlegen:</strong> Ein einziger Engpass für die kommende Woche – zum Beispiel schärfere <a href="/wissen/bedarfsanalyse/" class="ws-inline-link">BANT-Vorqualifizierung</a>, gezieltere <a href="/wissen/einwandbehandlung/" class="ws-inline-link">Einwandbehandlung</a> oder Nachjustierung einer Google-Ads-Kampagne.</li>
+        </ol>
+        <p>Sobald dieses Cockpit verlässlich läuft, können Sie den <a href="/wissen/vertrieb-delegieren/" class="ws-inline-link">Vertrieb objektiv delegieren</a> und gezielt <a href="/wissen/umsatz-steigern/" class="ws-inline-link">Umsatz &amp; Marge skalieren</a>.</p>
+
+        <h2 id="fallen" class="ws-section-anchor">6. Drei Schein-Kennzahlen, die falsche Sicherheit erzeugen</h2>
+        <ul>
+          <li><strong>Rohe Klicks, Impressionen und ungeprüfte Formular-Leads:</strong> Hohe Klickzahlen ohne CPQL- und Abschluss-Rückmeldung aus dem CRM verbrennen Werbebudget, weil Algorithmen auf billige statt zahlende Kontakte optimieren.</li>
+          <li><strong>Ungewichteter Pipeline-Wert mit „Zombie-Deals“:</strong> Angebote, die seit 90 Tagen ohne Lebenszeichen in der Pipeline liegen, blähen den Forecast künstlich auf und verdecken drohende Auslastungslücken.</li>
+          <li><strong>Reine Anruf- oder E-Mail-Menge:</strong> 100 nicht erreichte Nummern ersetzen keine 12 substanziellen Entscheider-Gespräche. Messen Sie erreichte Entscheider und qualifizierte Folgetermine.</li>
+        </ul>
+
+        <div class="ws-convert-box">
+          <h3>Wollen Sie Ihre Sales KPIs sauber mit Freshsales &amp; Looker Studio verbinden?</h3>
+          <p>In unserer Masterclass <a href="/wissen/kurse/roas-mediaplanung/" style="color:var(--gold); text-decoration:underline;">AI Performance, ROAS &amp; Mediaplanung</a> auf <a href="https://samt.learnhouse.io/course/ai-performance-mediaplanung-masterclass-2027" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">samt.learnhouse.io ↗</a> zeigen wir das komplette Full-Funnel-Tracking – und im <strong>SAMT Business Club</strong> unterstützt Sie unsere fest angestellte IT-Fachkraft direkt bei der technischen Anbindung von CRM, Ads, GA4 und Looker Studio.</p>
+          <div class="ws-convert-box__actions">
+            <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--sm" data-cta-location="article_convert_box">Termin direkt im Kalender wählen<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+            <a href="/business-club/" class="lux-btn lux-btn--ghost lux-btn--sm">Business Club ansehen</a>
+            <a href="/performance/" style="font-size:0.84rem; color:var(--gold) !important; text-decoration:underline !important; margin-left:0.25rem;">Performance Ads &amp; Tracking →</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="ws-lecturer">
+        <img src="/assets/img/mu-portrait.jpg" alt="Dr. Mirko C. Ulbrich" width="76" height="76" loading="lazy" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 2px solid var(--gold-line); flex-shrink: 0;">
+        <div style="flex:1; min-width:16rem;">
+          <span style="display:block; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.3rem;">Autor</span>
+          <p style="margin:0; color:var(--text); font-size:0.95rem; line-height:1.65;"><strong>Dr. Mirko C. Ulbrich</strong> — CEO &amp; Mitglied des Verwaltungsrates der SAMT AG (Schaffhausen, seit 2016). Schwerpunkt: Systematische B2B-Vertriebsskalierung, CRM- &amp; KI-Strukturen.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem 1.25rem; margin-top:0.7rem; font-size:0.82rem;">
+            <a href="/ueber-uns/#dr-ulbrich" style="color:var(--gold); text-decoration:none; font-weight:600;">Über Dr. Ulbrich →</a>
+            <a href="https://www.linkedin.com/in/drulbrich/" target="_blank" rel="noopener noreferrer me" style="color:var(--text-muted); text-decoration:none;">LinkedIn-Profil</a>
+          </div>
+        </div>
+        <a href="/business-club/" class="lux-btn lux-btn--ghost lux-btn--sm">Zum Business Club<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lux-section lux-section--tint">
+    <div class="lux-container">
+      <div class="lux-head lux-head--single" style="margin-bottom:2rem;">
+        <div><span class="lux-eyebrow">Häufige Fragen</span><h2>FAQ zu Vertriebskennzahlen &amp; Looker Studio</h2></div>
+      </div>
+      <div class="ws-faq" style="max-width:52rem;">
+        <details><summary>Welche Vertriebskennzahlen (Sales KPIs) braucht ein B2B-Geschäftsführer wirklich?</summary><p>Für die laufende Steuerung genügen drei Ebenen: Frühindikatoren (Leads-in nach Kanal, Reaktionszeit, erreichte Entscheider), Funnel-Kennzahlen (Stufen-Conversion, Pipeline Coverage 3–4×, Pipeline Velocity) und Wirtschaftlichkeit (Abschlussquote, CAC, CAC Payback und Break-even-ROAS).</p></details>
+        <details><summary>Wie binde ich Freshsales CRM, GA4 und Google Ads an Looker Studio an?</summary><p>Google Ads und GA4 verbinden sich nativ mit Looker Studio. Für Freshsales CRM nutzen Sie entweder einen automatischen No-Code-Connector (z. B. Coupler.io, Windsor.ai oder CData über die Freshsales-API) oder eine Automations-Bridge (Make/Zapier → Google Sheets oder BigQuery), die Looker Studio sauber ausliest.</p></details>
+        <details><summary>Wie messe ich Leads-in und Conversion-Funnels ohne Datenfehler?</summary><p>Trennen Sie Leads-in immer nach Akquisekanal (Google Ads, SEO/GEO, KI-Assistenten, LinkedIn, Outbound), übergeben Sie konsistente UTM-Parameter bis ins CRM und definieren Sie feste Kriterien für Lead, MQL, SQL und Angebot. Prüfen Sie jede Übergangsquote einzeln statt nur einer Gesamtzahl.</p></details>
+        <details><summary>Was sagt die Pipeline Velocity aus und wie berechnet man sie?</summary><p>Die Pipeline Velocity misst, wie viel Umsatz Ihre Vertriebspipeline rechnerisch pro Tag erzeugt: (Anzahl qualifizierter Opportunities × durchschnittliche Dealgröße × Abschlussquote) geteilt durch die durchschnittliche Verkaufszyklus-Länge in Tagen. Sie zeigt sofort die vier wirksamsten Wachstumshebel.</p></details>
+        <details><summary>Was ist ein gesunder Wert für die CAC Payback Period im B2B?</summary><p>Die CAC Payback Period zeigt, nach wie vielen Monaten ein Neukunde seine Akquisekosten über den laufenden Deckungsbeitrag (nicht Bruttoumsatz) zurückverdient hat. Unter 12 Monaten gilt im B2B als sehr stark, 12 bis 18 Monate sind bei stabilen Folge- und Retainer-Beziehungen solide.</p></details>
+        <details><summary>Wie vermeide ich typische Fehler beim Data Blending in Looker Studio?</summary><p>Vermeiden Sie ungenaue Join-Schlüssel, die zu doppelten Zeilen (Many-to-Many) führen. Für kleine Teams empfiehlt sich eine vorab bereinigte Tabelle in Google Sheets oder BigQuery als saubere Datenbasis für Looker Studio statt komplexer Live-Blends über vier Quellen gleichzeitig.</p></details>
+      </div>
+      <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line);">
+        <span style="display:block; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.9rem;">Weiterlesen &amp; Vertiefen</span>
+        <div class="lux-ladder__links">
+          <a href="/wissen/b2b-sales-funnel/">Leitfaden: B2B Sales Funnel &amp; Freshsales →</a>
+          <a href="/wissen/roas-berechnen/">Rechner: ROAS &amp; Break-even →</a>
+          <a href="/wissen/kurse/roas-mediaplanung/">Kurs: AI Performance, ROAS &amp; Mediaplanung →</a>
+          <a href="/wissen/umsatz-steigern/">Leitfaden: Umsatz &amp; Marge steigern →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="lux-ladder" aria-label="Das 4-Säulen-System">
+  <div class="lux-container">
+    <div class="lux-ladder__inner">
+      <span class="lux-ladder__label">Das 4-Säulen-System</span>
+      <div class="lux-ladder__links">
+        <a href="/akademie/">01 · Akademie</a>
+        <a href="/business-club/">02 · Business Club</a>
+        <a href="/enterprise/">03 · Enterprise</a>
+        <a href="/performance/">04 · Performance Ads</a>
+        <a href="/case-studies/">Fallstudien →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main></main>
+<footer class="lux-footer">
+  <div class="lux-footer__inner">
+    <div class="lux-footer__top">
+      <div>
+        <a href="/" class="lux-brand" aria-label="SAMT AG – Startseite">
+          <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
+          <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
+        </a>
+        <p class="lux-footer__claim">Systematische B2B-Vertriebsskalierung, CRM-Technologie &amp; Performance-Wachstum aus einer Hand.</p>
+        <p class="lux-footer__address">SAMT AG · Windeggstr. 24 · 8203 Schaffhausen, Schweiz · <a href="/kontakt/">Kontakt &amp; Erstgespräch</a></p>
+        <p class="lux-footer__note">Support via Chat-Widget auf der Website oder exklusive WhatsApp-Gruppe · <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">samt.learnhouse.io</a></p>
+        <div class="lux-footer__social">
+          <a href="https://www.linkedin.com/in/drulbrich/" target="_blank" rel="noopener noreferrer me"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>Dr. Mirko C. Ulbrich (LinkedIn)</a>
+          <a href="https://www.linkedin.com/company/samt-ag/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>SAMT AG (LinkedIn)</a>
+          <a href="https://www.youtube.com/@samt-ag-schweiz" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>SAMT AG (YouTube)</a>
+        </div>
+        <div class="lux-footer__cta"><a href="/kontakt/" class="lux-btn lux-btn--ghost lux-btn--sm" style="display:inline-flex">Erstgespräch vereinbaren<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></div>
+      </div>
+      <nav aria-label="Fußzeilen-Navigation">
+        <h2>Leistungen</h2>
+        <ul>
+          <li><a href="/akademie/">Akademie</a></li>
+          <li><a href="/business-club/">Business Club</a></li>
+          <li><a href="/enterprise/">Enterprise</a></li>
+          <li><a href="/performance/">Ads &amp; Performance</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Unternehmen</h2>
+        <ul>
+          <li><a href="/ueber-uns/">Über uns</a></li>
+          <li><a href="/case-studies/">Fallstudien</a></li>
+          <li><a href="/wissen/">Wissen</a></li>
+          <li><a href="/videos/">B2B-Videos &amp; Shorts</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+          <li><a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lux-footer__bottom">
+      <div>© <span data-year>2026</span> SAMT AG. Alle Rechte vorbehalten. | B2B Consulting seit 2016</div>
+      <div class="lux-footer__legal">
+        <a href="/impressum/">Impressum</a>
+        <a href="/agb/">AGB</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <button type="button" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie-Einstellungen</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/cookie-consent.js?v=6" defer></script>
+</body>
+</html>

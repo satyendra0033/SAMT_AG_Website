@@ -116,6 +116,7 @@ const CORE_PAIR_ORDER = [
   ['/case-studies/', '/en/case-studies/'],
   ['/ueber-uns/', '/en/about/'],
   ['/wissen/', '/en/insights/'],
+  ['/videos/', '/en/videos/'],
   ['/kontakt/', '/en/contact/'],
   ['/impressum/', '/en/impressum/'],
   ['/agb/', '/en/agb/'],
@@ -186,11 +187,13 @@ function main() {
   }
 
   const remaining = [...allPages.keys()].filter(p => !seen.has(p));
-  const guides = remaining.filter(p => p.startsWith('/wissen/') && !p.startsWith('/wissen/kurse/')).sort();
-  const courses = remaining.filter(p => p.startsWith('/wissen/kurse/')).sort();
-  const others = remaining.filter(p => !p.startsWith('/wissen/')).sort();
+  const deGuides = remaining.filter(p => p.startsWith('/wissen/') && !p.startsWith('/wissen/kurse/')).sort();
+  const deCourses = remaining.filter(p => p.startsWith('/wissen/kurse/')).sort();
+  const enGuides = remaining.filter(p => p.startsWith('/en/insights/') && !p.startsWith('/en/insights/courses/')).sort();
+  const enCourses = remaining.filter(p => p.startsWith('/en/insights/courses/')).sort();
+  const others = remaining.filter(p => !p.startsWith('/wissen/') && !p.startsWith('/en/insights/')).sort();
 
-  for (const p of [...others, ...guides, ...courses]) {
+  for (const p of [...others, ...deGuides, ...deCourses, ...enGuides, ...enCourses]) {
     orderedPaths.push(p);
   }
 

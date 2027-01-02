@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Sales Funnel: Lifecycle, Pipeline &amp; CRM | SAMT AG</title>
+  <meta name="description" content="Design a high-converting B2B sales funnel: product funnel vs. lifecycle &amp; nurturing in Freshsales, stage conversion benchmarks, and leak diagnosis.">
+  <link rel="canonical" href="https://samt.ag/en/insights/b2b-sales-funnel/">
+  <link rel="alternate" hreflang="de" href="https://samt.ag/wissen/b2b-sales-funnel/">
+  <link rel="alternate" hreflang="en" href="https://samt.ag/en/insights/b2b-sales-funnel/">
+  <link rel="alternate" hreflang="x-default" href="https://samt.ag/wissen/b2b-sales-funnel/">
+  <meta name="theme-color" content="#0a141b">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="SAMT AG">
+  <meta property="og:title" content="B2B Sales Funnel: Lifecycle, Pipeline &amp; CRM | SAMT AG">
+  <meta property="og:description" content="Design a high-converting B2B sales funnel: product funnel vs. lifecycle &amp; nurturing in Freshsales, stage conversion benchmarks, and leak diagnosis.">
+  <meta property="og:url" content="https://samt.ag/en/insights/b2b-sales-funnel/">
+  <meta property="og:image" content="https://samt.ag/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="B2B Sales Funnel: Lifecycle, Pipeline &amp; CRM | SAMT AG">
+  <meta property="article:author" content="https://samt.ag/en/about/#dr-ulbrich">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="B2B Sales Funnel: Lifecycle, Pipeline &amp; CRM | SAMT AG">
+  <meta name="twitter:description" content="Design a high-converting B2B sales funnel: product funnel vs. lifecycle &amp; nurturing in Freshsales, stage conversion benchmarks, and leak diagnosis.">
+  <meta name="twitter:image" content="https://samt.ag/assets/img/og-image.jpg">
+  <script type="application/ld+json" id="site-ld">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://samt.ag/#organization","name":"SAMT AG","legalName":"SAMT AG","url":"https://samt.ag/","logo":{"@type":"ImageObject","url":"https://samt.ag/assets/img/favicon-192.png","width":192,"height":192},"image":"https://samt.ag/assets/img/og-image.jpg","description":"SAMT AG is an independent Swiss B2B management consultancy based in Schaffhausen, active since 2016.","foundingDate":"2016","vatID":"CHE-198.634.789","identifier":{"@type":"PropertyValue","name":"Handelsregister Kanton Schaffhausen","value":"CH29030189688"},"address":{"@type":"PostalAddress","streetAddress":"Windeggstr. 24","postalCode":"8203","addressLocality":"Schaffhausen","addressRegion":"SH","addressCountry":"CH"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","url":"https://samt.ag/en/contact/","availableLanguage":["de","en"]},"founder":{"@id":"https://samt.ag/#ceo"},"sameAs":["https://www.provenexpert.com/samt-ag/","https://www.linkedin.com/company/samt-ag/","https://www.youtube.com/@samt-ag-schweiz"]},{"@type":"Person","@id":"https://samt.ag/#ceo","name":"Dr. Mirko C. Ulbrich","jobTitle":"CEO & Member of the Board of Directors","url":"https://samt.ag/en/about/#dr-ulbrich","worksFor":{"@id":"https://samt.ag/#organization"},"sameAs":["https://www.linkedin.com/in/drulbrich/"]},{"@type":"WebSite","@id":"https://samt.ag/#website","url":"https://samt.ag/","name":"SAMT AG","inLanguage":"en","publisher":{"@id":"https://samt.ag/#organization"}},{"@type":"Article","@id":"https://samt.ag/en/insights/b2b-sales-funnel/#article","headline":"B2B Sales Funnel: Product Funnel vs. Lifecycle & Nurturing in Freshsales","description":"Design a high-converting B2B sales funnel: product funnel vs. lifecycle & nurturing in Freshsales, stage conversion benchmarks, and leak diagnosis.","url":"https://samt.ag/en/insights/b2b-sales-funnel/","inLanguage":"en","image":"https://samt.ag/assets/img/og-image.jpg","author":{"@id":"https://samt.ag/#ceo"},"publisher":{"@id":"https://samt.ag/#organization"},"datePublished":"2027-01-01","dateModified":"2027-01-01","keywords":["b2b sales funnel","sales funnel optimization","b2b sales pipeline stages","freshsales crm"],"mainEntityOfPage":"https://samt.ag/en/insights/b2b-sales-funnel/","speakable":{"@type":"SpeakableSpecification","cssSelector":[".ws-answer-box",".ws-hero h1"]}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a B2B sales funnel actually good for?","acceptedAnswer":{"@type":"Answer","text":"A B2B sales funnel makes the entire buying journey visible and steerable—from first touch through qualification and nurturing to signed contract. Instead of guessing, you see exactly where contacts drop off and where every invested franc or euro delivers the highest leverage."}},{"@type":"Question","name":"What separates a product sales funnel from a B2B lifecycle funnel?","acceptedAnswer":{"@type":"Answer","text":"A product funnel serves fast, linear single-buyer decisions such as a standardized entry offer or self-paced course. A B2B lifecycle and nurturing funnel guides multi-week to multi-month decisions involving multiple stakeholders through trust building, scoring, and CRM-backed handovers."}},{"@type":"Question","name":"How do I structure a B2B lifecycle funnel inside Freshsales?","acceptedAnswer":{"@type":"Answer","text":"Keep two layers strictly separated in Freshsales: Contact Lifecycle Stages (Subscriber, Lead, MQL, SQL, Customer) for long-term maturation, and Deal Pipeline Stages (Qualified, Discovery, Proposal, Negotiation, Closed) with verifiable exit criteria. Automated workflows and dual-axis scoring (Fit × Engagement) trigger handovers at the right moment."}},{"@type":"Question","name":"What conversion rates are realistic inside a B2B sales funnel?","acceptedAnswer":{"@type":"Answer","text":"As practical benchmarks for B2B services and consulting: 1.1%–2.9% visitor to lead (AI-referred traffic often converts higher), 35%–41% lead to MQL, 32%–40% MQL to SQL, 38%–45% SQL to proposal, and 19%–37% proposal to closed deal—depending on ticket size and qualification rigor."}},{"@type":"Question","name":"Which B2B sales funnel stage should I optimize first?","acceptedAnswer":{"@type":"Answer","text":"Apply the Stage-Gap Rule: calculate each transition rate and close the single gap farthest below target first. Most B2B funnels leak the most revenue between inquiry and qualified call (slow response time) or after proposal delivery (missing follow-up)."}},{"@type":"Question","name":"How can I connect the SAMT Academy (samt.learnhouse.io) to my funnel?","acceptedAnswer":{"@type":"Answer","text":"On samt.learnhouse.io you will find practical video courses (DE) covering buying signals, CRM processes, outbound calling, and ROAS media planning. Many firms use these modules—including knowledge checks—to onboard staff onto specific funnel stages."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samt.ag/en/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://samt.ag/en/insights/"},{"@type":"ListItem","position":3,"name":"B2B Sales Funnel: Product Funnel vs. Lifecycle & Nurturing in Freshsales","item":"https://samt.ag/en/insights/b2b-sales-funnel/"}]}]}</script>
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png" />
+  <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
+  <link rel="stylesheet" href="/assets/css/premium.css?v=5">
+  <!-- Consent Mode v2 (defaults before GTM) & Google Tag Manager (GTM-5FSXJ8QT) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem('samt_cookie_consent_v1')); } catch(e) {}
+      gtag('consent', 'default', {
+        'ad_storage': saved && saved.marketing ? 'granted' : 'denied',
+        'ad_user_data': saved && saved.marketing ? 'granted' : 'denied',
+        'ad_personalization': saved && saved.marketing ? 'granted' : 'denied',
+        'analytics_storage': saved && saved.analytics ? 'granted' : 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    })();
+  </script>
+  <script>
+    // GTM (GTM-5FSXJ8QT) is loaded strictly after explicit opt-in via /cookie-consent.js?v=6</script>
+  <script src="/assets/js/tracking.js?v=4" defer></script>
+  <script src="/assets/js/chat.js" defer></script>
+  <script src="/assets/js/premium.js?v=5" defer></script>
+</head>
+<body class="bg-samt-navyDark text-slate-100 font-sans antialiased selection:bg-samt-blue selection:text-white">
+<a class="lux-skip" href="#main">Skip to content</a>
+<header class="lux-header" id="siteHeader">
+  <div class="lux-header__inner">
+    <a href="/en/" class="lux-brand" aria-label="SAMT AG – Home">
+      <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
+      <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
+    </a>
+    <nav class="lux-nav" aria-label="Main navigation">
+      <div class="lux-nav__group">
+        <button type="button" class="lux-nav__trigger" aria-expanded="false">Services<svg class="lux-nav__chev" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="lux-nav__menu" role="menu">
+          <a href="/en/akademie/" role="menuitem">Academy<small>Self-paced courses &amp; certification</small></a>
+          <a href="/en/business-club/" role="menuitem">Business Club<small>Peer network, video library &amp; IT specialist</small></a>
+          <a href="/en/enterprise/" role="menuitem">Enterprise<small>Tailored consulting &amp; implementation</small></a>
+          <a href="/en/performance/" role="menuitem">Performance Ads<small>Full-funnel ads &amp; ROAS focus</small></a>
+        </div>
+      </div>
+      <a href="/en/case-studies/">Case Studies</a>
+      <div class="lux-nav__group">
+        <a href="/en/insights/" class="lux-nav__trigger" aria-current="page">Insights<svg class="lux-nav__chev" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+        <div class="lux-nav__menu" role="menu">
+          <a href="/en/insights/" role="menuitem">Insights Hub<small>All 26 B2B guides &amp; 5 courses</small></a>
+          <div class="lux-nav__divider"></div>
+          <a href="/en/insights/ai-sales-agents-b2b/" role="menuitem">AI Sales Agents<small>Buying signals &amp; automation</small></a>
+          <a href="/en/insights/build-b2b-sales-process/" role="menuitem">Build a B2B Sales Process<small>6-stage system &amp; KPIs</small></a>
+          <a href="/en/insights/generative-engine-optimization-b2b/" role="menuitem">GEO &amp; AEO for B2B<small>Rank in ChatGPT &amp; AI Overviews</small></a>
+          <a href="/en/insights/break-even-roas-calculator/" role="menuitem">ROAS Calculator<small>Formula &amp; break-even tool</small></a>
+          <a href="/en/insights/b2b-cold-calling-laws-europe/" role="menuitem">B2B Cold Calling Laws<small>Europe &amp; Switzerland rules</small></a>
+          <div class="lux-nav__divider"></div>
+          <a href="/en/insights/#courses" role="menuitem">All 5 Course Previews<small>Video teasers &amp; LearnHouse</small></a>
+          <a href="/en/videos/" role="menuitem">B2B Videos &amp; Shorts<small>66 YouTube episodes &amp; Shorts</small></a>
+        </div>
+      </div>
+      <a href="/en/about/">About Us</a>
+    </nav>
+    <div class="lux-actions">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Language">
+        <a href="/wissen/b2b-sales-funnel/" hreflang="de" lang="de">DE</a><span></span><a href="/en/insights/b2b-sales-funnel/" hreflang="en" lang="en" aria-current="true">EN</a>
+      </div>
+      <a href="/en/contact/" class="lux-btn lux-btn--sm">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      <button type="button" class="lux-burger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="lux-mobile" id="mobileMenu" hidden>
+    <nav class="lux-mobile__nav" aria-label="Main navigation">
+      <div class="lux-mobile__label">Services</div>
+      <div class="lux-mobile__sub">
+        <a href="/en/akademie/">Academy</a>
+        <a href="/en/business-club/">Business Club</a>
+        <a href="/en/enterprise/">Enterprise</a>
+        <a href="/en/performance/">Performance Ads</a>
+      </div>
+      <a href="/en/case-studies/">Case Studies</a>
+      <div class="lux-mobile__label">Insights</div>
+      <div class="lux-mobile__sub">
+        <a href="/en/insights/">Insights Hub (26 Guides)</a>
+        <a href="/en/insights/ai-sales-agents-b2b/">AI Sales Agents</a>
+        <a href="/en/insights/build-b2b-sales-process/">Build a B2B Sales Process</a>
+        <a href="/en/insights/generative-engine-optimization-b2b/">GEO &amp; AEO for B2B</a>
+        <a href="/en/insights/break-even-roas-calculator/">ROAS Calculator</a>
+        <a href="/en/insights/b2b-cold-calling-laws-europe/">B2B Cold Calling Laws</a>
+        <a href="/en/insights/#courses">All 5 Course Previews</a>
+        <a href="/en/videos/">B2B Videos &amp; Shorts (66)</a>
+      </div>
+      <a href="/en/about/">About Us</a>
+      <a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="lux-mobile__meta">
+      <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="lux-login"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Login</a>
+      <div class="lux-lang" role="group" aria-label="Language">
+        <a href="/wissen/b2b-sales-funnel/" hreflang="de" lang="de">DE</a><span></span><a href="/en/insights/b2b-sales-funnel/" hreflang="en" lang="en" aria-current="true">EN</a>
+      </div>
+    </div>
+    <a href="/en/contact/" class="lux-btn">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section class="ws-hero">
+    <div class="lux-container">
+      <nav class="ws-breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a><span>/</span><a href="/en/insights/">Insights</a><span>/</span><span>B2B Sales Funnel</span>
+      </nav>
+      <span class="lux-eyebrow">Deep-Research Guide · Funnel &amp; Freshsales</span>
+      <h1>B2B Sales Funnel: Product Funnel vs. Lifecycle &amp; Nurturing Funnel</h1>
+      <div class="ws-meta-bar">
+        <span>By <a href="/en/about/#dr-ulbrich"><strong>Dr. Mirko C. Ulbrich</strong></a></span>
+        <span class="ws-meta-sep">·</span>
+        <span>Updated: <strong>January 2027</strong></span>
+        <span class="ws-meta-sep">·</span>
+        <span>11 min read</span>
+      </div>
+      <div class="ws-answer-box"><strong>Quick answer:</strong> A <strong>B2B sales funnel</strong> is a control system for buying decisions, not a marketing gimmick. Separate a linear product funnel for standardized entry offers from a multi-stage lifecycle and nurturing funnel for complex B2B mandates. Mapping Contact Lifecycle Stages and Deal Pipeline exit criteria inside Freshsales exposes drop-offs—a framework SAMT AG in Schaffhausen deploys across Swiss and European B2B teams.</div>
+      <nav class="ws-toc" aria-label="Contents">
+        <a href="#purpose">Why Build a Funnel</a>
+        <a href="#comparison">Product vs. Lifecycle Funnel</a>
+        <a href="#freshsales">Freshsales Architecture</a>
+        <a href="#benchmarks">Stages &amp; Benchmarks</a>
+        <a href="#diagnosis">Leaks &amp; Stage-Gap Rule</a>
+        <a href="#learnhouse">Courses &amp; Rollout</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="lux-section lux-about">
+    <div class="lux-container">
+      <div class="ws-prose">
+        <h2 id="purpose" class="ws-section-anchor">1. What Is a B2B Sales Funnel Really Good For?</h2>
+        <p>Many B2B CEOs flinch at the phrase “<strong>sales funnel</strong>” because it evokes loud online-marketing templates packed with flashing countdown timers. In sober business practice, however, a well-built funnel performs three core management jobs:</p>
+        <ul>
+          <li><strong>Diagnose bottlenecks instead of spending blindly:</strong> Without stage logic, you only see “not enough revenue” and reflexively buy more ads. A funnel separates visibility gaps (too few fit contacts), qualification gaps (wrong meetings), and closing gaps (stalled proposals).</li>
+          <li><strong>Capture the B2B 95-to-5 reality:</strong> At any given moment, roughly 5% of your target B2B market is actively ready to buy or switch vendors. The remaining 95% will need you three, six, or twelve months later. A structured funnel prevents those future buyers from rotting inside a lead graveyard.</li>
+          <li><strong>Create repeatability and delegability:</strong> While the selling process lives solely in the founder's head, you cannot build a sales team. A documented funnel with verifiable handover criteria is the prerequisite to <a href="/en/insights/delegate-b2b-sales-playbook/" class="ws-inline-link">delegating B2B sales safely</a>.</li>
+        </ul>
+
+        <h2 id="comparison" class="ws-section-anchor">2. Product Funnel vs. B2B Lifecycle &amp; Nurturing Funnel</h2>
+        <p>The single most common strategic error in B2B occurs when firms force a complex consulting mandate into a transactional product funnel—or weigh down a simple entry offer with a multi-month sales cycle. Both models belong in their proper lane:</p>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Single-Product / Transactional Funnel</th>
+                <th>B2B Lifecycle &amp; Nurturing Funnel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Typical use case</strong></td>
+                <td>Standardized products, self-paced courses, fixed audits, software trials</td>
+                <td>Advisory mandates, agency retainers, complex B2B services, capital equipment</td>
+              </tr>
+              <tr>
+                <td><strong>Decision structure</strong></td>
+                <td>Single buyer with direct budget authority</td>
+                <td>Buying committee (often 3–10 stakeholders: executive, ops, IT, procurement)</td>
+              </tr>
+              <tr>
+                <td><strong>Cycle length</strong></td>
+                <td>Minutes to a few days (linear path)</td>
+                <td>Several weeks to 12+ months (non-linear, with pauses and loops)</td>
+              </tr>
+              <tr>
+                <td><strong>Primary funnel goal</strong></td>
+                <td>Remove friction, trigger immediate purchase or booking</td>
+                <td>Build trust, de-risk internal approval, stay present until timing aligns</td>
+              </tr>
+              <tr>
+                <td><strong>Role of nurturing</strong></td>
+                <td>Short reminders (abandoned booking, rapid follow-up)</td>
+                <td>Long-term expert sequences, case studies, ROI tools &amp; signal-based reactivation</td>
+              </tr>
+              <tr>
+                <td><strong>Core metrics</strong></td>
+                <td>Landing-page conversion, CPA, immediate ROAS</td>
+                <td>Stage conversion (MQL → SQL → Closed), <a href="/en/insights/b2b-sales-kpis-dashboard/" class="ws-inline-link">Pipeline Velocity</a>, CAC payback &amp; CLV</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ws-callout">
+          <p><strong>Hybrid-funnel advantage:</strong> The strongest B2B architecture deliberately connects both worlds. A lean product funnel guides visitors effortlessly into a free starter course on <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener" class="ws-inline-link">samt.learnhouse.io</a> (DE) or our interactive Break-even ROAS calculator—then seamlessly hands qualified decision-makers into a multi-stage <strong>Freshsales lifecycle funnel</strong> for Business Club or Enterprise engagements.</p>
+        </div>
+
+        <h2 id="freshsales" class="ws-section-anchor">3. Implementation in Freshsales: Lifecycle Stages, Pipeline &amp; Dual-Axis Scoring</h2>
+        <p>Many CRM rollouts collapse because teams dump raw contacts and live sales opportunities into a single bucket. Inside a modern CRM like <strong>Freshsales</strong> (our default stack in the <a href="/en/business-club/" class="ws-inline-link">SAMT Business Club</a> and Enterprise projects), split the funnel cleanly into two linked layers:</p>
+
+        <h3>Layer A: Contact Lifecycle Stages (Long-Term Maturation &amp; Nurturing)</h3>
+        <p>Every contact advances through one clear maturity stage in Freshsales—whether or not a live deal exists today:</p>
+        <ol>
+          <li><strong>Subscriber / Contact:</strong> Read a guide, watched a video, or entered via buying-signal research—no active inquiry yet.</li>
+          <li><strong>Lead:</strong> Matches your target profile (<a href="/en/insights/b2b-positioning-strategy/" class="ws-inline-link">ICP &amp; positioning</a>), not yet qualified.</li>
+          <li><strong>MQL (Marketing Qualified Lead):</strong> Demonstrated active topic intent (e.g., LearnHouse enrollment, using the <a href="/en/insights/break-even-roas-calculator/" class="ws-inline-link">ROAS calculator</a>, repeat visits to case studies).</li>
+          <li><strong>SQL (Sales Qualified Lead):</strong> Verified inside a 10-minute <a href="/en/insights/bant-sales-discovery-questions/" class="ws-inline-link">BANT discovery call</a> for need, stakeholder role, and realistic timeframe.</li>
+          <li><strong>Customer / Existing Account:</strong> Active client entering structured onboarding, renewal, and expansion tracking.</li>
+        </ol>
+
+        <h3>Layer B: Deal Pipeline Stages with Verifiable Exit Criteria</h3>
+        <p>Only when an SQL produces a concrete sales opportunity do you open a <strong>Deal</strong> inside the Freshsales pipeline. Golden rule: a deal never moves columns on a rep's “gut feel”—it advances only after a <strong>verifiable buyer action (exit criterion)</strong>:</p>
+        <ul>
+          <li><strong>Stage 1 – Qualified (SQL):</strong> BANT green light, concrete problem and decision-maker confirmed on the call.</li>
+          <li><strong>Stage 2 – Analysis / Discovery Completed:</strong> Baseline documented, cost of inaction quantified, next call locked in.</li>
+          <li><strong>Stage 3 – Proposal Sent:</strong> Written scope delivered; fixed Day 2/7/14 cadence (<a href="/en/insights/sales-proposal-follow-up-email/" class="ws-inline-link">proposal follow-up</a>) scheduled in CRM.</li>
+          <li><strong>Stage 4 – Decision / Contract:</strong> Commercial or legal details under review, firm target close date logged.</li>
+          <li><strong>Stage 5 – Won / Lost (mandatory loss reason):</strong> High-fit lost deals automatically return to long-term <a href="/en/insights/b2b-lead-nurturing-crm/" class="ws-inline-link">B2B lead nurturing</a> instead of being deleted.</li>
+        </ul>
+
+        <h3>Dual-Axis Lead Scoring &amp; Workflows in Freshsales</h3>
+        <p>Instead of one flat score, <strong>dual-axis scoring (Fit × Engagement)</strong> keeps sales focused inside Freshsales:</p>
+        <ul>
+          <li><strong>Fit axis (firmographics):</strong> Industry, company size, executive or department-head title, matching business model.</li>
+          <li><strong>Engagement axis (behavior):</strong> Email opens, case-study clicks, course activity on <code>samt.learnhouse.io</code>, service-page views—plus <strong>negative points</strong> for prolonged inactivity or career-page visits.</li>
+        </ul>
+        <p><strong>Operating rule:</strong> A contact with <em>high Fit but low Engagement</em> enters automated Freshsales nurturing workflows (guides, case studies, short videos). A contact with <em>high Fit and high Engagement</em> triggers an immediate sales task or personalized outreach sequence.</p>
+
+        <h2 id="benchmarks" class="ws-section-anchor">4. Realistic B2B Funnel Stages &amp; Conversion Benchmarks</h2>
+        <p>Many firms compare apples and oranges—counting a newsletter signup as a “lead” while benchmark reports count a demo request. Keep stage definitions crisp and always segment by acquisition channel:</p>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead>
+              <tr>
+                <th>Funnel Transition</th>
+                <th>B2B Benchmark Range</th>
+                <th>Primary Lever When Below Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Visitor → Inquiry / Lead</strong></td>
+                <td>1.1%–2.9% (AI-referred traffic often 4%–6%)</td>
+                <td>Sharper <a href="/en/insights/b2b-positioning-strategy/" class="ws-inline-link">positioning</a>, clear proof &amp; low-friction entry step</td>
+              </tr>
+              <tr>
+                <td><strong>Lead → MQL</strong></td>
+                <td>35%–41%</td>
+                <td>Tighter ad targeting &amp; <a href="/en/insights/b2b-lead-generation-buying-signals/" class="ws-inline-link">buying signals</a> over broad reach</td>
+              </tr>
+              <tr>
+                <td><strong>MQL → SQL (Discovery Call)</strong></td>
+                <td>32%–40%</td>
+                <td>Response under 1 business day, structured <a href="/en/insights/bant-sales-discovery-questions/" class="ws-inline-link">BANT qualification</a></td>
+              </tr>
+              <tr>
+                <td><strong>SQL → Proposal / Opportunity</strong></td>
+                <td>38%–45%</td>
+                <td>Involve decision-makers early, sell business impact over features</td>
+              </tr>
+              <tr>
+                <td><strong>Proposal → Closed Deal (Win Rate)</strong></td>
+                <td>19%–37%</td>
+                <td><a href="/en/insights/b2b-sales-objection-handling/" class="ws-inline-link">Objection handling</a> &amp; disciplined follow-up (Day 2 / 7 / 14)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>Note on product funnels:</em> Standardized self-paced or trial offers carry distinct benchmarks (e.g., 4%–6% median free-to-paid conversion without a credit card, rising to 10%–15% inside tightly guided onboarding funnels).</p>
+
+        <h2 id="diagnosis" class="ws-section-anchor">5. The Stage-Gap Rule: Plug Your Most Expensive Leak First</h2>
+        <p>Resist the urge to rebuild all five stages simultaneously. Calculate current performance at every step against your target. The <strong>single stage with the largest relative shortfall</strong> is your primary bottleneck:</p>
+        <div class="ws-table-wrap">
+          <table class="ws-table">
+            <thead><tr><th>Day-to-Day Symptom</th><th>Likely Leak</th><th>Concrete Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Too few fit inquiries despite strong delivery</td><td>Top of funnel: unclear message or weak visibility</td><td><a href="/en/insights/generative-engine-optimization-b2b/" class="ws-inline-link">GEO &amp; AEO for B2B</a>, <a href="/en/insights/b2b-client-acquisition-strategy/" class="ws-inline-link">client acquisition</a> &amp; <a href="/en/insights/ai-visibility-audit/" class="ws-inline-link">AI visibility audit</a></td></tr>
+              <tr><td>Plenty of inquiries, wrong companies or price shoppers</td><td>Missing pre-qualification &amp; overly broad targeting</td><td>Dual-axis scoring in Freshsales &amp; <a href="/en/insights/b2b-positioning-strategy/" class="ws-inline-link">sharper positioning</a></td></tr>
+              <tr><td>Strong discovery calls, then “we'll circle back later”</td><td>Missing nurturing for not-yet-ready contacts</td><td>Automated <a href="/en/insights/b2b-lead-nurturing-crm/" class="ws-inline-link">Freshsales nurturing workflows</a> &amp; scheduled touchpoints</td></tr>
+              <tr><td>Open proposals piling up with no reply</td><td>No binding decision date locked before sending</td><td>Fixed <a href="/en/insights/sales-proposal-follow-up-email/" class="ws-inline-link">Day 2/7/14 follow-up schedule</a> &amp; CRM reminders</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>To monitor every stage automatically from Google Ads and GA4 straight through to closed Freshsales deals in <strong>Looker Studio</strong>, see our guide on <a href="/en/insights/b2b-sales-kpis-dashboard/" class="ws-inline-link">B2B sales KPIs &amp; Looker Studio dashboards</a>.</p>
+
+        <h2 id="learnhouse" class="ws-section-anchor">6. Put It Into Action: LearnHouse Courses &amp; Implementation Support</h2>
+        <p>If you want to build your B2B sales funnel with your team rather than leave it on paper, our modules on <strong>samt.learnhouse.io</strong> (video lessons in DE) pair directly with these English guides:</p>
+        <ul>
+          <li><strong>Buying signals &amp; Freshsales foundations:</strong> <a href="/en/insights/courses/ai-buying-signals-course/" class="ws-inline-link">AI Buying Signals Course</a> (Part 1 free, DE) — start on <a href="https://samt.learnhouse.io/course/kaufbereite-kunden-mit-ki-erkennen-b2b-vertrieb-2027-einfach-erklart" target="_blank" rel="noopener" class="ws-inline-link">samt.learnhouse.io (DE) ↗</a>.</li>
+          <li><strong>Full-funnel ads &amp; offline CRM tracking:</strong> <a href="/en/insights/courses/roas-media-planning-course/" class="ws-inline-link">ROAS &amp; Media Planning Masterclass</a> (DE) — view on <a href="https://samt.learnhouse.io/course/ai-performance-mediaplanung-masterclass-2027" target="_blank" rel="noopener" class="ws-inline-link">samt.learnhouse.io (DE) ↗</a>.</li>
+          <li><strong>Visibility at the top of the funnel:</strong> <a href="/en/insights/courses/ai-seo-geo-course/" class="ws-inline-link">AI SEO &amp; GEO Course</a> (DE) and <a href="/en/insights/courses/ai-visibility-course/" class="ws-inline-link">AI Visibility Course</a> (DE).</li>
+          <li><strong>Nurturing &amp; lean CRM setup:</strong> Guides on <a href="/en/insights/b2b-lead-nurturing-crm/" class="ws-inline-link">B2B lead nurturing in Freshsales</a> and <a href="/en/insights/crm-for-small-b2b-business/" class="ws-inline-link">CRM for small B2B businesses (5 required fields)</a>.</li>
+        </ul>
+
+        <div class="ws-convert-box">
+          <h3>Want to Set Up Your B2B Sales Funnel Cleanly in Freshsales?</h3>
+          <p>Inside the <strong>SAMT Business Club</strong>, you and your team gain full access to all courses on <code>samt.learnhouse.io</code>, 1:1 onboarding for your funnel, and direct support from our dedicated IT specialist for Freshsales, workflows, and tracking.</p>
+          <div class="ws-convert-box__actions">
+            <a href="https://calendar.app.google/zPS2yERXuhWTopxi8" target="_blank" rel="noopener" class="lux-btn lux-btn--sm" data-cta-location="article_convert_box">Pick a Time on Calendar<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+            <a href="/en/business-club/" class="lux-btn lux-btn--ghost lux-btn--sm">Explore Business Club</a>
+            <a href="/en/performance/" style="font-size:0.84rem; color:var(--gold) !important; text-decoration:underline !important; margin-left:0.25rem;">Full-Funnel Performance Ads →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-lecturer">
+        <img src="/assets/img/mu-portrait.jpg" alt="Dr. Mirko C. Ulbrich" width="76" height="76" loading="lazy" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 2px solid var(--gold-line); flex-shrink: 0;">
+        <div style="flex:1; min-width:16rem;">
+          <span style="display:block; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.3rem;">Author</span>
+          <p style="margin:0; color:var(--text); font-size:0.95rem; line-height:1.65;"><strong>Dr. Mirko C. Ulbrich</strong> — CEO &amp; Member of the Board of Directors at SAMT AG (Schaffhausen, since 2016). Focus: systematic B2B sales scaling, CRM &amp; AI architectures.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem 1.25rem; margin-top:0.7rem; font-size:0.82rem;">
+            <a href="/en/about/#dr-ulbrich" style="color:var(--gold); text-decoration:none; font-weight:600;">About Dr. Ulbrich →</a>
+            <a href="https://www.linkedin.com/in/drulbrich/" target="_blank" rel="noopener noreferrer me" style="color:var(--text-muted); text-decoration:none;">LinkedIn Profile</a>
+          </div>
+        </div>
+        <a href="/en/business-club/" class="lux-btn lux-btn--ghost lux-btn--sm">Explore Business Club<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lux-section lux-section--tint">
+    <div class="lux-container">
+      <div class="lux-head lux-head--single" style="margin-bottom:2rem;">
+        <div><span class="lux-eyebrow">Frequently Asked Questions</span><h2>FAQ: B2B Sales Funnel</h2></div>
+      </div>
+      <div class="ws-faq" style="max-width:52rem;">
+        <details><summary>What is a B2B sales funnel actually good for?</summary><p>A B2B sales funnel makes the entire buying journey visible and steerable—from first touch through qualification and nurturing to signed contract. Instead of guessing, you see exactly where contacts drop off and where every invested franc or euro delivers the highest leverage.</p></details>
+        <details><summary>What separates a product sales funnel from a B2B lifecycle funnel?</summary><p>A product funnel serves fast, linear single-buyer decisions such as a standardized entry offer or self-paced course. A B2B lifecycle and nurturing funnel guides multi-week to multi-month decisions involving multiple stakeholders through trust building, scoring, and CRM-backed handovers.</p></details>
+        <details><summary>How do I structure a B2B lifecycle funnel inside Freshsales?</summary><p>Keep two layers strictly separated in Freshsales: Contact Lifecycle Stages (Subscriber, Lead, MQL, SQL, Customer) for long-term maturation, and Deal Pipeline Stages (Qualified, Discovery, Proposal, Negotiation, Closed) with verifiable exit criteria. Automated workflows and dual-axis scoring (Fit × Engagement) trigger handovers at the right moment.</p></details>
+        <details><summary>What conversion rates are realistic inside a B2B sales funnel?</summary><p>As practical benchmarks for B2B services and consulting: 1.1%–2.9% visitor to lead (AI-referred traffic often converts higher), 35%–41% lead to MQL, 32%–40% MQL to SQL, 38%–45% SQL to proposal, and 19%–37% proposal to closed deal—depending on ticket size and qualification rigor.</p></details>
+        <details><summary>Which B2B sales funnel stage should I optimize first?</summary><p>Apply the Stage-Gap Rule: calculate each transition rate and close the single gap farthest below target first. Most B2B funnels leak the most revenue between inquiry and qualified call (slow response time) or after proposal delivery (missing follow-up).</p></details>
+        <details><summary>How can I connect the SAMT Academy (samt.learnhouse.io) to my funnel?</summary><p>On samt.learnhouse.io you will find practical video courses (DE) covering buying signals, CRM processes, outbound calling, and ROAS media planning. Many firms use these modules—including knowledge checks—to onboard staff onto specific funnel stages.</p></details>
+      </div>
+      <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line);">
+        <span style="display:block; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.9rem;">Further Reading</span>
+        <div class="lux-ladder__links">
+          <a href="/en/insights/b2b-lead-nurturing-crm/">Guide: B2B Lead Nurturing &amp; Freshsales →</a>
+          <a href="/en/insights/b2b-sales-kpis-dashboard/">Guide: Sales KPIs &amp; Looker Studio →</a>
+          <a href="/en/insights/delegate-b2b-sales-playbook/">Guide: Delegate B2B Sales →</a>
+          <a href="/en/insights/break-even-roas-calculator/">Tool: Break-Even ROAS Calculator →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lux-ladder" aria-label="The 4-Pillar System">
+  <div class="lux-container">
+    <div class="lux-ladder__inner">
+      <span class="lux-ladder__label">The 4-Pillar System</span>
+      <div class="lux-ladder__links">
+        <a href="/en/akademie/">01 · Academy</a>
+        <a href="/en/business-club/">02 · Business Club</a>
+        <a href="/en/enterprise/">03 · Enterprise</a>
+        <a href="/en/performance/">04 · Performance Ads</a>
+        <a href="/en/case-studies/">Case Studies →</a>
+      </div>
+    </div>
+  </div>
+</section>
+  <div class="lux-editorial-meta">Updated: January 2027 · Editorial: <a href="/en/about/#dr-ulbrich">Dr. Mirko C. Ulbrich</a> · SAMT AG, Schaffhausen</div>
+</main>
+<footer class="lux-footer">
+  <div class="lux-footer__inner">
+    <div class="lux-footer__top">
+      <div>
+        <a href="/en/" class="lux-brand" aria-label="SAMT AG – Home">
+          <img data-lux-img src="/assets/img/samt-ag-light-logo.png" alt="SAMT AG" width="160" height="37" />
+          <span class="lux-wordmark" aria-hidden="true">SAMT AG</span>
+        </a>
+        <p class="lux-footer__claim">Systematic B2B sales scaling, CRM technology &amp; performance growth from a single source.</p>
+        <p class="lux-footer__address">SAMT AG · Windeggstr. 24 · 8203 Schaffhausen, Switzerland · <a href="/en/contact/">Contact &amp; Strategy Call</a></p>
+        <p class="lux-footer__note">Support via website chat widget or exclusive WhatsApp group · <a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">samt.learnhouse.io</a></p>
+        <div class="lux-footer__social">
+          <a href="https://www.linkedin.com/in/drulbrich/" target="_blank" rel="noopener noreferrer me"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>Dr. Mirko C. Ulbrich (LinkedIn)</a>
+          <a href="https://www.linkedin.com/company/samt-ag/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>SAMT AG (LinkedIn)</a>
+          <a href="https://www.youtube.com/@samt-ag-schweiz" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>SAMT AG (YouTube)</a>
+        </div>
+        <div class="lux-footer__cta"><a href="/en/contact/" class="lux-btn lux-btn--ghost lux-btn--sm" style="display:inline-flex">Book a Call<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></div>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/en/akademie/">Academy</a></li>
+          <li><a href="/en/business-club/">Business Club</a></li>
+          <li><a href="/en/enterprise/">Enterprise</a></li>
+          <li><a href="/en/performance/">Ads &amp; Performance</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/en/about/">About Us</a></li>
+          <li><a href="/en/case-studies/">Case Studies</a></li>
+          <li><a href="/en/insights/">Insights</a></li>
+          <li><a href="/en/videos/">B2B Videos &amp; Shorts</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+          <li><a href="https://samt.learnhouse.io/" target="_blank" rel="noopener">Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lux-footer__bottom">
+      <div>© <span data-year>2027</span> SAMT AG. All rights reserved. | B2B Consulting since 2016</div>
+      <div class="lux-footer__legal">
+        <a href="/en/impressum/">Imprint</a>
+        <a href="/en/agb/">Terms</a>
+        <a href="/en/datenschutz/">Privacy</a>
+        <button type="button" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie Settings</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/cookie-consent.js?v=6" defer></script>
+</body>
+</html>
