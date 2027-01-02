@@ -68,6 +68,7 @@ export const CANONICAL_NO_SLASH_PATHS = new Set([
   "/wissen/bedarfsanalyse",
   "/wissen/crm-kleine-unternehmen",
   "/wissen/crm-offline-conversions-ads",
+  "/wissen/datenanreicherung-mit-linkedin",
   "/wissen/einwandbehandlung",
   "/wissen/elevator-pitch",
   "/wissen/geo-aeo-fuer-b2b",
